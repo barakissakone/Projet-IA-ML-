@@ -50,6 +50,9 @@ La collecte concernera l'ensemble des fichiers `listings.csv.gz`, pour toutes le
 - Évaluation et comparaison des performances.
 - Sélection du meilleur modèle.
 
+
+### Toute l'équipe
+
 **Développement Web**
 
 - Conception de l'interface utilisateur.
