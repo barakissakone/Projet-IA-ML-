@@ -126,4 +126,4 @@ Projet-IA-ML-/
 
 ## État d'avancement
 
-**Projet en cours d'initialisation.** Les tâches présentées correspondent aux responsabilités prévues et non aux travaux déjà réalisés.
+**Projet en cours d'initialisation.**
