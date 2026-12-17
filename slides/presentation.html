@@ -1,0 +1,85 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Estimer le prix d’une nuit sur Airbnb</title>
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box}body{margin:0;color:#153e34;background:#16352f;font:26px/1.4 Arial,sans-serif}
+section{position:relative;width:1280px;height:720px;padding:52px 72px;background:#fcfbf6;break-after:page;overflow:hidden}
+header,footer{font-size:18px;letter-spacing:1px;color:#516960}
+footer{position:absolute;bottom:32px;left:72px;right:72px;display:flex;justify-content:space-between;font-size:16px;letter-spacing:0}
+h1,h2{font:normal 55px/1.08 Georgia,serif;letter-spacing:-1.6px;margin:25px 0 32px;text-wrap:balance}
+h1{font-size:78px;margin:92px 0 42px}p{margin:20px 0;max-width:1070px;text-wrap:pretty}b{color:#ac4729}table{border-collapse:collapse;width:100%;font-size:25px}
+td,th{text-align:right;border-bottom:1px solid #cdd7d1;padding:13px 10px}td:first-child,th:first-child{text-align:left;padding-left:0}th{font-size:20px}
+pre{background:#123d34;color:#fff4d9;font:21px/1.65 Menlo,monospace;padding:24px 30px;margin:20px 0}
+.cover{background:#123d34;color:white;padding-right:590px}.cover header,.cover footer,.cover b{color:#f5d399}
+.cover img{position:absolute;right:0;top:0;width:550px;height:100%;object-fit:cover}.cover footer{right:570px}
+.chart{background:white}.chart img{display:block;width:1010px;margin:auto}.chart h2{margin-bottom:12px}
+.split{display:grid;grid-template-columns:52% 43%;gap:5%;align-items:center}
+.split p{margin:0 0 32px}.big{font:normal 66px Georgia;color:#ac4729;display:block;margin-bottom:5px}
+.demo img{width:870px;display:block;margin:auto}.demo h2{margin:14px 0 12px}
+@media screen{body{overflow:hidden}section{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--zoom,1))}section.on{display:block}}
+</style>
+<section class="cover"><img src="../frontend/public/images/appartement.webp" alt="Appartement lumineux"><header>APPRENTISSAGE SUPERVISÉ</header>
+<h1>Quel prix pour une nuit sur Airbnb ?</h1>
+<p>Bordeaux, Lyon, Paris et le Pays basque</p>
+<footer>Clément Machado &nbsp; · &nbsp; Ayemene Marcel Yao &nbsp; · &nbsp; Barakissa Kone</footer></section>
+<section><header>01 &nbsp; / &nbsp; Collecte et fusion</header><h2>Quatre collectes par territoire, mais trois avec des prix</h2>
+<table><tr><th>Observations</th><th>Déc. 2025</th><th>Mars 2026</th><th>Juin 2026</th><th>Sept. 2026</th></tr>
+<tr><td>Bordeaux</td><td>12 180</td><td>6 822</td><td>12 217</td><td>12 063</td></tr>
+<tr><td>Lyon</td><td>9 800</td><td>4 403</td><td>9 317</td><td>9 201</td></tr>
+<tr><td>Paris</td><td>82 045</td><td>38 075</td><td>77 679</td><td>77 149</td></tr>
+<tr><td>Pays basque</td><td>11 311</td><td>11 519</td><td>12 081</td><td>11 785</td></tr></table>
+<p>Sur 397 647 observations, <b>192 172 renseignent un prix</b>. Les quatre fichiers de décembre laissent le champ vide.</p>
+<footer>Inside Airbnb · data/inventaire.csv<span>scripts/collecte.py et scripts/fusion.py</span></footer></section>
+<section><header>02 &nbsp; / &nbsp; Prétraitement</header><h2>Comment conserver les annonces exploitables ?</h2>
+<p>La clé combine le territoire, la date de collecte et l’identifiant. Elle préserve l’historique de chaque annonce.</p>
+<pre>d = d.drop_duplicates(CLE, keep="first").copy()
+d["bathrooms"] = d.bathrooms.fillna(bains)</pre>
+<p>Le texte descriptif permet de retrouver <b>70 911</b> nombres de salles de bains manquants. Les médianes de l’entraînement complètent les autres valeurs manquantes de capacité.</p>
+<p>Après contrôle des prix et des critères du formulaire, nous conservons <b>185 269 observations</b>, historique inclus.</p>
+<footer>scripts/pretraitement.py<span>Extraits de la fonction nettoyer</span></footer></section>
+<section class="chart"><header>03 &nbsp; / &nbsp; Analyse descriptive</header><h2>À Paris, la médiane avoisine le double de celle de Lyon</h2>
+<img src="../documents/ia/prix.png" alt="Prix médians par territoire et par capacité">
+<footer>scripts/analyse.py · Entraînement de mars et juin 2026<span>Les segments couvrent les 50 % centraux des prix.</span></footer></section>
+<section><header>04 &nbsp; / &nbsp; Validation temporelle</header><h2>Le modèle peut-il estimer un logement qu’il n’a jamais vu ?</h2>
+<table><tr><th>Étape</th><th>Apprentissage</th><th>Évaluation sur des annonces inédites</th></tr>
+<tr><td>Choix du modèle</td><td>Mars · 52 427</td><td>Juin · 8 142</td></tr>
+<tr><td>Test final</td><td>Mars et juin · 75 468</td><td>Septembre · 5 545</td></tr></table>
+<p>Nous excluons du test chaque identifiant déjà rencontré, même si son prix manquait à la première collecte.</p>
+<p>Pour chaque territoire, nous écartons de l’apprentissage les prix sous le 1ᵉʳ centile ou au-dessus du 99ᵉ. <b>Le test conserve les extrêmes.</b></p>
+<footer>scripts/entrainement.py<span>Les deux périodes ont chacune leurs propres seuils et médianes.</span></footer></section>
+<section><header>05 &nbsp; / &nbsp; Entraînement</header><h2>Quinze variables décrivent chaque logement</h2>
+<p>Trois catégories décrivent le territoire, le bien et l’espace loué. Quatre mesures de capacité et huit équipements complètent le profil.</p>
+<pre>modele.fit(train[FEATURE_COLUMNS], train.price)
+pred = pd.Series(modele.predict(test[FEATURE_COLUMNS]), index=test.index)</pre>
+<p>La régression linéaire additionne les effets des variables. Random Forest moyenne les prédictions de plusieurs arbres. XGBoost ajoute des arbres qui corrigent progressivement les erreurs.</p>
+<p>Les deux modèles à arbres apprennent sur le logarithme du prix pour réduire le poids des tarifs élevés.</p>
+<footer>backend/features.py et scripts/entrainement.py<span>Le pipeline restitue les estimations en euros.</span></footer></section>
+<section class="chart"><header>06 &nbsp; / &nbsp; Choix du modèle</header><h2>XGBoost minimise l’erreur absolue moyenne</h2>
+<img src="../documents/ia/comparaison.png" alt="Erreurs de validation et de test des cinq approches">
+<footer>documents/ia/scores.csv<span>Sur le test, le gain atteint 13 % par rapport à la régression linéaire directe.</span></footer></section>
+<section><header>07 &nbsp; / &nbsp; Résultats de septembre</header><h2>Les deux modèles à arbres restent proches</h2>
+<table><tr><th>Modèle</th><th>MAE</th><th>Erreur absolue médiane</th><th>RMSE</th><th>R²</th></tr>
+<tr><td>Régression linéaire</td><td>105,05 €</td><td>67,01 €</td><td>392,11 €</td><td>0,153</td></tr>
+<tr><td>Régression sur log(prix)</td><td>94,27 €</td><td>47,75 €</td><td>392,36 €</td><td>0,152</td></tr>
+<tr><td>Random Forest</td><td>92,65 €</td><td>47,07 €</td><td><b>387,10 €</b></td><td><b>0,175</b></td></tr>
+<tr><td>XGBoost</td><td><b>91,41 €</b></td><td><b>46,99 €</b></td><td>389,18 €</td><td>0,166</td></tr></table>
+<p>XGBoost réduit l’écart moyen de <b>1,25 €</b> face à Random Forest. Ce dernier garde l’avantage sur la RMSE, qui pénalise davantage les grandes erreurs.</p>
+<footer>Test sur 5 545 annonces inédites<span>Écart calculé avant arrondi.</span></footer></section>
+<section><header>08 &nbsp; / &nbsp; Application web</header><h2>Comment le formulaire produit-il une estimation ?</h2>
+<p>React transmet les caractéristiques du logement à <b>POST /api/predict</b>. FastAPI vérifie les valeurs et reconstitue les quinze variables dans l’ordre attendu.</p>
+<pre>row = pd.DataFrame([listing_to_row(listing)], columns=FEATURE_COLUMNS)
+return float(load_model().predict(row)[0])</pre>
+<p>L’API charge le modèle et son encodage depuis <b>price_model.joblib</b>. Elle conserve le modèle en mémoire pour les requêtes suivantes.</p>
+<footer>backend/model.py · predict_price<span>React, TypeScript, FastAPI et XGBoost</span></footer></section>
+<section class="demo"><header>09 &nbsp; / &nbsp; Démonstration</header><h2>À Bordeaux, l’application affiche 88 € par nuit</h2>
+<img src="resultat.png" alt="Formulaire validé pour deux voyageurs à Bordeaux">
+<footer>Capture de l’application locale · Appartement entier avec wifi et cuisine<span>L’API renvoie 87,90 €</span></footer></section>
+<section><header>10 &nbsp; / &nbsp; Limites et perspectives</header><h2>Comment interpréter le prix proposé ?</h2>
+<div class="split"><div><p><span class="big">36,8 %</span>des prédictions s’écartent de moins de 20 % du prix affiché.</p>
+<p><span class="big">21,4 %</span>de l’erreur absolue cumulée vient des 55 plus grands écarts.</p></div>
+<div><table><tr><th>Territoire</th><th>Erreur médiane*</th></tr><tr><td>Bordeaux</td><td>24,80 €</td></tr><tr><td>Lyon</td><td>27,39 €</td></tr><tr><td>Pays basque</td><td>35,69 €</td></tr><tr><td>Paris</td><td>57,46 €</td></tr></table></div></div>
+<p>Le prix fournit un premier repère. Pour l’affiner, nous proposons d’ajouter le quartier et les dates du séjour, puis de tester sur une nouvelle collecte.</p>
+<footer>Test de septembre 2026 · XGBoost<span>* Médiane des erreurs absolues par nuit</span></footer></section>
+<script>
+let i=0;const slides=[...document.querySelectorAll('section')];function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,j)=>s.classList.toggle('on',i===j));document.documentElement.style.setProperty('--zoom',Math.min(innerWidth/1280,innerHeight/720))}
+onresize=()=>show(i);onkeydown=e=>{if(['ArrowRight',' '].includes(e.key))show(i+1);if(e.key==='ArrowLeft')show(i-1)};onclick=e=>show(i+(e.clientX<innerWidth*.25?-1:1));show(0)
+</script></html>

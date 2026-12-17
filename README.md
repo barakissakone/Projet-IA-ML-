@@ -143,3 +143,7 @@ Après la fusion et l’installation des dépendances, lancer `python -m scripts
 ## Analyse et modèle de prix
 
 Le [rapport IA](documents/ia/README.md) présente les distributions, les résultats par territoire et la comparaison temporelle des modèles. XGBoost a été sélectionné sur juin 2026. Le pipeline entraîné dans `models/price_model.joblib` est directement utilisable par [l’API](backend/README.md) après installation des dépendances. Les données individuelles restent locales.
+
+## Soutenance
+
+Retrouver les [slides PDF](slides/Soutenance.pdf), la [vidéo commentée](slides/Soutenance.mp4) et les [instructions de démonstration](slides/README.md). La capture de l’estimateur commence à 03:53.
