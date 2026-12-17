@@ -135,3 +135,7 @@ Projet-IA-ML-/
 ## État d'avancement
 
 Collecte et fusion vérifiées sur les quatre territoires. Le fichier fusionné conserve les valeurs brutes pour le prétraitement.
+
+## Prétraitement
+
+Après la fusion et l’installation des dépendances, lancer `python -m scripts.pretraitement`. Le [guide de préparation](documents/Pretraitement.md) détaille les contrôles, les choix de nettoyage et la sélection des 15 variables de l’API. Utiliser uniquement les partitions `train` et `test` de `data/processed/listings_nettoyes.csv.gz` pour la modélisation.
