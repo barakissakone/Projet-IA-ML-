@@ -14,3 +14,7 @@ httpx==0.28.1
 
 # Collecte Inside Airbnb
 requests>=2.32,<3
+
+# Comparaison des modèles et graphiques
+xgboost==3.4.1
+matplotlib==3.11.2

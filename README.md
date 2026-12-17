@@ -139,3 +139,7 @@ Collecte et fusion vérifiées sur les quatre territoires. Le fichier fusionné 
 ## Prétraitement
 
 Après la fusion et l’installation des dépendances, lancer `python -m scripts.pretraitement`. Le [guide de préparation](documents/Pretraitement.md) détaille les contrôles, les choix de nettoyage et la sélection des 15 variables de l’API. Utiliser uniquement les partitions `train` et `test` de `data/processed/listings_nettoyes.csv.gz` pour la modélisation.
+
+## Analyse et modèle de prix
+
+Le [rapport IA](documents/ia/README.md) présente les distributions, les résultats par territoire et la comparaison temporelle des modèles. XGBoost a été sélectionné sur juin 2026. Le pipeline entraîné dans `models/price_model.joblib` est directement utilisable par [l’API](backend/README.md) après installation des dépendances. Les données individuelles restent locales.
