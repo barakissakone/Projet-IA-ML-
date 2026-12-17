@@ -19,7 +19,15 @@ Les données proviennent d'[Inside Airbnb](https://insideairbnb.com/get-the-data
 - Paris
 - Pays Basque
 
-La collecte concernera l'ensemble des fichiers `listings.csv.gz`, pour toutes les dates disponibles.
+Les 16 archives publiques disponibles au 17 décembre 2026 regroupent 397 647 observations sur quatre dates par territoire. La [procédure de collecte et de fusion](documents/Collecte.md) explique comment reproduire le fichier brut localement depuis la racine du dépôt.
+
+```sh
+python -m pip install requests
+python scripts/collecte.py
+python scripts/fusion.py
+```
+
+Le fichier obtenu se trouve dans `data/processed/listings_fusion.csv.gz`. Git ignore les archives et le fichier fusionné.
 
 ## Membres du groupe et répartition des tâches
 
@@ -126,4 +134,4 @@ Projet-IA-ML-/
 
 ## État d'avancement
 
-**Projet en cours d'initialisation.**
+Collecte et fusion vérifiées sur les quatre territoires. Le fichier fusionné conserve les valeurs brutes pour le prétraitement.
