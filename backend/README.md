@@ -7,6 +7,7 @@ API d'estimation du prix par nuit, en Python avec FastAPI.
 Depuis la racine du projet :
 
 ```bash
+python --version   # 3.12 ou plus récent
 pip install -r requirements.txt
 python -m uvicorn backend.main:app --reload --port 8001
 ```
@@ -17,9 +18,10 @@ Documentation interactive : http://127.0.0.1:8001/docs
 
 1. Le site envoie le logement à `POST /api/predict`.
 2. `schemas.py` vérifie les valeurs reçues.
-3. `features.py` les transforme en colonnes, avec une colonne 0/1 par équipement.
-4. `model.py` charge `models/price_model.joblib` et calcule le prix.
-5. `main.py` renvoie `{"price": ...}` au site.
+3. `features_v3.py` les transforme en colonnes : équipements en 0/1, durée du séjour (2 nuits sans dates), position (centre du quartier sans adresse), surface.
+4. `preparation_v3.py` convertit les colonnes en nombres, puis `model_v3.py` calcule le prix avec le modèle de `models/v3/`.
+5. `comparables.py` compte les annonces semblables et leur prix médian réel. Ce contexte ne change pas le prix : si `annonces.npz` manque, `context` est absent et le prix est renvoyé quand même. Aucune annonce trouvée donne `"count": 0`.
+6. `main.py` renvoie `{"price": ..., "model": ..., "context": {...}}`.
 
 | Code | Signification |
 |------|---------------|
@@ -28,17 +30,19 @@ Documentation interactive : http://127.0.0.1:8001/docs
 | 500 | Le modèle a échoué ou a produit un prix inexploitable |
 | 503 | Aucun modèle dans `models/` |
 
-`GET /api/health` indique si un modèle est disponible.
+`GET /api/addresses?zone=&q=` interroge le service public d'adresses de l'IGN (connexion Internet nécessaire). S'il est indisponible, le quartier suffit.
 
-## Ajouter le modèle
+`GET /api/health` indique si un modèle est disponible. `GET /api/market` et `GET /api/models` renvoient les résultats calculés à l'avance dans `backend/resultats/`.
 
-Enregistrer un `Pipeline` scikit-learn complet, encodage des textes compris, entraîné sur les colonnes `FEATURE_COLUMNS` de `features.py` et qui prédit un prix en euros :
+## Modèles
+
+Le modèle utilisé est dans `models/v3/` (voir `documents/modelisation/README.md`). S'il est absent, l'API prend celui de `models/v2/`, puis cherche `models/price_model.joblib`. Pour en fournir un, enregistrer un `Pipeline` scikit-learn complet, encodage des textes compris, entraîné sur les colonnes `FEATURE_COLUMNS` de `features.py` et qui prédit un prix en euros :
 
 ```python
 joblib.dump(pipeline, "models/price_model.joblib")
 ```
 
-L'API trouve le premier modèle déposé sans redémarrage. Pour en remplacer un, il faut la relancer.
+Après un changement de modèle, relancer l'API.
 
 ## Tests
 

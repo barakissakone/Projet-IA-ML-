@@ -5,7 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sklearn.dummy import DummyRegressor
 
-from backend import model
+from backend import model, model_v2, model_v3
 from backend.features import AMENITY_COLUMNS, FEATURE_COLUMNS, listing_to_row
 from backend.main import app
 
@@ -28,6 +28,8 @@ def model_path(tmp_path, monkeypatch):
     """Chaque test part sans modèle, dans un dossier temporaire."""
     path = tmp_path / "price_model.joblib"
     monkeypatch.setattr(model, "MODEL_PATH", path)
+    monkeypatch.setattr(model_v2, "DOSSIER", tmp_path / "v2")
+    monkeypatch.setattr(model_v3, "DOSSIER", tmp_path / "v3")
     model.load_model.cache_clear()
     yield path
     model.load_model.cache_clear()
@@ -47,7 +49,7 @@ def test_model_is_used_as_soon_as_it_is_added(model_path):
     save_constant_model(model_path, 87.456)
     response = client.post("/api/predict", json=LISTING)
     assert response.status_code == 200
-    assert response.json() == {"price": 87.46}
+    assert response.json() == {"price": 87.46, "model": "DummyRegressor"}
 
 
 def test_negative_price_is_refused(model_path):
