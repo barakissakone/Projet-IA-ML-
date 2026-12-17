@@ -1,0 +1,51 @@
+modele,zone,n,MAE,RMSE,R2,erreur_mediane,non_positifs
+Régression linéaire simple,Ensemble,5545,117.7533,406.0021,0.0921,75.7438,0
+Régression linéaire simple,Séjours de 7 nuits ou moins,4838,118.8050,430.3365,0.0874,72.6057,0
+Régression linéaire simple,bordeaux,594,127.0735,156.4828,-0.2767,103.3756,0
+Régression linéaire simple,lyon,466,111.3430,167.7598,-0.3961,84.9676,0
+Régression linéaire simple,paris,3985,113.0057,438.2184,0.0921,65.7701,0
+Régression linéaire simple,pays-basque,500,150.4933,492.1464,0.0841,92.3526,0
+Médiane,Ensemble,5545,125.2226,429.6502,-0.0168,74.0000,0
+Médiane,Séjours de 7 nuits ou moins,4838,128.3195,455.8849,-0.0242,71.0000,0
+Médiane,bordeaux,594,100.2244,142.0226,-0.0517,91.8350,0
+Médiane,lyon,466,85.9957,146.9805,-0.0717,81.5000,0
+Médiane,paris,3985,131.3980,466.6635,-0.0295,70.6000,0
+Médiane,pays-basque,500,142.2616,517.1502,-0.0113,71.1250,0
+Régression linéaire multiple,Ensemble,5545,95.6420,387.0911,0.1747,60.5509,244
+Régression linéaire multiple,Séjours de 7 nuits ou moins,4838,97.6448,410.4093,0.1700,61.0252,125
+Régression linéaire multiple,bordeaux,594,75.8549,115.3536,0.3062,56.2315,89
+Régression linéaire multiple,lyon,466,69.7860,144.7538,-0.0394,47.9297,46
+Régression linéaire multiple,paris,3985,100.0235,417.9332,0.1742,63.0511,77
+Régression linéaire multiple,pays-basque,500,108.3258,484.0233,0.1141,60.8571,32
+Régression linéaire multiple (log),Ensemble,5545,78.3641,373.5586,0.2314,35.7772,0
+Régression linéaire multiple (log),Séjours de 7 nuits ou moins,4838,82.9106,396.4604,0.2254,38.7282,0
+Régression linéaire multiple (log),bordeaux,594,45.7677,98.4220,0.4949,22.9178,0
+Régression linéaire multiple (log),lyon,466,45.6907,140.0728,0.0267,22.9164,0
+Régression linéaire multiple (log),paris,3985,85.1351,401.8324,0.2366,41.0985,0
+Régression linéaire multiple (log),pays-basque,500,93.5757,480.4803,0.1270,32.5449,0
+Random Forest,Ensemble,5545,78.6201,379.8270,0.2054,35.8807,0
+Random Forest,Séjours de 7 nuits ou moins,4838,83.3195,403.3684,0.1982,39.6749,0
+Random Forest,bordeaux,594,45.5435,98.6046,0.4931,23.5255,0
+Random Forest,lyon,466,42.7400,129.6266,0.1665,22.5344,0
+Random Forest,paris,3985,86.2057,409.7457,0.2063,41.9274,0
+Random Forest,pays-basque,500,90.8979,484.3872,0.1127,32.3417,0
+XGBoost,Ensemble,5545,77.2324,377.7352,0.2141,35.3892,0
+XGBoost,Séjours de 7 nuits ou moins,4838,81.7627,401.1110,0.2071,38.8452,0
+XGBoost,bordeaux,594,44.6089,96.4555,0.5149,23.1265,0
+XGBoost,lyon,466,41.2326,127.9510,0.1879,21.8068,0
+XGBoost,paris,3985,84.7643,407.5432,0.2148,41.3850,0
+XGBoost,pays-basque,500,89.5114,481.9794,0.1215,33.6607,0
+XGBoost profond,Ensemble,5545,77.6538,379.6907,0.2059,35.1256,0
+XGBoost profond,Séjours de 7 nuits ou moins,4838,82.2907,403.2825,0.1985,38.5415,0
+XGBoost profond,bordeaux,594,43.6048,95.7391,0.5221,22.0147,0
+XGBoost profond,lyon,466,41.0465,127.5529,0.1929,22.6690,0
+XGBoost profond,paris,3985,85.4762,410.0009,0.2053,40.7992,0
+XGBoost profond,pays-basque,500,89.8779,482.6747,0.1190,31.8899,0
+CatBoost,Ensemble,5545,77.5888,378.7317,0.2099,35.2706,0
+CatBoost,Séjours de 7 nuits ou moins,4838,82.1644,402.2010,0.2028,38.6533,0
+CatBoost,bordeaux,594,43.0236,94.6231,0.5332,21.4869,0
+CatBoost,lyon,466,40.4616,127.1131,0.1985,21.4511,0
+CatBoost,paris,3985,85.5564,408.6889,0.2104,41.4306,0
+CatBoost,pays-basque,500,89.7531,483.5561,0.1158,33.1048,0
+Régression linéaire simple,lyon (modèle propre à la ville),466,56.2675,133.8596,0.1111,37.0137,0
+Régression linéaire simple,paris (modèle propre à la ville),3985,124.4754,434.8090,0.1062,79.7204,0
