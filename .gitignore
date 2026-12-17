@@ -45,3 +45,7 @@ yarn-error.log*
 Thumbs.db
 desktop.ini
 *.gz 
+
+# --- Fichier fusionné et journaux d'entraînement ---
+data/listings_fusion.csv
+catboost_info/

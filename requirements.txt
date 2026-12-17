@@ -1,12 +1,15 @@
+# Python 3.12 ou plus récent.
+
 # API
 fastapi==0.136.3
 uvicorn==0.47.0
 
-# Données et modèle : garder la même version de scikit-learn
-# pour entraîner le modèle et pour le charger dans l'API.
+# Données et modèles : garder les mêmes versions sur toutes les machines.
 pandas==3.0.3
 scikit-learn==1.8.0
 joblib==1.5.3
+xgboost==3.4.1
+catboost==1.2.10
 
 # Tests
 pytest
@@ -14,3 +17,9 @@ httpx==0.28.1
 
 # Collecte Inside Airbnb
 requests>=2.32,<3
+
+# Notebooks
+ipykernel
+
+# Graphiques
+matplotlib==3.11.2
