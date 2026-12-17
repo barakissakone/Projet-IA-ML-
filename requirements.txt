@@ -1,0 +1,13 @@
+# API
+fastapi==0.136.3
+uvicorn==0.47.0
+
+# Données et modèle : garder la même version de scikit-learn
+# pour entraîner le modèle et pour le charger dans l'API.
+pandas==3.0.3
+scikit-learn==1.8.0
+joblib==1.5.3
+
+# Tests
+pytest
+httpx==0.28.1
