@@ -1,0 +1,1405 @@
+{
+ "nom": "XGBoost optimisé",
+ "fichier": "modele.ubj",
+ "log": true,
+ "entraine_le": "2026-12-17",
+ "annonces_entrainement": 75468,
+ "nuits_par_defaut": 2,
+ "versions": {
+  "python": "3.12.13",
+  "scikit-learn": "1.8.0",
+  "pandas": "3.0.3",
+  "numpy": "2.5.5",
+  "xgboost": "3.4.1"
+ },
+ "ecart_median_juin": {
+  "bonne": 0.195,
+  "moyenne": 0.231,
+  "faible": 0.344
+ },
+ "centres": {
+  "bordeaux|3M-Bourgailh": [
+   44.80345,
+   -0.6747
+  ],
+  "bordeaux|Ambars-et-Lagrave": [
+   44.93159,
+   -0.49618
+  ],
+  "bordeaux|Ambs": [
+   45.00134,
+   -0.53277
+  ],
+  "bordeaux|Arago-La Chataigneraie": [
+   44.79261,
+   -0.64783
+  ],
+  "bordeaux|Arlac": [
+   44.82378,
+   -0.62327
+  ],
+  "bordeaux|Artigues-Prs-Bordeaux": [
+   44.8624,
+   -0.48893
+  ],
+  "bordeaux|Bassens": [
+   44.90152,
+   -0.51287
+  ],
+  "bordeaux|Beaudsert": [
+   44.83631,
+   -0.6842
+  ],
+  "bordeaux|Beutre": [
+   44.81545,
+   -0.6979
+  ],
+  "bordeaux|Bgles": [
+   44.80778,
+   -0.55579
+  ],
+  "bordeaux|Blanquefort": [
+   44.91469,
+   -0.63566
+  ],
+  "bordeaux|Bordeaux Maritime": [
+   44.86401,
+   -0.55897
+  ],
+  "bordeaux|Bordeaux Sud": [
+   44.82961,
+   -0.56505
+  ],
+  "bordeaux|Bouliac": [
+   44.81966,
+   -0.50523
+  ],
+  "bordeaux|Bourran": [
+   44.84416,
+   -0.63422
+  ],
+  "bordeaux|Brivazac-Candau": [
+   44.80691,
+   -0.61438
+  ],
+  "bordeaux|Bruges": [
+   44.88013,
+   -0.60507
+  ],
+  "bordeaux|Cap de Bos": [
+   44.79062,
+   -0.68461
+  ],
+  "bordeaux|Capeyron": [
+   44.85146,
+   -0.64648
+  ],
+  "bordeaux|Carbon-Blanc": [
+   44.8952,
+   -0.50466
+  ],
+  "bordeaux|Casino": [
+   44.8081,
+   -0.62957
+  ],
+  "bordeaux|Caudran": [
+   44.84907,
+   -0.61313
+  ],
+  "bordeaux|Centre ville (Bordeaux)": [
+   44.84038,
+   -0.57836
+  ],
+  "bordeaux|Centre ville (Merignac)": [
+   44.84016,
+   -0.65054
+  ],
+  "bordeaux|Chartrons - Grand Parc - Jardin Public": [
+   44.85332,
+   -0.57537
+  ],
+  "bordeaux|Chemin Long": [
+   44.82004,
+   -0.66297
+  ],
+  "bordeaux|Chiquet-Fontaudin": [
+   44.80219,
+   -0.62272
+  ],
+  "bordeaux|Eysines": [
+   44.88177,
+   -0.64216
+  ],
+  "bordeaux|Floirac": [
+   44.83613,
+   -0.5278
+  ],
+  "bordeaux|France Alouette": [
+   44.79432,
+   -0.67186
+  ],
+  "bordeaux|Gambetta-Mairie-Lissandre": [
+   44.85442,
+   -0.53453
+  ],
+  "bordeaux|Gradignan": [
+   44.77217,
+   -0.61177
+  ],
+  "bordeaux|La Bastide": [
+   44.84419,
+   -0.55186
+  ],
+  "bordeaux|La Glacire": [
+   44.83374,
+   -0.62077
+  ],
+  "bordeaux|La Paillre-Compostelle": [
+   44.7951,
+   -0.60792
+  ],
+  "bordeaux|Le Bourg": [
+   44.80622,
+   -0.63283
+  ],
+  "bordeaux|Le Bouscat": [
+   44.86444,
+   -0.59768
+  ],
+  "bordeaux|Le Burck": [
+   44.81581,
+   -0.63981
+  ],
+  "bordeaux|Le Haillan": [
+   44.87515,
+   -0.67843
+  ],
+  "bordeaux|Le Monteil": [
+   44.80309,
+   -0.65541
+  ],
+  "bordeaux|Le Taillan-Mdoc": [
+   44.90602,
+   -0.67869
+  ],
+  "bordeaux|Le Vallon-Les Echoppes": [
+   44.81304,
+   -0.62594
+  ],
+  "bordeaux|Les Eyquems": [
+   44.83037,
+   -0.64769
+  ],
+  "bordeaux|Lormont": [
+   44.87487,
+   -0.52228
+  ],
+  "bordeaux|Magonty": [
+   44.79435,
+   -0.69646
+  ],
+  "bordeaux|Martignas-sur-Jalle": [
+   44.84543,
+   -0.78006
+  ],
+  "bordeaux|Nansouty - Saint Gens": [
+   44.82274,
+   -0.57265
+  ],
+  "bordeaux|Nos": [
+   44.81132,
+   -0.63903
+  ],
+  "bordeaux|Palmer-Gravires-Cavailles": [
+   44.85801,
+   -0.52184
+  ],
+  "bordeaux|Parempuyre": [
+   44.95143,
+   -0.60599
+  ],
+  "bordeaux|Plaisance-Loret-Maregue": [
+   44.85176,
+   -0.50869
+  ],
+  "bordeaux|Saige": [
+   44.78997,
+   -0.63252
+  ],
+  "bordeaux|Saint Augustin - Tauzin - Alphonse Dupeux": [
+   44.83166,
+   -0.58827
+  ],
+  "bordeaux|Saint-Aubin-de-Mdoc": [
+   44.91802,
+   -0.73181
+  ],
+  "bordeaux|Saint-Louis-de-Montferrand": [
+   44.95333,
+   -0.53373
+  ],
+  "bordeaux|Saint-Mdard-en-Jalles": [
+   44.89348,
+   -0.72241
+  ],
+  "bordeaux|Saint-Vincent-de-Paul": [
+   44.95934,
+   -0.47556
+  ],
+  "bordeaux|Sardine": [
+   44.7991,
+   -0.63169
+  ],
+  "bordeaux|Talence": [
+   44.81148,
+   -0.58675
+  ],
+  "bordeaux|Toctoucau": [
+   44.76859,
+   -0.72544
+  ],
+  "bordeaux|Verthamon": [
+   44.81765,
+   -0.61487
+  ],
+  "bordeaux|Villenave-d'Ornon": [
+   44.77408,
+   -0.56859
+  ],
+  "lyon|1er Arrondissement": [
+   45.76947,
+   4.833
+  ],
+  "lyon|2e Arrondissement": [
+   45.75586,
+   4.83129
+  ],
+  "lyon|3e Arrondissement": [
+   45.7562,
+   4.86497
+  ],
+  "lyon|4e Arrondissement": [
+   45.77707,
+   4.83261
+  ],
+  "lyon|5e Arrondissement": [
+   45.7593,
+   4.82415
+  ],
+  "lyon|6e Arrondissement": [
+   45.76778,
+   4.85299
+  ],
+  "lyon|7e Arrondissement": [
+   45.74665,
+   4.84226
+  ],
+  "lyon|8e Arrondissement": [
+   45.73754,
+   4.86839
+  ],
+  "lyon|9e Arrondissement": [
+   45.77767,
+   4.80644
+  ],
+  "paris|Batignolles-Monceau": [
+   48.88527,
+   2.31188
+  ],
+  "paris|Bourse": [
+   48.8678,
+   2.34811
+  ],
+  "paris|Buttes-Chaumont": [
+   48.88298,
+   2.38204
+  ],
+  "paris|Buttes-Montmartre": [
+   48.88891,
+   2.34272
+  ],
+  "paris|Entrepôt": [
+   48.8734,
+   2.35978
+  ],
+  "paris|Gobelins": [
+   48.82859,
+   2.35607
+  ],
+  "paris|Hôtel-de-Ville": [
+   48.85629,
+   2.35714
+  ],
+  "paris|Louvre": [
+   48.86327,
+   2.34184
+  ],
+  "paris|Luxembourg": [
+   48.85154,
+   2.33508
+  ],
+  "paris|Ménilmontant": [
+   48.86734,
+   2.39789
+  ],
+  "paris|Observatoire": [
+   48.83129,
+   2.32517
+  ],
+  "paris|Opéra": [
+   48.87849,
+   2.33984
+  ],
+  "paris|Palais-Bourbon": [
+   48.85708,
+   2.30841
+  ],
+  "paris|Panthéon": [
+   48.84453,
+   2.34891
+  ],
+  "paris|Passy": [
+   48.85996,
+   2.27842
+  ],
+  "paris|Popincourt": [
+   48.85967,
+   2.37715
+  ],
+  "paris|Reuilly": [
+   48.84572,
+   2.38875
+  ],
+  "paris|Temple": [
+   48.86372,
+   2.35881
+  ],
+  "paris|Vaugirard": [
+   48.84355,
+   2.295
+  ],
+  "paris|Élysée": [
+   48.87276,
+   2.31083
+  ],
+  "pays-basque|Ahaxe-Alciette-Bascassan": [
+   43.14412,
+   -1.16657
+  ],
+  "pays-basque|Ahetze": [
+   43.40396,
+   -1.57112
+  ],
+  "pays-basque|Aincille": [
+   43.14382,
+   -1.19496
+  ],
+  "pays-basque|Ainhice-Mongelos": [
+   43.20454,
+   -1.15861
+  ],
+  "pays-basque|Ainhoa": [
+   43.30618,
+   -1.49515
+  ],
+  "pays-basque|Aldudes": [
+   43.09908,
+   -1.42807
+  ],
+  "pays-basque|Alos-Sibas-Abense": [
+   43.10801,
+   -0.86848
+  ],
+  "pays-basque|AlÃ§ay-AlÃ§abÃ©hÃ©ty-Sunharette": [
+   43.09674,
+   -0.92126
+  ],
+  "pays-basque|Amendeuix-Oneix": [
+   43.35113,
+   -1.03121
+  ],
+  "pays-basque|Amorots-Succos": [
+   43.37731,
+   -1.1129
+  ],
+  "pays-basque|Anglet": [
+   43.49245,
+   -1.51961
+  ],
+  "pays-basque|Anhaux": [
+   43.16905,
+   -1.2867
+  ],
+  "pays-basque|Arbonne": [
+   43.42664,
+   -1.54627
+  ],
+  "pays-basque|Arbouet-Sussaute": [
+   43.36453,
+   -0.98986
+  ],
+  "pays-basque|Arcangues": [
+   43.43655,
+   -1.5242
+  ],
+  "pays-basque|Arhansus": [
+   43.25748,
+   -1.03893
+  ],
+  "pays-basque|Armendarits": [
+   43.29137,
+   -1.14968
+  ],
+  "pays-basque|ArnÃ©guy": [
+   43.1092,
+   -1.28145
+  ],
+  "pays-basque|Aroue-Ithorots-OlhaÃ¯by": [
+   43.33164,
+   -0.90796
+  ],
+  "pays-basque|Arrast-Larrebieu": [
+   43.29732,
+   -0.84469
+  ],
+  "pays-basque|Arraute-Charritte": [
+   43.40236,
+   -1.10773
+  ],
+  "pays-basque|Ascain": [
+   43.34719,
+   -1.63086
+  ],
+  "pays-basque|Ascarat": [
+   43.17047,
+   -1.25681
+  ],
+  "pays-basque|Aussurucq": [
+   43.13735,
+   -0.95344
+  ],
+  "pays-basque|Ayherre": [
+   43.39118,
+   -1.2519
+  ],
+  "pays-basque|AÃ¯cirits-Camou-Suhast": [
+   43.36132,
+   -1.01837
+  ],
+  "pays-basque|Banca": [
+   43.12568,
+   -1.37486
+  ],
+  "pays-basque|Barcus": [
+   43.18641,
+   -0.77383
+  ],
+  "pays-basque|Bardos": [
+   43.47183,
+   -1.20356
+  ],
+  "pays-basque|Bassussarry": [
+   43.44461,
+   -1.50404
+  ],
+  "pays-basque|Bayonne": [
+   43.49157,
+   -1.47406
+  ],
+  "pays-basque|Beyrie-sur-Joyeuse": [
+   43.32282,
+   -1.08352
+  ],
+  "pays-basque|Biarritz": [
+   43.48025,
+   -1.55683
+  ],
+  "pays-basque|Bidache": [
+   43.4799,
+   -1.14255
+  ],
+  "pays-basque|Bidarray": [
+   43.26718,
+   -1.35585
+  ],
+  "pays-basque|Bidart": [
+   43.43929,
+   -1.5854
+  ],
+  "pays-basque|Biriatou": [
+   43.33439,
+   -1.74252
+  ],
+  "pays-basque|Bonloc": [
+   43.36848,
+   -1.2665
+  ],
+  "pays-basque|Boucau": [
+   43.52756,
+   -1.48119
+  ],
+  "pays-basque|Briscous": [
+   43.46107,
+   -1.33377
+  ],
+  "pays-basque|BÃ©guios": [
+   43.35925,
+   -1.09412
+  ],
+  "pays-basque|BÃ©hasque-Lapiste": [
+   43.32683,
+   -1.01134
+  ],
+  "pays-basque|Cambo-les-Bains": [
+   43.35978,
+   -1.39872
+  ],
+  "pays-basque|Came": [
+   43.4762,
+   -1.10272
+  ],
+  "pays-basque|Camou-Cihigue": [
+   43.12072,
+   -0.91094
+  ],
+  "pays-basque|Caro": [
+   43.15334,
+   -1.21851
+  ],
+  "pays-basque|Charritte-de-Bas": [
+   43.30087,
+   -0.88986
+  ],
+  "pays-basque|ChÃ©raute": [
+   43.23084,
+   -0.86922
+  ],
+  "pays-basque|Ciboure": [
+   43.38136,
+   -1.66825
+  ],
+  "pays-basque|Domezain-Berraute": [
+   43.33513,
+   -0.96151
+  ],
+  "pays-basque|Espelette": [
+   43.34122,
+   -1.44855
+  ],
+  "pays-basque|EspÃ¨s-Undurein": [
+   43.27606,
+   -0.88404
+  ],
+  "pays-basque|EstÃ©renÃ§uby": [
+   43.10064,
+   -1.19529
+  ],
+  "pays-basque|Etcharry": [
+   43.3223,
+   -0.92393
+  ],
+  "pays-basque|Gabat": [
+   43.3661,
+   -1.03399
+  ],
+  "pays-basque|Gamarthe": [
+   43.18871,
+   -1.15282
+  ],
+  "pays-basque|Garindein": [
+   43.20944,
+   -0.91238
+  ],
+  "pays-basque|Garris": [
+   43.34234,
+   -1.05944
+  ],
+  "pays-basque|Gotein-Libarrenx": [
+   43.18758,
+   -0.90078
+  ],
+  "pays-basque|Guiche": [
+   43.51259,
+   -1.20076
+  ],
+  "pays-basque|GuÃ©thary": [
+   43.4228,
+   -1.60715
+  ],
+  "pays-basque|Halsou": [
+   43.38389,
+   -1.41541
+  ],
+  "pays-basque|Hasparren": [
+   43.38298,
+   -1.3147
+  ],
+  "pays-basque|Haux": [
+   43.07776,
+   -0.84842
+  ],
+  "pays-basque|Hendaye": [
+   43.36899,
+   -1.76882
+  ],
+  "pays-basque|Hosta": [
+   43.15974,
+   -1.08689
+  ],
+  "pays-basque|HÃ©lette": [
+   43.30717,
+   -1.24635
+  ],
+  "pays-basque|Ibarrolle": [
+   43.18947,
+   -1.10582
+  ],
+  "pays-basque|Idaux-Mendy": [
+   43.17516,
+   -0.91583
+  ],
+  "pays-basque|Iholdy": [
+   43.28557,
+   -1.17267
+  ],
+  "pays-basque|Irissarry": [
+   43.25715,
+   -1.23176
+  ],
+  "pays-basque|IroulÃ©guy": [
+   43.17846,
+   -1.29503
+  ],
+  "pays-basque|Ispoure": [
+   43.17116,
+   -1.23516
+  ],
+  "pays-basque|Isturits": [
+   43.36362,
+   -1.20321
+  ],
+  "pays-basque|Itxassou": [
+   43.33042,
+   -1.40546
+  ],
+  "pays-basque|Jatxou": [
+   43.38871,
+   -1.4305
+  ],
+  "pays-basque|Jaxu": [
+   43.19916,
+   -1.19051
+  ],
+  "pays-basque|Juxue": [
+   43.23521,
+   -1.05368
+  ],
+  "pays-basque|L'HÃ´pital-Saint-Blaise": [
+   43.24842,
+   -0.76794
+  ],
+  "pays-basque|La Bastide-Clairence": [
+   43.43047,
+   -1.25746
+  ],
+  "pays-basque|Labets-Biscay": [
+   43.38046,
+   -1.05013
+  ],
+  "pays-basque|Lacarre": [
+   43.1879,
+   -1.17101
+  ],
+  "pays-basque|Lacarry-Arhan-Charritte-de-Haut": [
+   43.08542,
+   -0.92681
+  ],
+  "pays-basque|Laguinge-Restoue": [
+   43.09638,
+   -0.86233
+  ],
+  "pays-basque|Lahonce": [
+   43.48331,
+   -1.39269
+  ],
+  "pays-basque|Lantabat": [
+   43.25683,
+   -1.12511
+  ],
+  "pays-basque|Larceveau-Arros-Cibits": [
+   43.2259,
+   -1.08863
+  ],
+  "pays-basque|Larrau": [
+   43.01834,
+   -0.95342
+  ],
+  "pays-basque|Larressore": [
+   43.37219,
+   -1.43904
+  ],
+  "pays-basque|Larribar-Sorhapuru": [
+   43.29377,
+   -1.01197
+  ],
+  "pays-basque|Lasse": [
+   43.15689,
+   -1.26019
+  ],
+  "pays-basque|Lecumberry": [
+   43.14212,
+   -1.14598
+  ],
+  "pays-basque|Lichans-Sunhar": [
+   43.09576,
+   -0.8835
+  ],
+  "pays-basque|Lichos": [
+   43.30788,
+   -0.88034
+  ],
+  "pays-basque|Licq-AthÃ©rey": [
+   43.07226,
+   -0.87638
+  ],
+  "pays-basque|Louhossoa": [
+   43.31744,
+   -1.35463
+  ],
+  "pays-basque|Macaye": [
+   43.32217,
+   -1.32605
+  ],
+  "pays-basque|Masparraute": [
+   43.39405,
+   -1.10274
+  ],
+  "pays-basque|MaulÃ©on-Licharre": [
+   43.22333,
+   -0.88659
+  ],
+  "pays-basque|Mendionde": [
+   43.34874,
+   -1.27827
+  ],
+  "pays-basque|Menditte": [
+   43.16354,
+   -0.89152
+  ],
+  "pays-basque|Mendive": [
+   43.10965,
+   -1.12927
+  ],
+  "pays-basque|Moncayolle-Larrory-Mendibieu": [
+   43.26805,
+   -0.84334
+  ],
+  "pays-basque|Montory": [
+   43.09887,
+   -0.8177
+  ],
+  "pays-basque|Mouguerre": [
+   43.47546,
+   -1.42034
+  ],
+  "pays-basque|Musculdy": [
+   43.19789,
+   -0.99309
+  ],
+  "pays-basque|MÃ©harin": [
+   43.33607,
+   -1.15281
+  ],
+  "pays-basque|Ordiarp": [
+   43.18658,
+   -0.94495
+  ],
+  "pays-basque|OrÃ¨gue": [
+   43.41787,
+   -1.18025
+  ],
+  "pays-basque|Osserain-Rivareyte": [
+   43.37599,
+   -0.95042
+  ],
+  "pays-basque|OssÃ¨s": [
+   43.24187,
+   -1.28498
+  ],
+  "pays-basque|Pagolle": [
+   43.22474,
+   -0.99055
+  ],
+  "pays-basque|Roquiague": [
+   43.18845,
+   -0.83982
+  ],
+  "pays-basque|Saint-Esteben": [
+   43.33662,
+   -1.20877
+  ],
+  "pays-basque|Saint-Jean-Pied-de-Port": [
+   43.16284,
+   -1.2376
+  ],
+  "pays-basque|Saint-Jean-de-Luz": [
+   43.39469,
+   -1.65012
+  ],
+  "pays-basque|Saint-Jean-le-Vieux": [
+   43.1654,
+   -1.1999
+  ],
+  "pays-basque|Saint-Just-Ibarre": [
+   43.19226,
+   -1.05537
+  ],
+  "pays-basque|Saint-Martin-d'Arberoue": [
+   43.34534,
+   -1.19044
+  ],
+  "pays-basque|Saint-Martin-d'Arrossa": [
+   43.23258,
+   -1.30871
+  ],
+  "pays-basque|Saint-Michel": [
+   43.13685,
+   -1.22001
+  ],
+  "pays-basque|Saint-Palais": [
+   43.3242,
+   -1.03525
+  ],
+  "pays-basque|Saint-Pierre-d'Irube": [
+   43.46458,
+   -1.44646
+  ],
+  "pays-basque|Saint-PÃ©e-sur-Nivelle": [
+   43.3561,
+   -1.55086
+  ],
+  "pays-basque|Saint-Ãtienne-de-BaÃ¯gorry": [
+   43.17898,
+   -1.33918
+  ],
+  "pays-basque|Sainte-EngrÃ¢ce": [
+   42.99593,
+   -0.82152
+  ],
+  "pays-basque|Sames": [
+   43.52416,
+   -1.16274
+  ],
+  "pays-basque|Sare": [
+   43.31208,
+   -1.58022
+  ],
+  "pays-basque|Sauguis-Saint-Ãtienne": [
+   43.15757,
+   -0.8896
+  ],
+  "pays-basque|SouraÃ¯de": [
+   43.34103,
+   -1.47818
+  ],
+  "pays-basque|Suhescun": [
+   43.23574,
+   -1.19615
+  ],
+  "pays-basque|Tardets-Sorholus": [
+   43.11722,
+   -0.86162
+  ],
+  "pays-basque|Trois-Villes": [
+   43.13582,
+   -0.87683
+  ],
+  "pays-basque|Uhart-Cize": [
+   43.16339,
+   -1.2442
+  ],
+  "pays-basque|Uhart-Mixe": [
+   43.28052,
+   -1.01599
+  ],
+  "pays-basque|Urcuit": [
+   43.48813,
+   -1.3559
+  ],
+  "pays-basque|Urepel": [
+   43.06714,
+   -1.41591
+  ],
+  "pays-basque|Urrugne": [
+   43.36608,
+   -1.69185
+  ],
+  "pays-basque|Urt": [
+   43.48982,
+   -1.29619
+  ],
+  "pays-basque|Ustaritz": [
+   43.40486,
+   -1.46743
+  ],
+  "pays-basque|Villefranque": [
+   43.44128,
+   -1.45422
+  ],
+  "pays-basque|Viodos-Abense-de-Bas": [
+   43.24207,
+   -0.88014
+  ]
+ },
+ "preparation": {
+  "colonnes": [
+   "zone",
+   "property_type",
+   "room_type",
+   "accommodates",
+   "bedrooms",
+   "beds",
+   "bathrooms",
+   "Wifi",
+   "Kitchen",
+   "Washer",
+   "TV",
+   "Air conditioning",
+   "Elevator",
+   "Free parking",
+   "Pool",
+   "quartier",
+   "nuits",
+   "Dishwasher",
+   "Hot tub",
+   "Beach access",
+   "Indoor fireplace",
+   "latitude",
+   "longitude",
+   "surface",
+   "ete_basque"
+  ],
+  "categories": {
+   "zone": [
+    "bordeaux",
+    "lyon",
+    "paris",
+    "pays-basque"
+   ],
+   "property_type": [
+    "home",
+    "hotel",
+    "loft",
+    "rental unit",
+    "villa"
+   ],
+   "room_type": [
+    "Entire home/apt",
+    "Hotel room",
+    "Private room",
+    "Shared room"
+   ]
+  },
+  "quartiers": {
+   "bordeaux|3M-Bourgailh": -0.0007317160102850008,
+   "bordeaux|Ambars-et-Lagrave": -0.1896375245950197,
+   "bordeaux|Ambs": -0.08271440207713036,
+   "bordeaux|Arago-La Chataigneraie": -0.05022261209812468,
+   "bordeaux|Arlac": -0.09433142664246566,
+   "bordeaux|Artigues-Prs-Bordeaux": 0.007336447357781632,
+   "bordeaux|Bassens": -0.11124349877316289,
+   "bordeaux|Beaudsert": 0.006494764394078797,
+   "bordeaux|Beutre": -0.001921788089832035,
+   "bordeaux|Bgles": -0.12218635384645242,
+   "bordeaux|Blanquefort": -0.011703426156185236,
+   "bordeaux|Bordeaux Maritime": 0.012694081247247921,
+   "bordeaux|Bordeaux Sud": 0.0637641323893848,
+   "bordeaux|Bouliac": 0.059835189903135404,
+   "bordeaux|Bourran": -0.3455713314630771,
+   "bordeaux|Brivazac-Candau": -0.06075128433427714,
+   "bordeaux|Bruges": 0.003105006365406837,
+   "bordeaux|Cap de Bos": -0.07304973230258516,
+   "bordeaux|Capeyron": -0.10754959427629211,
+   "bordeaux|Carbon-Blanc": -0.10301373201423383,
+   "bordeaux|Casino": -0.01493076078190557,
+   "bordeaux|Caudran": 0.03433164649469042,
+   "bordeaux|Centre ville (Bordeaux)": 0.2146221444807988,
+   "bordeaux|Centre ville (Merignac)": -0.12264445377868265,
+   "bordeaux|Chartrons - Grand Parc - Jardin Public": 0.20342474154561732,
+   "bordeaux|Chemin Long": 0.029730890661703147,
+   "bordeaux|Chiquet-Fontaudin": -0.13377390258579844,
+   "bordeaux|Eysines": -0.07225961655693502,
+   "bordeaux|Floirac": -0.09500182725625585,
+   "bordeaux|France Alouette": -0.030951497230462238,
+   "bordeaux|Gambetta-Mairie-Lissandre": -0.14061223686150018,
+   "bordeaux|Gradignan": -0.11346302711688967,
+   "bordeaux|La Bastide": -0.025792205547111906,
+   "bordeaux|La Glacire": -0.03034902584434104,
+   "bordeaux|La Paillre-Compostelle": -0.0689102733132725,
+   "bordeaux|Le Bourg": -0.02080802362015421,
+   "bordeaux|Le Bouscat": 0.10183216472600319,
+   "bordeaux|Le Burck": -0.048938521806007294,
+   "bordeaux|Le Haillan": -0.056916127950601095,
+   "bordeaux|Le Monteil": -0.10304585215323994,
+   "bordeaux|Le Taillan-Mdoc": 0.00879265339039349,
+   "bordeaux|Le Vallon-Les Echoppes": -0.02432650713813709,
+   "bordeaux|Les Eyquems": -0.09981913818376788,
+   "bordeaux|Lormont": -0.23239188692783735,
+   "bordeaux|Magonty": 0.058493465635567336,
+   "bordeaux|Martignas-sur-Jalle": -0.03302311232086979,
+   "bordeaux|Nansouty - Saint Gens": -0.02695399219173836,
+   "bordeaux|Nos": -0.07386426143469609,
+   "bordeaux|Palmer-Gravires-Cavailles": -0.15335273268089133,
+   "bordeaux|Parempuyre": -0.07716020243146077,
+   "bordeaux|Plaisance-Loret-Maregue": -0.1729107905355563,
+   "bordeaux|Saige": -0.09736203785043607,
+   "bordeaux|Saint Augustin - Tauzin - Alphonse Dupeux": 0.04522708001609536,
+   "bordeaux|Saint-Aubin-de-Mdoc": 0.05891926763140713,
+   "bordeaux|Saint-Louis-de-Montferrand": 0.009072960312557603,
+   "bordeaux|Saint-Mdard-en-Jalles": -0.07394449551510103,
+   "bordeaux|Saint-Vincent-de-Paul": -0.03447668618967493,
+   "bordeaux|Sardine": -0.04457553634321085,
+   "bordeaux|Talence": -0.12597950893443594,
+   "bordeaux|Toctoucau": 0.016179957799676493,
+   "bordeaux|Verthamon": -0.06687558984346251,
+   "bordeaux|Villenave-d'Ornon": -0.14420114971165987,
+   "lyon|1er Arrondissement": 0.08628357560281052,
+   "lyon|2e Arrondissement": 0.16488200688132704,
+   "lyon|3e Arrondissement": -0.054121433471964506,
+   "lyon|4e Arrondissement": 0.005884643011779372,
+   "lyon|5e Arrondissement": 0.020436098183719737,
+   "lyon|6e Arrondissement": 0.05068288397708188,
+   "lyon|7e Arrondissement": -0.06753317523220582,
+   "lyon|8e Arrondissement": -0.21863345362905368,
+   "lyon|9e Arrondissement": -0.06047827231019297,
+   "paris|Batignolles-Monceau": -0.05951355945664549,
+   "paris|Bourse": 0.1314324647722323,
+   "paris|Buttes-Chaumont": -0.2747420624775363,
+   "paris|Buttes-Montmartre": -0.14173315156560734,
+   "paris|Entrepôt": -0.04170053258115062,
+   "paris|Gobelins": -0.23990464348819554,
+   "paris|Hôtel-de-Ville": 0.1814134863401323,
+   "paris|Louvre": 0.3316677255744866,
+   "paris|Luxembourg": 0.24187688041634442,
+   "paris|Ménilmontant": -0.27603858891302774,
+   "paris|Observatoire": -0.13973700957397367,
+   "paris|Opéra": 0.126386907272607,
+   "paris|Palais-Bourbon": 0.24303307393363482,
+   "paris|Panthéon": 0.0964280376328203,
+   "paris|Passy": 0.09064335568578014,
+   "paris|Popincourt": -0.08422479507965065,
+   "paris|Reuilly": -0.18939147023753455,
+   "paris|Temple": 0.1767721943901052,
+   "paris|Vaugirard": -0.02375380355961863,
+   "paris|Élysée": 0.26784201453953,
+   "pays-basque|Ahaxe-Alciette-Bascassan": -0.03169013880221634,
+   "pays-basque|Ahetze": 0.05130716668411696,
+   "pays-basque|Aincille": -0.04650152700886542,
+   "pays-basque|Ainhice-Mongelos": -0.06479895417669124,
+   "pays-basque|Ainhoa": -0.089402795312288,
+   "pays-basque|Aldudes": -0.16253125340822028,
+   "pays-basque|Alos-Sibas-Abense": -0.03569589789127056,
+   "pays-basque|AlÃ§ay-AlÃ§abÃ©hÃ©ty-Sunharette": -0.130002898283365,
+   "pays-basque|Amendeuix-Oneix": 0.002514600934560233,
+   "pays-basque|Amorots-Succos": -0.05143902408812543,
+   "pays-basque|Anglet": 0.05253828290116819,
+   "pays-basque|Anhaux": -0.017768233111991848,
+   "pays-basque|Arbonne": 0.14424430313710723,
+   "pays-basque|Arbouet-Sussaute": -0.05826031390807193,
+   "pays-basque|Arcangues": 0.06377479110777094,
+   "pays-basque|Arhansus": -0.031736201887989535,
+   "pays-basque|Armendarits": -0.04777022655836405,
+   "pays-basque|ArnÃ©guy": -0.06269771729880212,
+   "pays-basque|Aroue-Ithorots-OlhaÃ¯by": 0.026258936468680542,
+   "pays-basque|Arrast-Larrebieu": -0.009907138458233298,
+   "pays-basque|Arraute-Charritte": -0.06964130701953966,
+   "pays-basque|Ascain": -0.015407633187316862,
+   "pays-basque|Ascarat": -0.07544085781550755,
+   "pays-basque|Aussurucq": -0.09260947395317505,
+   "pays-basque|Ayherre": -0.0994671484260445,
+   "pays-basque|AÃ¯cirits-Camou-Suhast": -0.07180022511873652,
+   "pays-basque|Banca": -0.08899462260832604,
+   "pays-basque|Barcus": -0.02074629803946882,
+   "pays-basque|Bardos": -0.08602008305167391,
+   "pays-basque|Bassussarry": 0.15133527893252716,
+   "pays-basque|Bayonne": -0.15951127990613825,
+   "pays-basque|Beyrie-sur-Joyeuse": -0.027125327834883972,
+   "pays-basque|Biarritz": 0.30007830611998976,
+   "pays-basque|Bidache": -0.11393237319706832,
+   "pays-basque|Bidarray": -0.15547092106713734,
+   "pays-basque|Bidart": 0.15861370488627924,
+   "pays-basque|Biriatou": -0.012336632696675764,
+   "pays-basque|Bonloc": -0.051464049443210716,
+   "pays-basque|Boucau": -0.12163557671456206,
+   "pays-basque|Briscous": -0.08942968435130785,
+   "pays-basque|BÃ©hasque-Lapiste": -0.037165396015616664,
+   "pays-basque|Cambo-les-Bains": -0.3680211738426985,
+   "pays-basque|Came": -0.09261681621856178,
+   "pays-basque|Camou-Cihigue": -0.034583632528430434,
+   "pays-basque|Caro": -0.06093715918654925,
+   "pays-basque|Charritte-de-Bas": -0.09341758686553511,
+   "pays-basque|ChÃ©raute": -0.11134340959070647,
+   "pays-basque|Ciboure": -0.0223978218348921,
+   "pays-basque|Domezain-Berraute": -0.07999641291557558,
+   "pays-basque|Espelette": -0.1965886188809416,
+   "pays-basque|EspÃ¨s-Undurein": -0.034997498815875605,
+   "pays-basque|EstÃ©renÃ§uby": -0.09765866356341095,
+   "pays-basque|Etcharry": -0.023386681143831023,
+   "pays-basque|Gabat": -0.029215399361722877,
+   "pays-basque|Garris": -0.013067265100428216,
+   "pays-basque|Gotein-Libarrenx": -0.05609111665447164,
+   "pays-basque|Guiche": -0.1338571121160834,
+   "pays-basque|GuÃ©thary": 0.22128749709514914,
+   "pays-basque|Halsou": -0.07175762045948539,
+   "pays-basque|Hasparren": -0.2761514875198151,
+   "pays-basque|Haux": -0.063923380633692,
+   "pays-basque|Hendaye": -0.0027665110384900654,
+   "pays-basque|Hosta": -0.06981549899276013,
+   "pays-basque|HÃ©lette": -0.04917947282937467,
+   "pays-basque|Ibarrolle": -0.06949657499024553,
+   "pays-basque|Idaux-Mendy": -0.03077369332472671,
+   "pays-basque|Iholdy": -0.048267467310658445,
+   "pays-basque|Irissarry": -0.13316397571754313,
+   "pays-basque|IroulÃ©guy": -0.11414280495767568,
+   "pays-basque|Ispoure": -0.20483959594826565,
+   "pays-basque|Isturits": -0.04355752842829328,
+   "pays-basque|Itxassou": -0.24571965810496452,
+   "pays-basque|Jatxou": -0.0035908444056590807,
+   "pays-basque|Jaxu": -0.06942506712538962,
+   "pays-basque|Juxue": -0.026105377356250802,
+   "pays-basque|L'HÃ´pital-Saint-Blaise": -0.011896550205076782,
+   "pays-basque|La Bastide-Clairence": -0.14746649121574337,
+   "pays-basque|Labets-Biscay": -0.002823271600253354,
+   "pays-basque|Lacarre": -0.03954841293239475,
+   "pays-basque|Lacarry-Arhan-Charritte-de-Haut": -0.042495296266973175,
+   "pays-basque|Laguinge-Restoue": -0.08950116614684595,
+   "pays-basque|Lahonce": -0.05880211716586331,
+   "pays-basque|Lantabat": -0.05854991029919655,
+   "pays-basque|Larceveau-Arros-Cibits": -0.13153345446694611,
+   "pays-basque|Larrau": -0.11023715681217279,
+   "pays-basque|Larressore": -0.10969762996053008,
+   "pays-basque|Larribar-Sorhapuru": -0.015391662379637745,
+   "pays-basque|Lasse": -0.05143368182758975,
+   "pays-basque|Lecumberry": -0.030269506315358186,
+   "pays-basque|Lichans-Sunhar": -0.016175485790307285,
+   "pays-basque|Lichos": 0.0020470845699613167,
+   "pays-basque|Licq-AthÃ©rey": -0.06815555838909956,
+   "pays-basque|Louhossoa": -0.1762737248620747,
+   "pays-basque|Macaye": -0.07384505905659605,
+   "pays-basque|Masparraute": -0.0016605223805282983,
+   "pays-basque|MaulÃ©on-Licharre": -0.25544563125411823,
+   "pays-basque|Mendionde": -0.08162118394147462,
+   "pays-basque|Menditte": -0.04964946473722992,
+   "pays-basque|Mendive": -0.062105337726424216,
+   "pays-basque|Moncayolle-Larrory-Mendibieu": -0.03190336084517897,
+   "pays-basque|Montory": -0.05710469969904961,
+   "pays-basque|Mouguerre": -0.05943728366237576,
+   "pays-basque|Musculdy": -0.057943161254015274,
+   "pays-basque|MÃ©harin": -0.03737003517846474,
+   "pays-basque|Ordiarp": -0.018929801756753635,
+   "pays-basque|OrÃ¨gue": -0.0643649678217592,
+   "pays-basque|Osserain-Rivareyte": -0.08710621464667648,
+   "pays-basque|OssÃ¨s": -0.037647161052138674,
+   "pays-basque|Pagolle": 0.030185679881001987,
+   "pays-basque|Roquiague": -0.08246942424922662,
+   "pays-basque|Saint-Esteben": -0.18822916250452187,
+   "pays-basque|Saint-Jean-Pied-de-Port": -0.19581520553837492,
+   "pays-basque|Saint-Jean-de-Luz": 0.10155104712160963,
+   "pays-basque|Saint-Jean-le-Vieux": -0.2094912471528537,
+   "pays-basque|Saint-Just-Ibarre": -0.08524351160672525,
+   "pays-basque|Saint-Martin-d'Arberoue": -0.14468445432013965,
+   "pays-basque|Saint-Martin-d'Arrossa": -0.04729975208512127,
+   "pays-basque|Saint-Michel": -0.027806357329659193,
+   "pays-basque|Saint-Palais": -0.16721858647426993,
+   "pays-basque|Saint-Pierre-d'Irube": -0.08193827025868572,
+   "pays-basque|Saint-PÃ©e-sur-Nivelle": -0.15167550861293977,
+   "pays-basque|Saint-Ãtienne-de-BaÃ¯gorry": -0.2730999698333348,
+   "pays-basque|Sainte-EngrÃ¢ce": -0.10668622289318325,
+   "pays-basque|Sames": -0.05945765453921856,
+   "pays-basque|Sare": -0.1443064585168603,
+   "pays-basque|Sauguis-Saint-Ãtienne": -0.08411362221025248,
+   "pays-basque|SouraÃ¯de": -0.18274832869001667,
+   "pays-basque|Suhescun": -0.11637666476503636,
+   "pays-basque|Tardets-Sorholus": -0.11538947835851156,
+   "pays-basque|Trois-Villes": -0.02982889262693545,
+   "pays-basque|Uhart-Cize": -0.3968835127734816,
+   "pays-basque|Uhart-Mixe": -0.0628581631331381,
+   "pays-basque|Urcuit": -0.11080469969291046,
+   "pays-basque|Urepel": -0.14584670973411412,
+   "pays-basque|Urrugne": -0.05049362012937313,
+   "pays-basque|Urt": -0.13385335508832663,
+   "pays-basque|Ustaritz": -0.12934364909896648,
+   "pays-basque|Villefranque": -0.06878291076466035,
+   "pays-basque|Viodos-Abense-de-Bas": -0.04493374604843333
+  },
+  "completer": false,
+  "medianes": {
+   "latitude": 48.85238017350962,
+   "longitude": 2.3368854,
+   "surface": 48.0
+  },
+  "voisinage": {}
+ },
+ "controles": [
+  {
+   "logement": {
+    "property_type": "rental unit",
+    "room_type": "Entire home/apt",
+    "accommodates": 2,
+    "bedrooms": 1,
+    "beds": 1,
+    "bathrooms": 1.0,
+    "amenities": [
+     "Wifi",
+     "Kitchen"
+    ],
+    "zone": "paris"
+   },
+   "prix": 137.17833773197273
+  },
+  {
+   "logement": {
+    "property_type": "rental unit",
+    "room_type": "Entire home/apt",
+    "accommodates": 2,
+    "bedrooms": 1,
+    "beds": 1,
+    "bathrooms": 1.0,
+    "amenities": [
+     "Wifi",
+     "Kitchen"
+    ],
+    "zone": "paris",
+    "quartier": "Popincourt"
+   },
+   "prix": 136.1666351984586
+  },
+  {
+   "logement": {
+    "property_type": "rental unit",
+    "room_type": "Entire home/apt",
+    "accommodates": 4,
+    "bedrooms": 1,
+    "beds": 1,
+    "bathrooms": 1.0,
+    "amenities": [
+     "Wifi",
+     "Kitchen"
+    ],
+    "zone": "paris",
+    "latitude": 48.8583,
+    "longitude": 2.3622,
+    "surface": 45
+   },
+   "prix": 212.9831825110007
+  },
+  {
+   "logement": {
+    "property_type": "rental unit",
+    "room_type": "Entire home/apt",
+    "accommodates": 4,
+    "bedrooms": 2,
+    "beds": 2,
+    "bathrooms": 1.0,
+    "amenities": [
+     "Wifi",
+     "Kitchen"
+    ],
+    "zone": "lyon",
+    "quartier": "2e Arrondissement"
+   },
+   "prix": 148.91597280473152
+  },
+  {
+   "logement": {
+    "property_type": "villa",
+    "room_type": "Entire home/apt",
+    "accommodates": 10,
+    "bedrooms": 5,
+    "beds": 6,
+    "bathrooms": 3.0,
+    "amenities": [
+     "Wifi",
+     "Kitchen"
+    ],
+    "zone": "lyon"
+   },
+   "prix": 413.3611045458489
+  },
+  {
+   "logement": {
+    "property_type": "rental unit",
+    "room_type": "Entire home/apt",
+    "accommodates": 2,
+    "bedrooms": 1,
+    "beds": 1,
+    "bathrooms": 1.0,
+    "amenities": [
+     "Wifi",
+     "Kitchen"
+    ],
+    "zone": "bordeaux",
+    "quartier": "Centre ville (Bordeaux)",
+    "surface": 30
+   },
+   "prix": 105.63097866902515
+  },
+  {
+   "logement": {
+    "property_type": "villa",
+    "room_type": "Entire home/apt",
+    "accommodates": 8,
+    "bedrooms": 4,
+    "beds": 5,
+    "bathrooms": 3.0,
+    "amenities": [
+     "Wifi",
+     "Kitchen",
+     "Pool",
+     "Beach access"
+    ],
+    "zone": "pays-basque",
+    "quartier": "Biarritz"
+   },
+   "prix": 710.13626007323
+  },
+  {
+   "logement": {
+    "property_type": "rental unit",
+    "room_type": "Entire home/apt",
+    "accommodates": 2,
+    "bedrooms": 1,
+    "beds": 1,
+    "bathrooms": 1.0,
+    "amenities": [
+     "Wifi",
+     "Kitchen"
+    ],
+    "zone": "pays-basque",
+    "quartier": "Biarritz",
+    "checkin": "2027-07-10",
+    "checkout": "2027-07-17"
+   },
+   "prix": 135.48929473200204
+  },
+  {
+   "logement": {
+    "property_type": "rental unit",
+    "room_type": "Entire home/apt",
+    "accommodates": 2,
+    "bedrooms": 1,
+    "beds": 1,
+    "bathrooms": 1.0,
+    "amenities": [
+     "Wifi",
+     "Kitchen"
+    ],
+    "zone": "pays-basque",
+    "quartier": "Biarritz",
+    "checkin": "2027-05-10",
+    "checkout": "2027-05-17"
+   },
+   "prix": 107.13941353252808
+  }
+ ]
+}
