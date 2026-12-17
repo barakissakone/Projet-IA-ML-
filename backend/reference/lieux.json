@@ -1,0 +1,78 @@
+{
+ "sources": {
+  "lieux": "Wikipédia en français (coordonnées Wikidata), consulté le 17 décembre 2026",
+  "plages": "OpenStreetMap, objets natural=beach, © les contributeurs d'OpenStreetMap (ODbL), consulté le 17 décembre 2026"
+ },
+ "limites": {
+  "paris": [48.80, 48.92, 2.20, 2.48],
+  "lyon": [45.70, 45.82, 4.75, 4.92],
+  "bordeaux": [44.74, 45.03, -0.85, -0.45],
+  "pays-basque": [42.98, 43.56, -1.80, -0.75]
+ },
+ "centres": {
+  "paris": [{"nom": "Hôtel de ville de Paris", "ref": "Q640968", "lat": 48.856389, "lon": 2.352222}],
+  "lyon": [{"nom": "Place Bellecour", "ref": "Q614", "lat": 45.757838, "lon": 4.832179}],
+  "bordeaux": [{"nom": "Cathédrale Saint-André", "ref": "Q656738", "lat": 44.83778, "lon": -0.57778}],
+  "pays-basque": [
+   {"nom": "Biarritz", "ref": "Q132790", "lat": 43.4817, "lon": -1.556111},
+   {"nom": "Cathédrale de Bayonne", "ref": "Q1736171", "lat": 43.490556, "lon": -1.4775},
+   {"nom": "Saint-Jean-de-Luz", "ref": "Q232135", "lat": 43.3911, "lon": -1.658611}
+  ]
+ },
+ "touristiques": {
+  "paris": [
+   {"nom": "Tour Eiffel", "ref": "Q243", "lat": 48.858296, "lon": 2.294479},
+   {"nom": "Musée du Louvre", "ref": "Q19675", "lat": 48.861111, "lon": 2.335833},
+   {"nom": "Notre-Dame de Paris", "ref": "Q2981", "lat": 48.853056, "lon": 2.349722},
+   {"nom": "Sacré-Cœur", "ref": "Q28785", "lat": 48.88694, "lon": 2.34306},
+   {"nom": "Arc de triomphe", "ref": "Q64436", "lat": 48.87378, "lon": 2.29504},
+   {"nom": "Place des Vosges", "ref": "Q898629", "lat": 48.85565, "lon": 2.36555}
+  ],
+  "lyon": [
+   {"nom": "Basilique de Fourvière", "ref": "Q1516", "lat": 45.762391, "lon": 4.822415},
+   {"nom": "Place des Terreaux", "ref": "Q1506", "lat": 45.76748, "lon": 4.833487},
+   {"nom": "Vieux Lyon", "ref": "Q8399", "lat": 45.762342, "lon": 4.826565},
+   {"nom": "Parc de la Tête d'Or", "ref": "Q3991", "lat": 45.7806, "lon": 4.85417}
+  ],
+  "bordeaux": [
+   {"nom": "Place de la Bourse", "ref": "Q3390346", "lat": 44.841458, "lon": -0.570045},
+   {"nom": "Cité du Vin", "ref": "Q16964634", "lat": 44.8623, "lon": -0.550318},
+   {"nom": "Place des Quinconces", "ref": "Q1431600", "lat": 44.84556, "lon": -0.57361}
+  ],
+  "pays-basque": [
+   {"nom": "Rocher de la Vierge", "ref": "Q914013", "lat": 43.484127, "lon": -1.570315},
+   {"nom": "Espelette", "ref": "Q236575", "lat": 43.3414, "lon": -1.446389},
+   {"nom": "Saint-Jean-Pied-de-Port", "ref": "Q270294", "lat": 43.1632, "lon": -1.2381},
+   {"nom": "Hendaye", "ref": "Q191754", "lat": 43.3594, "lon": -1.773333}
+  ]
+ },
+ "plages": {
+  "pays-basque": [
+   {"nom": "Plage de la Barre, Anglet", "ref": "way/183134276", "lat": 43.525953, "lon": -1.52421},
+   {"nom": "Plage des Cavaliers, Anglet", "ref": "way/741058699", "lat": 43.522052, "lon": -1.526627},
+   {"nom": "Plage de l'Océan, Anglet", "ref": "way/183134274", "lat": 43.514364, "lon": -1.531906},
+   {"nom": "Plage des Corsaires, Anglet", "ref": "way/741058701", "lat": 43.507449, "lon": -1.53749},
+   {"nom": "Plage des Sables d'Or, Anglet", "ref": "way/183134272", "lat": 43.502091, "lon": -1.54111},
+   {"nom": "Petite Chambre d'Amour, Anglet", "ref": "way/23635506", "lat": 43.495771, "lon": -1.546575},
+   {"nom": "Plage du Miramar, Biarritz", "ref": "way/156866495", "lat": 43.488298, "lon": -1.555513},
+   {"nom": "Grande Plage, Biarritz", "ref": "way/156866423", "lat": 43.485323, "lon": -1.559198},
+   {"nom": "Plage du Port Vieux, Biarritz", "ref": "way/156866444", "lat": 43.482524, "lon": -1.567924},
+   {"nom": "Plage de la Marbella, Biarritz", "ref": "way/249245278", "lat": 43.467821, "lon": -1.573516},
+   {"nom": "Plage de la Milady, Biarritz", "ref": "way/121832050", "lat": 43.464193, "lon": -1.575638},
+   {"nom": "Ilbarritz, Bidart", "ref": "way/517323073", "lat": 43.459197, "lon": -1.579541},
+   {"nom": "Pavillon Royal, Bidart", "ref": "way/59512338", "lat": 43.453637, "lon": -1.583864},
+   {"nom": "Erretegia, Bidart", "ref": "way/59512335", "lat": 43.446632, "lon": -1.589778},
+   {"nom": "Plage du Centre, Bidart", "ref": "way/183132015", "lat": 43.437385, "lon": -1.596264},
+   {"nom": "Uhabia, Bidart", "ref": "way/172947079", "lat": 43.43156, "lon": -1.600147},
+   {"nom": "Parlementia, Guéthary", "ref": "way/59575771", "lat": 43.428145, "lon": -1.607071},
+   {"nom": "Cénitz, Guéthary", "ref": "way/773801627", "lat": 43.422522, "lon": -1.620123},
+   {"nom": "Lafitenia, Saint-Jean-de-Luz", "ref": "way/517323075", "lat": 43.413934, "lon": -1.629778},
+   {"nom": "Erromardie, Saint-Jean-de-Luz", "ref": "way/183132878", "lat": 43.406528, "lon": -1.642636},
+   {"nom": "Grande Plage, Saint-Jean-de-Luz", "ref": "way/18893856", "lat": 43.391311, "lon": -1.664488},
+   {"nom": "Plage de Ciboure", "ref": "way/190721072", "lat": 43.387846, "lon": -1.670105},
+   {"nom": "Plage de Socoa", "ref": "way/190721070", "lat": 43.39015, "lon": -1.682472},
+   {"nom": "Plage des Deux Jumeaux, Hendaye", "ref": "way/513400420", "lat": 43.378385, "lon": -1.757715},
+   {"nom": "Ondarraitz, Hendaye", "ref": "way/234073850", "lat": 43.374527, "lon": -1.774328}
+  ]
+ }
+}
