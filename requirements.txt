@@ -11,3 +11,6 @@ joblib==1.5.3
 # Tests
 pytest
 httpx==0.28.1
+
+# Collecte Inside Airbnb
+requests>=2.32,<3
