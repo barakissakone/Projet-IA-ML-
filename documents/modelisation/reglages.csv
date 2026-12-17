@@ -1,0 +1,12 @@
+famille,MAE_controle_mars,secondes,max_depth,min_child_weight,learning_rate,n_estimators,reg_lambda,objective,depth,iterations,l2_leaf_reg,loss_function
+XGBoost,70.880,1.402,7.000,10.000,0.050,400.000,1.000,reg:squarederror,,,,
+XGBoost,70.593,2.970,8.000,10.000,0.040,800.000,5.000,reg:squarederror,,,,
+XGBoost,70.626,4.662,9.000,15.000,0.030,1200.000,5.000,reg:squarederror,,,,
+XGBoost,70.800,5.118,10.000,20.000,0.030,1200.000,10.000,reg:squarederror,,,,
+XGBoost,69.954,3.335,7.000,10.000,0.050,800.000,5.000,reg:absoluteerror,,,,
+XGBoost,69.675,4.511,9.000,15.000,0.040,1000.000,5.000,reg:absoluteerror,,,,
+CatBoost,70.477,6.401,,,0.070,,,,8.000,1000.000,3.000,RMSE
+CatBoost,70.685,14.952,,,0.070,,,,8.000,2500.000,3.000,RMSE
+CatBoost,70.325,27.742,,,0.050,,,,10.000,1500.000,5.000,RMSE
+CatBoost,69.947,18.337,,,0.070,,,,8.000,2500.000,3.000,MAE
+CatBoost,69.705,29.320,,,0.070,,,,10.000,1500.000,5.000,MAE
