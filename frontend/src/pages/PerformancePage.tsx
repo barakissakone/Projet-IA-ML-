@@ -1,5 +1,5 @@
 import {
-  Bath, CalendarDays, Ruler, BedDouble, BedSingle, Check, DoorOpen, House, MapPin, MapPinned, Pause, Play, Sofa, Users, type LucideIcon,
+  Bath, BedDouble, BedSingle, CalendarDays, Check, DoorOpen, House, MapPin, MapPinned, Pause, Play, Ruler, Sofa, Users, type LucideIcon,
 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useSearchParams } from 'react-router'
@@ -13,28 +13,32 @@ import { MODELS_READY } from '../config'
 import { euros, number } from '../format'
 import { ZONES, findOption } from '../listing'
 
-const EXPLANATIONS: Record<string, { kind: FlowKind; idea: string }> = {
-  'Régression linéaire simple': { kind: 'simple', idea: 'Une droite relie le prix au nombre de voyageurs.' },
-  'Régression linéaire multiple': { kind: 'multiple', idea: 'Chaque variable contribue au prix en euros.' },
-  'Régression linéaire multiple (log)': { kind: 'multiple', idea: 'Le modèle estime le logarithme du prix, puis le convertit en euros.' },
-  'Arbre de décision': { kind: 'tree', idea: 'Une succession de questions regroupe les biens comparables.' },
-  'Random Forest': { kind: 'forest', idea: 'Plusieurs arbres estiment le logarithme du prix. Leur moyenne donne une estimation convertie en euros.' },
-  'XGBoost optimisé': { kind: 'boosting', idea: 'Des arbres successifs corrigent les erreurs des précédents, en tenant compte du quartier.' },
-  'CatBoost optimisé': { kind: 'boosting', idea: 'Des arbres symétriques corrigent les erreurs par étapes.' },
-}
+/** Présentation de chaque modèle. La liste affichée et les scores viennent de l'API. */
+const MODELS: { name: string; kind: FlowKind; idea: string }[] = [
+  { name: 'Régression linéaire simple', kind: 'simple', idea: 'Le prix selon le seul nombre de voyageurs.' },
+  { name: 'Régression linéaire multiple', kind: 'multiple', idea: 'Toutes les variables, chacune avec son poids en euros.' },
+  { name: 'Régression linéaire multiple (log)', kind: 'multiple', idea: 'Toutes les variables, sur le logarithme du prix.' },
+  { name: 'Arbre de décision', kind: 'tree', idea: 'Une suite de questions, un seul arbre.' },
+  { name: 'Random Forest', kind: 'forest', idea: 'Des arbres en parallèle, puis leur moyenne.' },
+  { name: 'XGBoost optimisé', kind: 'boosting', idea: 'Des arbres en série, chacun corrige le précédent.' },
+  { name: 'CatBoost optimisé', kind: 'boosting', idea: 'Des arbres symétriques en série, plus réguliers.' },
+]
+
+/** Écart relatif médian du modèle retenu en juin, en %. Vérifié par les tests contre models/v3/fiche.json. */
+export const JUNE_GAP = { bonne: 20, moyenne: 23, faible: 34 }
 
 /** Variables d'entrée. L'API emploie les mêmes noms pour leurs importances. */
 const FEATURES: { name: string; icon: LucideIcon }[] = [
   { name: 'Destination', icon: MapPin },
+  { name: 'Emplacement', icon: MapPinned },
   { name: 'Type de bien', icon: House },
   { name: 'Espace loué', icon: DoorOpen },
   { name: 'Voyageurs', icon: Users },
   { name: 'Chambres', icon: BedDouble },
   { name: 'Lits', icon: BedSingle },
   { name: 'Salles de bain', icon: Bath },
-  { name: 'Équipements', icon: Sofa },
-  { name: 'Emplacement', icon: MapPinned },
   { name: 'Surface', icon: Ruler },
+  { name: 'Équipements', icon: Sofa },
   { name: 'Dates du séjour', icon: CalendarDays },
 ]
 const CAPACITY_ONLY = FEATURES.filter(({ name }) => name === 'Voyageurs')
@@ -44,6 +48,9 @@ const precise = (value: number) =>
 
 const ratio = (value: number) =>
   value.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+
+/** Au centime, car les meilleurs modèles sont très proches. */
+const cents = (value: number) => value.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })
 
 interface Metric {
   key: keyof Scores
@@ -72,6 +79,26 @@ function useMedia(query: string) {
   )
 }
 
+/** Modèle retenu et raison du choix, à partir des scores de validation. */
+function Choice({ report: { selected, served, validation } }: { report: ModelReport }) {
+  const eligible = validation.models.filter((item) => item.eligible)
+  const chosen = eligible.find((item) => item.name === selected)
+  const next = eligible.find((item) => item.name !== selected)
+  if (!chosen) return null
+
+  return (
+    <p className="perf-choice">
+      <strong>Modèle retenu : {chosen.name}.</strong> Sur {number(validation.listings, 0)} nouvelles annonces de juin, il a
+      la plus petite erreur moyenne : {cents(chosen.mae)}
+      {next && `, contre ${cents(next.mae)} pour ${next.name}, le suivant`}. Les scores ci-dessous viennent d'un second
+      test, en septembre, qui mesure les modèles sans servir à choisir.{' '}
+      {served === selected
+        ? `${selected} calcule aussi les prix de la page Estimation.`
+        : served && `La page Estimation utilise actuellement un autre modèle : ${served}.`}
+    </p>
+  )
+}
+
 export function PerformancePage() {
   usePageTitle('Performances des modèles')
   const [params, setParams] = useSearchParams()
@@ -92,15 +119,12 @@ export function PerformancePage() {
   const status = loading ? 'Chargement' : remote.status === 'error' ? 'Indisponible' : 'Pas encore évalué'
 
   // Un seul modèle est observé à la fois, dans toute la page.
-  const models = report?.models ?? []
-  const result = models.find(({ name }) => name === (choice ?? report?.selected)) ?? models[0]
-  const model = {
-    name: result?.name ?? status,
-    ...(EXPLANATIONS[result?.name ?? ''] ?? { kind: 'multiple' as const, idea: '' }),
-  }
+  const models = report ? MODELS.filter(({ name }) => report.models.some((item) => item.name === name)) : MODELS
+  const model = models.find(({ name }) => name === (choice ?? report?.selected)) ?? models[0]
+  const resultOf = (name: string) => report?.models.find((item) => item.name === name)
+  const result = resultOf(model.name)
   const importances = result?.importances
   const features = model.kind === 'simple' ? CAPACITY_ONLY : FEATURES
-  const validation = report?.validation.models.find((m) => m.name === report.selected)
   const geo = report?.localisation
   const weights = useMemo(() =>
     features.map(({ name }) => importances?.find((item) => item.feature === name)?.weight ?? (importances ? 0 : 1)),
@@ -220,17 +244,7 @@ export function PerformancePage() {
                 : status}
             </p>
           </header>
-          {report && validation && (
-            <p className="chart-note">
-              En juin 2026, {report.selected} a obtenu la plus faible MAE parmi les modèles aux prix tous positifs
-              ({precise(validation.mae)} sur {number(report.validation.listings, 0)} annonces).
-              Le tableau montre le test de septembre avec les coordonnées disponibles.
-              La sélection est commune aux quatre territoires.
-              {report.served !== report.selected && (report.served
-                ? ' Le serveur utilise actuellement ' + report.served + '.'
-                : ' Le service d’estimation est actuellement indisponible.')}
-            </p>
-          )}
+          {report && <Choice report={report} />}
           {geo && (
             <section className="geo-impact">
               <h3>Que change le quartier pour {report?.selected} ?</h3>
@@ -257,8 +271,8 @@ export function PerformancePage() {
                 </tr>
               </thead>
               <tbody>
-                {models.map((row) => {
-                  const { name } = row
+                {models.map(({ name, idea }) => {
+                  const row = resultOf(name)
                   return (
                     <tr key={name} className={name === model.name ? 'observed' : undefined}>
                       <th scope="row">
@@ -271,9 +285,10 @@ export function PerformancePage() {
                             Retenu
                           </span>
                         )}
+                        <small>{idea}</small>
                       </th>
                       {METRICS.map((metric) => {
-                        const value = row[metric.key]
+                        const value = row?.[metric.key]
                         const top = metric.key === 'r2' ? 1 : Math.max(...(report?.models.map((item) => item[metric.key]) ?? [1]))
                         return (
                           <td key={metric.key} className={value !== undefined && value === bestOf(metric) ? 'best' : undefined}>
@@ -290,6 +305,15 @@ export function PerformancePage() {
               </tbody>
             </table>
           </div>
+          {result && report && (
+            <p className="perf-note">
+              Quelques prix extrêmes pèsent lourd dans ces scores. Sans eux, sur {number(result.usual_prices.listings, 0)}{' '}
+              annonces, {model.name} obtient une MAE de {euros(result.usual_prices.mae)} et un R² de{' '}
+              {ratio(result.usual_prices.r2)}. Sur les séjours de 7 nuits ou moins, prix extrêmes compris, sa MAE est de{' '}
+              {euros(result.short_stays.mae)}. Entraînement en {number(result.train_seconds)} s, puis{' '}
+              {number(result.predict_ms, 0)} ms pour 1 000 estimations.
+            </p>
+          )}
         </section>
 
         <section className="perf-section">
@@ -300,13 +324,21 @@ export function PerformancePage() {
           <div className="perf-grid">
             <section className="panel">
               <h3>Prix affichés et prix prédits</h3>
-              <p className="chart-note">{result && report && `Échantillon de ${result.predictions.length} annonces. Les deux prix sont inférieurs ou égaux à ${euros(report.price_limit)} dans cet échantillon. Les scores incluent toutes les annonces.`}</p>
               <PredictionScatter data={result?.predictions} waiting={status} />
+              {result && report && (
+                <p className="perf-note">
+                  Échantillon de {number(result.predictions.length, 0)} annonces, prix limités à {euros(report.price_limit)}.
+                </p>
+              )}
             </section>
             <section className="panel">
               <h3>Distribution des erreurs</h3>
-              <p className="chart-note">{result && report && `Prix prédit moins prix affiché. Le graphique exclut ${result.errors_outside} écarts de plus de ${euros(report.error_limit)} en valeur absolue.`}</p>
               <ErrorHistogram data={result?.errors} waiting={status} />
+              {result && report && (
+                <p className="perf-note">
+                  {number(result.errors_outside, 0)} écarts de plus de {euros(report.error_limit)} ne sont pas affichés.
+                </p>
+              )}
             </section>
             <section className="panel">
               <h3>Importance des variables</h3>
@@ -325,6 +357,34 @@ export function PerformancePage() {
               )}
             </section>
           </div>
+        </section>
+
+        <section className="perf-section">
+          <header>
+            <h2>Fiabilité selon le logement</h2>
+            <p>{result ? `${model.name}, toutes les zones` : status}</p>
+          </header>
+          <div className="perf-grid two">
+            {[
+              { title: 'Selon le prix réel', groups: result?.by_price },
+              { title: "Selon le nombre d'annonces semblables", groups: result?.by_coverage },
+            ].map(({ title, groups }) => (
+              <section key={title} className="panel">
+                <h3>{title}</h3>
+                <CompactBars
+                  format={(value) => `${number(value * 100, 0)} %`}
+                  bars={(groups ?? []).map(({ label, relative_error }) => ({
+                    key: label, label, value: relative_error, highlighted: true,
+                  }))}
+                />
+              </section>
+            ))}
+          </div>
+          <p className="perf-note">
+            Écart relatif médian : une estimation sur deux s'écarte moins que ce pourcentage du prix réel. Couverture bonne :
+            100 annonces semblables ou plus. Moyenne : 10 à 99. Faible : moins de 10. Sur
+            les annonces de juin, cet écart était de {JUNE_GAP.bonne} %, {JUNE_GAP.moyenne} % et {JUNE_GAP.faible} %.
+          </p>
         </section>
 
         <section className="perf-section">

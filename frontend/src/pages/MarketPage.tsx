@@ -2,6 +2,7 @@ import { ArrowRight, Building2, CalendarDays, House, Hotel, Layers, RotateCcw, S
 import { Link, useSearchParams } from 'react-router'
 import { useRemote, type MarketStats } from '../api'
 import { BarList, ChartCard, ColumnChart, LineChart, Stat } from '../components/charts'
+import { CompactBars } from '../components/evaluation'
 import { Chips, Select } from '../components/fields'
 import { Notice } from '../components/Notice'
 import { Photo } from '../components/Photo'
@@ -9,7 +10,7 @@ import { usePageTitle } from '../components/usePageTitle'
 import { MARKET_READY } from '../config'
 import { euros, number } from '../format'
 import type { ImageName } from '../images'
-import { PROPERTY_TYPES, ROOM_TYPES, ZONES, findOption, type Option, type PropertyType } from '../listing'
+import { PROPERTY_TYPES, QUARTIERS, ROOM_TYPES, ZONES, findOption, type Option, type PropertyType } from '../listing'
 
 const PROPERTY_ICONS: Record<PropertyType, LucideIcon> = {
   'rental unit': Building2,
@@ -86,7 +87,7 @@ export function MarketPage() {
   const toggleFilter = (key: keyof typeof filters) => (value: string) =>
     setFilter(key, filters[key] === value ? '' : value)
 
-  const distribution = stats?.distribution.map((bin) => ({ label: bin.to === null ? `Plus de ${bin.from} €` : `${bin.from}–${bin.to} €`, value: bin.count })) ?? null
+  const distribution = stats?.distribution.map((bin) => ({ label: bin.to === null ? `${bin.from} € et +` : `${bin.from}–${bin.to} €`, value: bin.count })) ?? null
   const capacity =
     stats?.by_accommodates.map((row) => ({ label: String(row.accommodates), value: row.median_price })) ?? null
 
@@ -170,7 +171,7 @@ export function MarketPage() {
               icon={Layers}
               label="Annonces analysées"
               value={stats && number(stats.listings, 0)}
-              hint="Dans votre sélection"
+              hint="Séjours de 7 nuits ou moins"
             />
             <Stat
               icon={CalendarDays}
@@ -192,7 +193,7 @@ export function MarketPage() {
           <ChartCard
             className="large"
             title="Répartition des prix"
-            description="Nombre d'annonces par tranche de prix"
+            description="Nombre d'annonces par tranche, la dernière regroupe 500 € et plus"
             table={{ points: distribution, headers: ['Prix par nuit', 'Annonces'], format: (value) => number(value, 0) }}
           >
             <ColumnChart
@@ -222,21 +223,24 @@ export function MarketPage() {
               onSelect={toggleFilter('property_type')}
             />
           </ChartCard>
+          {zone && stats && stats.by_neighbourhood.length > 1 && (
+            <ChartCard
+              className="full"
+              title={zone.value === 'pays-basque' ? 'Les communes les plus chères' : 'Les quartiers les plus chers'}
+              description="Prix médian par nuit, à partir de 30 annonces"
+            >
+              <CompactBars
+                format={euros}
+                bars={stats.by_neighbourhood.map(({ key, median_price }) => ({
+                  key,
+                  label: findOption(QUARTIERS[zone.value], key)?.label ?? key,
+                  value: median_price,
+                  highlighted: true,
+                }))}
+              />
+            </ChartCard>
+          )}
         </div>
-        {stats && zone && stats.by_neighbourhood.length > 0 && (
-          <section className="sector-prices">
-            <h2>{zone.value === 'pays-basque' ? 'Communes' : zone.value === 'lyon' ? 'Arrondissements' : 'Quartiers'} aux prix médians les plus élevés</h2>
-            <p>Jusqu’à huit secteurs avec au moins 30 annonces pour les filtres choisis.</p>
-            <ol>
-              {stats.by_neighbourhood.map((row) => (
-                <li key={row.key}>
-                  <span>{row.key}<small>{number(row.listings, 0)} annonces</small></span>
-                  <strong>{euros(row.median_price)}</strong>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
         </>}
       </div>
 
