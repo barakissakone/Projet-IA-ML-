@@ -3,9 +3,8 @@
 - [Diaporama autonome de 11 pages](Soutenance.pdf)
 - [Vidéo de 4 min 51 en français](Soutenance.mp4)
 - [Transcription par chapitre](Oral.md)
-- [Source HTML du diaporama](presentation.html)
 
-La vidéo utilise une voix de synthèse française. À 03:55, une capture de l’application locale montre la sélection du quartier et l’estimation réelle de FastAPI. Les dix autres séquences reprennent le diaporama. Les flèches du clavier permettent de parcourir la version HTML dans un navigateur après téléchargement du projet. Le PDF ne requiert aucun fichier annexe.
+La vidéo utilise une voix de synthèse française. À 03:55, une capture de l’application locale montre la sélection du quartier et l’estimation réelle de FastAPI. Les dix autres séquences reprennent le diaporama. Le PDF ne requiert aucun fichier annexe.
 
 ## Rejouer la démonstration
 
