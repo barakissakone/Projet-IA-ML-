@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react'
  * modèle ; seule la répartition des particules dépend de résultats mesurés.
  */
 
-export type FlowKind = 'simple' | 'multiple' | 'forest' | 'boosting'
+export type FlowKind = 'simple' | 'multiple' | 'tree' | 'forest' | 'boosting'
 
 type Point = [number, number]
 
@@ -91,6 +91,19 @@ function buildShape(kind: FlowKind, count: number): Shape {
       routes: toRoutes((input) => [[input, hub, OUTPUT]]),
       edges: [...inputs.map((input): [Point, Point] => [input, hub]), [hub, OUTPUT]],
       nodes: [hub],
+    }
+  }
+
+  if (kind === 'tree') {
+    const item = tree(0.27, 0.5, 0.44, 0.42)
+    return {
+      routes: toRoutes((input) => item.leaves.map((_, leaf) => [input, ...item.through(leaf), OUTPUT])),
+      edges: [
+        ...inputs.map((input): [Point, Point] => [input, item.root]),
+        ...item.edges,
+        ...item.leaves.map((leaf): [Point, Point] => [leaf, OUTPUT]),
+      ],
+      nodes: item.nodes,
     }
   }
 

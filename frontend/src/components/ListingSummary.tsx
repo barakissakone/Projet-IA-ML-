@@ -24,8 +24,19 @@ export function ListingSummary({ draft }: { draft: Draft }) {
   return (
     <div className="summary">
       <h2>{listingTitle(draft)}</h2>
+      {draft.quartier && <p className="summary-place">{draft.quartier}</p>}
       {draft.property_type && draft.property_type !== 'hotel' && (
         <p className="summary-room">{findOption(ROOM_TYPES, draft.room_type)?.label}</p>
+      )}
+      {(draft.surface !== undefined || (draft.checkin && draft.checkout)) && (
+        <p className="summary-room">
+          {[
+            draft.surface ? draft.surface + ' m²' : null,
+            draft.checkin && draft.checkout
+              ? [draft.checkin, draft.checkout].map((day) => day.split('-').reverse().join('/')).join(' – ')
+              : null,
+          ].filter(Boolean).join(' · ')}
+        </p>
       )}
       <ul className="facts">
         {facts.map(({ icon: Icon, text }) => (

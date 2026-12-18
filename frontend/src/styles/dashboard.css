@@ -300,3 +300,10 @@ tbody th { font-weight: 500; }
   .about-photos img:first-child { grid-row: auto; grid-column: 1 / -1; }
   .credits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.market-source { margin-top: 1.5rem; color: var(--muted); }
+.sector-prices { margin-top: 2rem; }
+.sector-prices p, .sector-prices small { color: var(--muted); margin-top: .35rem; display: block; }
+.sector-prices ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 0 2.5rem; margin-top: 1.5rem; }
+.sector-prices li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.sector-prices li span { overflow-wrap: anywhere; }
+.sector-prices li strong { font-size: 1.25rem; color: var(--vine); white-space: nowrap; }

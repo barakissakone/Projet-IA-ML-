@@ -214,7 +214,7 @@
 
 .zones strong { font-size: 1.125rem; letter-spacing: -0.015em; }
 
-.zone-scores { display: grid; grid-template-columns: repeat(3, 4rem); gap: 0.5rem; }
+.zone-scores { display: grid; grid-template-columns: 4.5rem 4.75rem 3.25rem; gap: 0.5rem; }
 
 .zone-scores > span { display: grid; font-weight: 600; }
 
@@ -262,4 +262,24 @@
   .place text { font-size: 19px; }
   .zones button { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; padding: 0.75rem 0.5rem; }
   .zone-scores { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.model-tabs { overflow-x: auto; overflow-y: hidden; }
+.chart-note { margin: .5rem 0 1rem; color: var(--muted); font-size: .9375rem; }
+.geo-impact { background: var(--mist); padding: 1.375rem; margin-bottom: 1.5rem; border-radius: var(--radius-small); }
+.geo-impact p, .geo-impact dt { color: var(--muted); font-size: .9375rem; margin-top: .375rem; }
+.geo-impact dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: .75rem; }
+.geo-impact dd { font-weight: 600; font-size: 1.5rem; font-variant-numeric: tabular-nums; color: var(--vine); }
+@media (min-width: 44.01rem) {
+  .flow { grid-template-columns: 13.5rem minmax(0, 1fr) 18rem; }
+  .flow-inputs button { min-height: 2.25rem; }
+  .flow-output dd { font-size: 1.125rem; }
+}
+@media (max-width: 44rem) {
+  .flow-output dl { gap: 1rem; }
+  .flow-output dd { font-size: 1.125rem; }
+  .flow-inputs em { font-size: .65rem; }
+  .geo-impact dl { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .geo-impact dl div { display: flex; justify-content: space-between; gap: .5rem; align-items: center; }
+  .geo-impact dd { font-size: 1.125rem; white-space: nowrap; }
 }

@@ -116,7 +116,7 @@ interface PlotProps<T> {
 /** Prix réels en abscisse, prix prédits en ordonnée, sur la même échelle. */
 export function PredictionScatter({ data, waiting }: PlotProps<ModelResult['predictions'][number]>) {
   const [active, setActive] = useState<number | null>(null)
-  const frame = { label: 'Prix prédits selon les prix réels', xTitle: 'Prix réel (€)', yTitle: 'Prix prédit (€)', guide: 'diagonal' } as const
+  const frame = { label: 'Prix prédits selon les prix affichés', xTitle: 'Prix affiché (€)', yTitle: 'Prix prédit (€)', guide: 'diagonal' } as const
   if (!data?.length) return <Frame {...frame} waiting={waiting} />
 
   const ticks = ticksBetween(0, data.reduce((max, point) => Math.max(max, point.actual, point.predicted), 0), 4)
@@ -168,7 +168,7 @@ export function PredictionScatter({ data, waiting }: PlotProps<ModelResult['pred
             {point && (
               <Tip x={x(point.actual)} y={y(point.predicted)} width={width}>
                 <strong>Prédit {euros(point.predicted)}</strong>
-                <span>Réel {euros(point.actual)}</span>
+                <span>Affiché {euros(point.actual)}</span>
               </Tip>
             )}
           </>
@@ -181,12 +181,13 @@ export function PredictionScatter({ data, waiting }: PlotProps<ModelResult['pred
 /** Histogramme de l'écart « prix prédit moins prix réel ». */
 export function ErrorHistogram({ data, waiting }: PlotProps<ModelResult['errors'][number]>) {
   const [active, setActive] = useState<number | null>(null)
-  const frame = { label: 'Distribution des erreurs', xTitle: 'Prix prédit − prix réel (€)', yTitle: 'Annonces', guide: 'zero' } as const
+  const frame = { label: 'Distribution des erreurs', xTitle: 'Prix prédit − prix affiché (€)', yTitle: 'Annonces', guide: 'zero' } as const
   if (!data?.length) return <Frame {...frame} waiting={waiting} />
 
-  const from = Math.min(...data.map((bin) => bin.from))
-  const to = Math.max(...data.map((bin) => bin.to))
-  const xTicks = ticksBetween(from, to, 4).filter((tick) => tick >= from && tick <= to)
+  // Deux tranches ouvertes aux extrémités, avec la même largeur que les tranches de 50 €.
+  const from = -500
+  const to = 500
+  const xTicks = [-400, -200, 0, 200, 400]
   const yTicks = ticksBetween(0, Math.max(...data.map((bin) => bin.count)), 4)
   const top = yTicks[yTicks.length - 1]
 
@@ -194,7 +195,7 @@ export function ErrorHistogram({ data, waiting }: PlotProps<ModelResult['errors'
     <>
       <Frame {...frame}>
         {(width) => {
-          const x = (value: number) => MARGIN.left + ((value - from) / (to - from)) * (width - MARGIN.left - MARGIN.right)
+          const x = (value: number) => MARGIN.left + ((Math.max(from, Math.min(to, value)) - from) / (to - from)) * (width - MARGIN.left - MARGIN.right)
           const y = (value: number) => BOTTOM - (value / top) * PLOT_HEIGHT
           const bin = active === null ? undefined : data[active]
 

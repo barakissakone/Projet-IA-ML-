@@ -1,6 +1,6 @@
 import {
   AirVent, ArrowLeft, ArrowRight, ChartColumn, ArrowUpDown, Bath, BedDouble, BedSingle, Check, CookingPot, DoorClosed, KeyRound,
-  Pencil, SquareParking, Tv, Users, UsersRound, WashingMachine, WavesLadder, Wifi, type LucideIcon,
+  Flame, Palmtree, Waves, Utensils, Pencil, SquareParking, Tv, Users, UsersRound, WashingMachine, WavesLadder, Wifi, type LucideIcon,
 } from 'lucide-react'
 import { useEffect, useRef, type FormEvent } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router'
@@ -8,12 +8,13 @@ import { Counter, PhotoChoice, Tile } from '../components/fields'
 import { ListingSummary, listingTitle } from '../components/ListingSummary'
 import { Notice } from '../components/Notice'
 import { Photo } from '../components/Photo'
+import { QuartierField } from '../components/QuartierField'
 import { PriceResult } from '../components/PriceResult'
 import { usePageTitle } from '../components/usePageTitle'
 import { ESTIMATION_READY } from '../config'
 import { count } from '../format'
 import {
-  AMENITIES, AMENITY_GROUPS, PROPERTY_TYPES, ROOM_TYPES, ZONES, findOption, withPropertyType,
+  AMENITIES, AMENITY_GROUPS, PROPERTY_TYPES, ROOM_TYPES, ZONES, findOption, stayError, withPropertyType,
   type Amenity, type Draft, type RoomType,
 } from '../listing'
 import type { Estimation } from '../useEstimation'
@@ -44,13 +45,17 @@ const AMENITY_ICONS: Record<Amenity, LucideIcon> = {
   Elevator: ArrowUpDown,
   'Free parking': SquareParking,
   Pool: WavesLadder,
+  Dishwasher: Utensils,
+  'Hot tub': Waves,
+  'Beach access': Palmtree,
+  'Indoor fireplace': Flame,
 }
 
 /** Dernière étape accessible compte tenu de ce qui est déjà rempli. */
 function furthestStep(draft: Draft): number {
   if (!draft.zone) return 1
   if (!draft.property_type) return 2
-  return RESULT
+  return stayError(draft) ? STEPS.length : RESULT
 }
 
 export function EstimationPage({ draft, estimate, update, submit }: Estimation) {
@@ -103,7 +108,7 @@ export function EstimationPage({ draft, estimate, update, submit }: Estimation) 
             <PriceResult estimate={estimate} onRetry={() => void submit()} />
             <ListingSummary draft={draft} />
             <div className="result-actions">
-              <button type="button" className="button outline" onClick={() => goTo(1)}>
+              <button type="button" className="button outline" onClick={() => goTo(3)}>
                 <Pencil aria-hidden size={18} />
                 Modifier mon logement
               </button>
@@ -117,7 +122,7 @@ export function EstimationPage({ draft, estimate, update, submit }: Estimation) 
 
         <section className="elsewhere">
           <h2>Et si ce bien était ailleurs ?</h2>
-          <p>Gardez les mêmes caractéristiques et changez seulement de destination.</p>
+          <p>Changer de destination conserve les caractéristiques du bien et réinitialise le quartier.</p>
           <PhotoChoice
             legend="Changer de destination"
             name="elsewhere"
@@ -136,9 +141,10 @@ export function EstimationPage({ draft, estimate, update, submit }: Estimation) 
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
-    goTo(step + 1)
+    if (canContinue) goTo(step + 1)
   }
 
+  const error = stayError(draft)
   const canContinue = furthest > step
   const photo = findOption(PROPERTY_TYPES, draft.property_type)?.image ?? findOption(ZONES, draft.zone)?.image ?? 'salon'
 
@@ -201,6 +207,31 @@ export function EstimationPage({ draft, estimate, update, submit }: Estimation) 
 
             {step === 3 && (
               <>
+                {draft.zone && (
+                  <QuartierField key={draft.zone} zone={draft.zone} value={draft.quartier}
+                    onChange={(quartier) => update({ quartier })} />
+                )}
+                <fieldset className="stay">
+                  <legend>Séjour et surface <span>(facultatifs)</span></legend>
+                  <div className="stay-fields">
+                    <label>Arrivée
+                      <input type="date" value={draft.checkin ?? ''}
+                        onChange={(e) => update({ checkin: e.target.value || undefined })} />
+                    </label>
+                    <label>Départ
+                      <input type="date" value={draft.checkout ?? ''}
+                        onChange={(e) => update({ checkout: e.target.value || undefined })} />
+                    </label>
+                    <label>Surface (m²)
+                      <input type="number" min="9" max="400" step="any" placeholder="Ex. 45"
+                        value={draft.surface ?? ''}
+                        onChange={(e) => update({ surface: e.target.value ? e.target.valueAsNumber : undefined })} />
+                    </label>
+                  </div>
+                  <p role="status" className={error ? 'stay-error' : ''}>
+                    {error || 'Séjour de 1 à 30 nuits. Sans dates, le calcul porte sur deux nuits.'}
+                  </p>
+                </fieldset>
                 <div className="counters">
                   <Counter
                     label="Voyageurs" hint="Nombre maximum accepté" icon={Users}
@@ -300,7 +331,9 @@ export function EstimationPage({ draft, estimate, update, submit }: Estimation) 
           <p className="wizard-hint">
             {canContinue
               ? `${listingTitle(draft)}, ${count(draft.accommodates, 'voyageur', 'voyageurs')}`
-              : step === 1
+              : step === 3 && error
+                ? error
+                : step === 1
                 ? 'Choisissez une destination pour continuer.'
                 : 'Choisissez un type de bien pour continuer.'}
           </p>

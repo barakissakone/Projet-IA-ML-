@@ -7,7 +7,8 @@ export interface MarketStats {
   median_price: number
   price_q1: number
   price_q3: number
-  distribution: { from: number; to: number; count: number }[]
+  by_neighbourhood: { key: string; median_price: number; listings: number }[]
+  distribution: { from: number; to: number | null; count: number }[]
   by_zone: { key: string; median_price: number }[]
   by_property_type: { key: string; median_price: number }[]
   by_accommodates: { accommodates: number; median_price: number }[]
@@ -22,7 +23,8 @@ export interface Scores {
 
 export interface ModelResult extends Scores {
   name: string
-  /** Échantillon des annonces de test, prix par nuit en euros. */
+  errors_outside: number
+  /** Échantillon de couples de prix anonymes sous le plafond du graphique. */
   predictions: { actual: number; predicted: number }[]
   /** Écarts « prédit moins réel », en euros, par tranches contiguës. */
   errors: { from: number; to: number; count: number }[]
@@ -35,6 +37,11 @@ export interface ModelResult extends Scores {
 export interface ModelReport {
   /** Null tant qu'aucun modèle n'est retenu. */
   selected: string | null
+  served: string | null
+  validation: { listings: number; models: { name: string; mae: number; eligible: boolean }[] }
+  price_limit: number
+  error_limit: number
+  localisation?: { mae_destination: number; mae_quartier: number; mae_coordonnees: number }
   evaluated_at: string
   /** Nombre d'annonces de test. */
   listings: number
@@ -51,6 +58,10 @@ async function request(path: string, init: RequestInit): Promise<unknown> {
     if (init.signal?.aborted) throw error
     throw new ApiError('Le service est injoignable. Vérifiez votre connexion, puis réessayez.')
   }
+  if (response.status === 404 && path.startsWith('/api/market')) {
+    const body = await response.json().catch(() => null)
+    if (body?.detail === "Trop peu d'annonces pour cette sélection.") return null
+  }
   if (response.status === 422) {
     throw new ApiError('Ces caractéristiques ne sont pas acceptées. Modifiez-les, puis réessayez.')
   }
@@ -60,8 +71,21 @@ async function request(path: string, init: RequestInit): Promise<unknown> {
   })
 }
 
+export interface Prediction {
+  price: number
+  model: string
+  local?: boolean
+  context?: {
+    count: number
+    median_price?: number
+    nearby: boolean
+    coverage: 'bonne' | 'moyenne' | 'faible'
+    typical_error: number
+  }
+}
+
 /** Demande une estimation et renvoie le prix par nuit, en euros. */
-export async function predictPrice(listing: Listing, signal: AbortSignal): Promise<number> {
+export async function predictPrice(listing: Listing, signal: AbortSignal): Promise<Prediction> {
   const body = await request('/api/predict', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -69,10 +93,11 @@ export async function predictPrice(listing: Listing, signal: AbortSignal): Promi
     signal,
   })
   const price = (body as { price?: unknown } | null)?.price
-  if (typeof price !== 'number' || !Number.isFinite(price)) {
+  if (typeof price !== 'number' || !Number.isFinite(price) || price <= 0) {
     throw new ApiError("Le service n'a pas renvoyé de prix exploitable.")
   }
-  return price
+  const { model, context, quartier_utilise } = body as Prediction & { quartier_utilise?: boolean }
+  return { price, model, context, local: listing.quartier ? Boolean(quartier_utilise) : undefined }
 }
 
 export type Remote<T> =
