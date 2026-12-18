@@ -7,7 +7,7 @@ const LINKS = [
   { to: '/', label: 'Accueil' },
   { to: '/marche', label: 'Analyse du marché' },
   { to: '/performances', label: 'Performances IA' },
-  { to: '/a-propos', label: 'À propos' },
+  { to: '/a-propos', label: 'Notre modèle' },
 ]
 
 function Brand() {
