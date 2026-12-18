@@ -36,3 +36,13 @@ def test_catalogue_issu_du_modele():
     assert sum(len(client.get("/api/quartiers", params={"zone": zone}).json())
                for zone in ["bordeaux", "paris", "lyon", "pays-basque"]) == len(fiche["centres"])
     assert client.get("/api/health").json()["model_available"]
+
+
+@pytest.mark.parametrize("zone", ["", "bordeaux", "paris", "lyon", "pays-basque"])
+def test_mesures_par_secteur(zone):
+    rapport = client.get("/api/models", params={"zone": zone} if zone else {}).json()
+    geo = rapport["localisation"]
+    selection = next(m for m in rapport["models"] if m["name"] == rapport["selected"])
+    assert geo["annonces"] == rapport["listings"]
+    assert round(geo["mae_coordonnees"], 2) == selection["mae"]
+    assert 0 < geo["mae_quartier"] < geo["mae_destination"]

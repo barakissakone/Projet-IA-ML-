@@ -12,6 +12,7 @@ from backend.features import AMENITY_COLUMNS
 from backend.features_v2 import EXTRA_AMENITY_COLUMNS, NUITS_PAR_DEFAUT
 from scripts.comparaison import RAPPORT, scores
 from scripts.comparaison_v3 import COUVERTURES, GAMMES, centres, couverture, masquer, mesurer, modeles
+from scripts.evaluation_quartiers import publier
 from scripts.enrichissement import charger_candidats
 from scripts.modele_final import ERREUR_MAX, PRIX_MAX, RESULTATS, resultat
 
@@ -152,6 +153,8 @@ def main():
             r["train_seconds"] = round(temps["secondes_entrainement"], 1)
             r["predict_ms"] = round(temps["ms_pour_1000_predictions"], 1)
             rapports[zone]["models"].append(r)
+    publier(table)
+    RESULTATS.mkdir(parents=True, exist_ok=True)
     (RESULTATS / "performances.json").write_text(json.dumps(rapports, ensure_ascii=False), encoding="utf-8")
 
 

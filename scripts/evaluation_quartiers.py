@@ -3,10 +3,13 @@
 Le modèle est déjà sélectionné. Les séjours, équipements et surfaces observés
 restent identiques. Seule la précision de la localisation change.
 """
+import json
+
 import numpy as np
 import pandas as pd
 
 from backend import model_v3
+from backend.results import DOSSIER
 from scripts.comparaison import RAPPORT
 from scripts.comparaison_v3 import au_quartier, sans_position
 from scripts.enrichissement import charger_candidats
@@ -39,7 +42,14 @@ def evaluer(table):
     return pd.DataFrame(lignes)
 
 
-if __name__ == "__main__":
-    bilan = evaluer(charger_candidats("final"))
+def publier(table):
+    bilan = evaluer(table)
     print(bilan.round(2).to_string(index=False))
     bilan.to_csv(RAPPORT / "quartiers_v3.csv", index=False, float_format="%.4f")
+    synthese = bilan.set_index("zone").round(4).to_dict("index")
+    DOSSIER.mkdir(exist_ok=True, parents=True)
+    (DOSSIER / "quartiers.json").write_text(json.dumps(synthese, indent=2, allow_nan=False) + "\n")
+
+
+if __name__ == "__main__":
+    publier(charger_candidats("final"))

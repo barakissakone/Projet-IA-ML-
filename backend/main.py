@@ -85,7 +85,15 @@ def market(
 @app.get("/api/models")
 def models(zone: Zone | None = None) -> dict:
     """Résultats des modèles sur les annonces de test, et modèle chargé en ce moment."""
-    return read_results("performances", zone or "") | {"served": model.model_name() if model.model_available() else None}
+    rapport = read_results("performances", zone or "")
+    reponse = rapport | {"served": model.model_name() if model.model_available() else None}
+    try:
+        mesures = load_results("quartiers").get(zone or "Ensemble")
+    except FileNotFoundError:
+        mesures = None
+    if mesures and mesures["annonces"] == rapport["listings"]:
+        reponse["localisation"] = mesures
+    return reponse
 
 
 def read_results(name: str, key: str) -> dict:
