@@ -1,0 +1,2 @@
+-r requirements-notebook.txt
+playwright==1.66.0
