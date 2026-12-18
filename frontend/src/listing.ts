@@ -1,6 +1,7 @@
 // Les valeurs envoyées à l'API reprennent le vocabulaire des fichiers
 // listings.csv.gz d'Inside Airbnb ; les labels sont ceux affichés à l'écran.
 import type { ImageName } from './images'
+import quartiers from './quartiers.json'
 
 export const ZONES = [
   { value: 'paris', label: 'Paris', place: 'à Paris', tagline: 'Toits de zinc et grands boulevards', image: 'paris' },
@@ -20,28 +21,29 @@ export const PROPERTY_TYPES = [
 ] as const satisfies readonly (Option & { image: ImageName })[]
 
 export const ROOM_TYPES = [
-  { value: 'Entire home/apt', label: 'Logement entier', hint: 'Les voyageurs disposent de tout le logement.' },
-  { value: 'Private room', label: 'Chambre privée', hint: 'Une chambre à eux, des espaces communs partagés.' },
-  { value: 'Shared room', label: 'Chambre partagée', hint: "Un couchage dans une pièce partagée avec d'autres." },
+  { value: 'Entire home/apt', label: 'Logement entier', hint: 'Rien que pour les voyageurs.' },
+  { value: 'Private room', label: 'Chambre privée', hint: 'Espaces communs partagés.' },
+  { value: 'Shared room', label: 'Chambre partagée', hint: "Un lit dans une pièce commune." },
   { value: 'Hotel room', label: "Chambre d'hôtel", hint: '' },
 ] as const satisfies readonly (Option & { hint: string })[]
 
-export const AMENITY_GROUPS = ['Essentiels', 'Confort', 'Extras'] as const
-
 export const AMENITIES = [
-  { value: 'Wifi', label: 'Wifi', group: 'Essentiels' },
-  { value: 'Kitchen', label: 'Cuisine', group: 'Essentiels' },
-  { value: 'Washer', label: 'Lave-linge', group: 'Essentiels' },
-  { value: 'TV', label: 'Télévision', group: 'Essentiels' },
-  { value: 'Air conditioning', label: 'Climatisation', group: 'Confort' },
-  { value: 'Elevator', label: 'Ascenseur', group: 'Confort' },
-  { value: 'Free parking', label: 'Parking gratuit', group: 'Confort' },
-  { value: 'Pool', label: 'Piscine', group: 'Confort' },
-  { value: 'Dishwasher', label: 'Lave-vaisselle', group: 'Extras' },
-  { value: 'Hot tub', label: 'Jacuzzi', group: 'Extras' },
-  { value: 'Beach access', label: 'Accès à la plage', group: 'Extras' },
-  { value: 'Indoor fireplace', label: 'Cheminée', group: 'Extras' },
-] as const satisfies readonly (Option & { group: (typeof AMENITY_GROUPS)[number] })[]
+  { value: 'Wifi', label: 'Wifi' },
+  { value: 'Kitchen', label: 'Cuisine' },
+  { value: 'Washer', label: 'Lave-linge' },
+  { value: 'TV', label: 'Télévision' },
+  { value: 'Dishwasher', label: 'Lave-vaisselle' },
+  { value: 'Air conditioning', label: 'Climatisation' },
+  { value: 'Elevator', label: 'Ascenseur' },
+  { value: 'Free parking', label: 'Parking gratuit' },
+  { value: 'Pool', label: 'Piscine' },
+  { value: 'Hot tub', label: 'Jacuzzi' },
+  { value: 'Beach access', label: 'Accès à la mer' },
+  { value: 'Indoor fireplace', label: 'Cheminée' },
+] as const satisfies readonly Option[]
+
+/** Quartiers ou communes par destination, produits par scripts/quartiers.py. */
+export const QUARTIERS: Record<Zone, Option[]> = quartiers
 
 export interface Option {
   value: string
@@ -55,10 +57,8 @@ export type Amenity = (typeof AMENITIES)[number]['value']
 
 export interface Listing {
   zone: Zone
-  quartier: string
-  checkin?: string
-  checkout?: string
-  surface?: number
+  /** Orthographe des données source, ou null : l'estimation vaut alors pour toute la destination. */
+  quartier: string | null
   property_type: PropertyType
   room_type: RoomType
   accommodates: number
@@ -66,17 +66,27 @@ export interface Listing {
   beds: number
   bathrooms: number
   amenities: Amenity[]
+  /** Dates du séjour au format AAAA-MM-JJ, ou null toutes les deux. */
+  checkin: string | null
+  checkout: string | null
+  /** En m², ou null si elle n'est pas connue. */
+  surface: number | null
+  /** Position de l'adresse choisie. Sans elle, l'API utilise le centre du quartier. */
+  latitude: number | null
+  longitude: number | null
 }
 
 /** Logement en cours de saisie : la destination et le bien restent à choisir. */
 export type Draft = Omit<Listing, 'zone' | 'property_type'> & {
   zone: Zone | null
   property_type: PropertyType | null
+  /** Affichée à l'écran seulement : l'estimation n'envoie que la position. */
+  address: string | null
 }
 
 export const EMPTY_DRAFT: Draft = {
   zone: null,
-  quartier: '',
+  quartier: null,
   property_type: null,
   room_type: 'Entire home/apt',
   accommodates: 2,
@@ -84,24 +94,52 @@ export const EMPTY_DRAFT: Draft = {
   beds: 1,
   bathrooms: 1,
   amenities: [],
+  checkin: null,
+  checkout: null,
+  surface: null,
+  latitude: null,
+  longitude: null,
+  address: null,
 }
 
-export function stayError({ checkin, checkout, surface }: Draft): string | null {
-  if (surface !== undefined && (surface < 9 || surface > 400)) return 'La surface doit être comprise entre 9 et 400 m².'
-  if (!checkin && !checkout) return null
-  if (!checkin || !checkout) return 'Choisissez les deux dates ou laissez les deux champs vides.'
-  const nights = (Date.parse(checkout) - Date.parse(checkin)) / 86400000
-  return nights >= 1 && nights <= 30 ? null : 'La durée du séjour doit être comprise entre 1 et 30 nuits.'
+export function isComplete(draft: Draft): draft is Draft & Listing {
+  return draft.zone !== null && draft.property_type !== null
 }
 
-export function isComplete(draft: Draft): draft is Listing {
-  return draft.zone !== null && draft.property_type !== null && !stayError(draft)
+/** Durée utilisée par l'API quand aucune date n'est choisie. */
+export const DEFAULT_NIGHTS = 2
+/** Durée maximale acceptée par l'API. */
+export const MAX_NIGHTS = 30
+
+const DAY = 24 * 60 * 60 * 1000
+
+export function addDays(date: string, days: number): string {
+  return new Date(Date.parse(date) + days * DAY).toISOString().slice(0, 10)
 }
 
-/** Le type d'espace dépend du bien : une chambre d'hôtel n'en a qu'un seul. */
+/** Durée du séjour, ou null sans dates. */
+export function countNights({ checkin, checkout }: Pick<Draft, 'checkin' | 'checkout'>): number | null {
+  return checkin && checkout ? Math.round((Date.parse(checkout) - Date.parse(checkin)) / DAY) : null
+}
+
+/** Les dates sont facultatives, mais vont par deux et dans l'ordre. */
+export function hasValidDates(draft: Draft): boolean {
+  if (!draft.checkin && !draft.checkout) return true
+  const nights = countNights(draft)
+  return nights !== null && nights >= 1 && nights <= MAX_NIGHTS
+}
+
+/** Surfaces acceptées par l'API, en m². */
+export const SURFACE = { min: 9, max: 400 }
+
+export function hasValidSurface({ surface }: Pick<Draft, 'surface'>): boolean {
+  return surface === null || (surface >= SURFACE.min && surface <= SURFACE.max)
+}
+
+/** Inside Airbnb classe la plupart des chambres d'hôtel en « Private room ». */
 export function withPropertyType(draft: Draft, property_type: PropertyType): Pick<Draft, 'property_type' | 'room_type'> {
-  if (property_type === 'hotel') return { property_type, room_type: 'Hotel room' }
-  const room_type = draft.room_type === 'Hotel room' ? 'Entire home/apt' : draft.room_type
+  if (property_type === 'hotel') return { property_type, room_type: 'Private room' }
+  const room_type = draft.property_type === 'hotel' ? 'Entire home/apt' : draft.room_type
   return { property_type, room_type }
 }
 

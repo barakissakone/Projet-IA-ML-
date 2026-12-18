@@ -43,6 +43,19 @@ def cliquer(page, texte):
     page.locator(".photo-choice").filter(has_text=texte).click()
 
 
+def choisir_quartier(page, nom):
+    champ = page.locator(".combobox").filter(has=page.locator("label", has_text="Quartier").or_(page.locator("label", has_text="Commune")))
+    champ.locator("input").fill(nom)
+    page.get_by_role("option", name=nom).first.click()
+
+
+def choisir_jour(page, jour):
+    while page.locator(f'[data-day="{jour}"]').count() == 0:
+        premier = page.locator("[data-day]").first.get_attribute("data-day")
+        page.locator(".calendar-nav.previous" if jour < premier else ".calendar-nav.next").click()
+    return page.locator(f'[data-day="{jour}"]')
+
+
 def verifier(page, largeur):
     page.set_default_timeout(10000)
     erreurs = []
@@ -64,15 +77,15 @@ def verifier(page, largeur):
             page.get_by_role("button", name="Diminuer : Chambres").click()
             augmenter.click()
             expect(page.locator(".counter output")).to_have_text(["7", "2", "4", "2"])
-    page.locator(".district select").select_option(label="Bordeaux Sud")
-    page.get_by_label("Arrivée", exact=True).fill("2027-07-08")
-    expect(page.locator(".wizard-bar button[type=submit]")).to_be_disabled()
-    page.get_by_label("Départ", exact=True).fill("2027-08-15")
-    expect(page.locator(".wizard-bar button[type=submit]")).to_be_disabled()
-    page.get_by_label("Départ", exact=True).fill("2027-07-10")
-    page.get_by_label("Surface (m²)").fill("52")
+    choisir_quartier(page, "Bordeaux Sud")
+    page.locator(".dates-cells button").first.click()
+    choisir_jour(page, "2027-07-08").click()
+    expect(choisir_jour(page, "2027-08-15")).to_be_disabled()
+    choisir_jour(page, "2027-07-10").click()
+    page.locator(".calendar-footer .button").click()
+    page.locator("#surface").fill("52")
     page.locator("label.tile").filter(has_text="Lave-vaisselle").click()
-    expect(page.locator(".summary-place")).to_have_text("Bordeaux Sud")
+    expect(page.locator(".summary")).to_contain_text("Bordeaux Sud")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     with page.expect_response("**/api/predict") as reponse:
         page.locator(".wizard-bar button[type=submit]").click()
@@ -80,22 +93,22 @@ def verifier(page, largeur):
     demande = reponse.value.request.post_data_json
     assert demande["quartier"] == "Bordeaux Sud" and demande["surface"] == 52
     assert demande["checkin"] == "2027-07-08" and "Dishwasher" in demande["amenities"]
-    expect(page.locator(".estimate-model")).to_contain_text(reponse.value.json()["model"])
+    expect(page.locator(".price-model")).to_contain_text(reponse.value.json()["model"])
     expect(page.locator(".price-value")).to_contain_text("€")
     with page.expect_response("**/api/predict") as reponse:
         cliquer(page, "Lyon")
-    assert reponse.value.request.post_data_json["quartier"] == ""
+    assert not reponse.value.request.post_data_json.get("quartier")
     expect(page.locator(".price-value")).to_contain_text("€")
-    expect(page.locator(".summary-place")).to_have_count(0)
+    expect(page.locator(".summary")).not_to_contain_text("Bordeaux Sud")
     for ville, quartier in [("Paris", "Passy"), ("Pays Basque", "Biarritz")]:
         with page.expect_response("**/api/predict"):
             cliquer(page, ville)
         page.get_by_role("button", name="Modifier mon logement").click()
-        page.locator(".district select").select_option(label=quartier)
+        choisir_quartier(page, quartier)
         with page.expect_response("**/api/predict") as reponse:
             page.locator(".wizard-bar button[type=submit]").click()
         assert reponse.value.json()["quartier_utilise"]
-        expect(page.locator(".summary-place")).to_have_text(quartier)
+        expect(page.locator(".summary")).to_contain_text(quartier)
     for route in ["/", "/estimation", "/marche", "/performances", "/a-propos", "/credits", "/inconnue"]:
         page.goto(SITE + route)
         page.locator("h1").wait_for()
@@ -103,7 +116,7 @@ def verifier(page, largeur):
             expect(page.locator(".stats")).to_contain_text("€")
             page.get_by_role("button", name="Lyon", exact=True).first.click()
             expect(page.locator(".stats")).to_contain_text("118")
-            expect(page.locator(".sector-prices")).to_contain_text("2e Arrondissement")
+            expect(page.locator("main")).to_contain_text("2e Arrondissement")
         if route == "/performances":
             expect(page.locator(".model-table tbody tr")).to_have_count(7)
             expect(page.locator(".model-table .badge")).to_have_text("Retenu")
@@ -117,12 +130,13 @@ def verifier(page, largeur):
             expect(page.locator(".cloud").first).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (route, largeur)
     assert not erreurs, erreurs
-    # Une panne du catalogue doit laisser l’estimation par destination utilisable.
-    page.route("**/api/quartiers?*", lambda route: route.abort())
+    # Une panne de la recherche d’adresse doit laisser l’estimation par destination utilisable.
+    page.route("**/api/addresses?*", lambda route: route.abort())
     page.goto(SITE + "/estimation")
     cliquer(page, "Lyon")
     cliquer(page, "Appartement")
-    expect(page.locator(".district")).to_contain_text("Liste indisponible")
+    page.locator(".combobox").filter(has=page.locator("label", has_text="Adresse")).locator("input").fill("rue de la République")
+    expect(page.locator(".field-note").filter(has_text="indisponible")).to_be_visible()
     with page.expect_response("**/api/predict") as reponse:
         page.locator(".wizard-bar button[type=submit]").click()
     assert not reponse.value.json()["quartier_utilise"]
@@ -139,7 +153,6 @@ def verifier_sans_services(page):
     cliquer(page, "Appartement")
     bouton = page.get_by_role("button", name="Voir l'estimation")
     expect(bouton).to_be_visible()
-    expect(page.locator(".district")).to_have_count(0)
     bouton.click()
     expect(page.locator(".price-soon")).to_have_text("Bientôt disponible")
     for route in ["/marche", "/performances"]:

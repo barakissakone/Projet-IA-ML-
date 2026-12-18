@@ -1,9 +1,57 @@
-import { RotateCcw } from 'lucide-react'
-import { euros, number } from '../format'
+import { ChartColumn, CloudOff, Info, RotateCcw } from 'lucide-react'
+import { Link } from 'react-router'
+import type { Context } from '../api'
+import { count, euros } from '../format'
 import type { Estimate } from '../useEstimation'
 
+/** Ce que disent les annonces réelles. Un cas rare et une panne sont deux messages différents. */
+function landmark(context: Context | undefined) {
+  if (!context) {
+    return {
+      icon: CloudOff,
+      title: 'Annonces comparables indisponibles',
+      text: "Réessayez plus tard. Le prix estimé n'en dépend pas.",
+    }
+  }
+  const { count: listings, median_price, nearby, coverage } = context
+  if (coverage === 'faible' || median_price === undefined) {
+    return {
+      icon: Info,
+      title: 'Estimation indicative',
+      text:
+        listings === 0
+          ? "Aucun logement similaire n'est disponible dans nos données."
+          : 'Peu de logements similaires sont disponibles dans nos données.',
+    }
+  }
+  return {
+    icon: ChartColumn,
+    title: count(listings, 'annonce comparable', 'annonces comparables'),
+    text: `Prix médian réel ${nearby ? 'à moins de 1,5 km' : 'dans cette destination'} : ${euros(median_price)}.`,
+  }
+}
+
+function Landmark({ context }: { context: Context | undefined }) {
+  const { icon: Icon, title, text } = landmark(context)
+  return (
+    <div className="landmark" role="note">
+      <Icon aria-hidden size={20} strokeWidth={1.75} />
+      <p>
+        <strong>{title}</strong>
+        {text}
+      </p>
+    </div>
+  )
+}
+
+interface PriceResultProps {
+  estimate: Estimate
+  nights: number
+  onRetry: () => void
+}
+
 /** Prix estimé par nuit, dans chacun de ses états. */
-export function PriceResult({ estimate, onRetry }: { estimate: Estimate; onRetry: () => void }) {
+export function PriceResult({ estimate, nights, onRetry }: PriceResultProps) {
   return (
     <div className="price-result" aria-live="polite">
       <p className="price-label">Prix estimé par nuit</p>
@@ -13,29 +61,19 @@ export function PriceResult({ estimate, onRetry }: { estimate: Estimate; onRetry
           <p className="price-loading">
             <span className="sr-only">Calcul en cours</span>
           </p>
-          <p>Nous comparons votre logement aux annonces de sa destination.</p>
+          <p>Notre modèle calcule votre prix.</p>
         </>
       )}
 
       {estimate.status === 'success' && (
         <>
           <p className="price-value">{euros(estimate.price)}</p>
-          <p>{estimate.local === false
-            ? "Ce quartier est inconnu. L’estimation utilise la destination seule."
-            : estimate.local
-              ? "Prix indicatif tenant compte du quartier et des caractéristiques du logement."
-              : "Prix indicatif pour cette destination, sans précision de quartier."}</p>
-          {estimate.context && (
-            <div className="estimate-context">
-              <strong>{estimate.context.count === 0 ? 'Aucune annonce comparable'
-                : number(estimate.context.count, 0) + (estimate.context.count === 1 ? ' annonce comparable' : ' annonces comparables')}</strong>
-              {estimate.context.median_price !== undefined && (
-                <p>Prix médian {estimate.context.nearby ? 'à moins de 1,5 km du centre du secteur' : 'dans la destination'} · {euros(estimate.context.median_price)}</p>
-              )}
-              <p>Couverture {estimate.context.coverage}. En validation, l’écart relatif médian pour ce niveau de couverture était de {number(estimate.context.typical_error * 100)} %.</p>
-            </div>
-          )}
-          <p className="estimate-model">Estimation par {estimate.model}</p>
+          <p>Prix indicatif pour un séjour de {count(nights, 'nuit', 'nuits')}.</p>
+          {estimate.local === false && <p>Ce quartier est inconnu du modèle : l’estimation utilise la destination seule.</p>}
+          <p className="price-model">
+            Modèle <strong>{estimate.model}</strong>, <Link to="/performances">voir sa fiabilité</Link>
+          </p>
+          <Landmark context={estimate.context} />
         </>
       )}
 

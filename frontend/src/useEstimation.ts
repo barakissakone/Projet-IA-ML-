@@ -36,7 +36,10 @@ export function useEstimation(): Estimation {
     const kept = [...chosen.current]
     setDraft((current) => {
       const next = { ...current, ...changes }
-      if (next.zone !== current.zone) next.quartier = ''
+      // Un quartier et une adresse n'existent que dans leur destination.
+      const moved = next.zone !== current.zone
+      if (moved) next.quartier = null
+      if (moved || changes.quartier) Object.assign(next, { address: null, latitude: null, longitude: null })
       const suggested = Object.entries(suggestRooms(next)).filter(([room]) => !kept.includes(room))
       return { ...next, ...Object.fromEntries(suggested) }
     })
@@ -52,8 +55,8 @@ export function useEstimation(): Estimation {
     setEstimate({ status: 'loading' })
 
     try {
-      const result = await predictPrice(draft, controller.signal)
-      if (!controller.signal.aborted) setEstimate({ status: 'success', ...result })
+      const prediction = await predictPrice(draft, controller.signal)
+      if (!controller.signal.aborted) setEstimate({ status: 'success', ...prediction })
     } catch (error) {
       if (controller.signal.aborted) return
       setEstimate({

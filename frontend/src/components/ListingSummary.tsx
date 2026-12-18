@@ -1,6 +1,6 @@
-import { Bath, BedDouble, BedSingle, Users } from 'lucide-react'
-import { count } from '../format'
-import { AMENITIES, PROPERTY_TYPES, ROOM_TYPES, ZONES, findOption, type Draft } from '../listing'
+import { Bath, BedDouble, BedSingle, Ruler, Users } from 'lucide-react'
+import { count, day } from '../format'
+import { AMENITIES, PROPERTY_TYPES, QUARTIERS, ROOM_TYPES, ZONES, countNights, findOption, type Draft } from '../listing'
 
 export function listingTitle(draft: Draft): string {
   const property = findOption(PROPERTY_TYPES, draft.property_type)?.label
@@ -11,6 +11,7 @@ export function listingTitle(draft: Draft): string {
 
 /** Caractéristiques du logement, mises à jour à chaque choix. */
 export function ListingSummary({ draft }: { draft: Draft }) {
+  const nights = countNights(draft)
   const facts = [
     { icon: Users, text: count(draft.accommodates, 'voyageur', 'voyageurs') },
     {
@@ -19,23 +20,22 @@ export function ListingSummary({ draft }: { draft: Draft }) {
     },
     { icon: BedSingle, text: count(draft.beds, 'lit', 'lits') },
     { icon: Bath, text: count(draft.bathrooms, 'salle de bain', 'salles de bain') },
+    ...(draft.surface === null ? [] : [{ icon: Ruler, text: `${draft.surface} m²` }]),
   ]
 
   return (
     <div className="summary">
       <h2>{listingTitle(draft)}</h2>
-      {draft.quartier && <p className="summary-place">{draft.quartier}</p>}
       {draft.property_type && draft.property_type !== 'hotel' && (
         <p className="summary-room">{findOption(ROOM_TYPES, draft.room_type)?.label}</p>
       )}
-      {(draft.surface !== undefined || (draft.checkin && draft.checkout)) && (
+      {draft.zone && draft.quartier && (
+        <p className="summary-room">{findOption(QUARTIERS[draft.zone], draft.quartier)?.label}</p>
+      )}
+      {draft.address && <p className="summary-room">{draft.address}</p>}
+      {draft.checkin && draft.checkout && nights !== null && nights > 0 && (
         <p className="summary-room">
-          {[
-            draft.surface ? draft.surface + ' m²' : null,
-            draft.checkin && draft.checkout
-              ? [draft.checkin, draft.checkout].map((day) => day.split('-').reverse().join('/')).join(' – ')
-              : null,
-          ].filter(Boolean).join(' · ')}
+          Du {day(draft.checkin)} au {day(draft.checkout)}, {count(nights, 'nuit', 'nuits')}
         </p>
       )}
       <ul className="facts">

@@ -1,0 +1,942 @@
+{
+ "bordeaux": [
+  {
+   "value": "3M-Bourgailh",
+   "label": "3M-Bourgailh"
+  },
+  {
+   "value": "Ambars-et-Lagrave",
+   "label": "Ambarès-et-Lagrave"
+  },
+  {
+   "value": "Ambs",
+   "label": "Ambès"
+  },
+  {
+   "value": "Arago-La Chataigneraie",
+   "label": "Arago-La Chataigneraie"
+  },
+  {
+   "value": "Arlac",
+   "label": "Arlac"
+  },
+  {
+   "value": "Artigues-Prs-Bordeaux",
+   "label": "Artigues-près-Bordeaux"
+  },
+  {
+   "value": "Bassens",
+   "label": "Bassens"
+  },
+  {
+   "value": "Beaudsert",
+   "label": "Beaudésert"
+  },
+  {
+   "value": "Beutre",
+   "label": "Beutre"
+  },
+  {
+   "value": "Blanquefort",
+   "label": "Blanquefort"
+  },
+  {
+   "value": "Bordeaux Maritime",
+   "label": "Bordeaux Maritime"
+  },
+  {
+   "value": "Bordeaux Sud",
+   "label": "Bordeaux Sud"
+  },
+  {
+   "value": "Bouliac",
+   "label": "Bouliac"
+  },
+  {
+   "value": "Bourran",
+   "label": "Bourran"
+  },
+  {
+   "value": "Brivazac-Candau",
+   "label": "Brivazac-Candau"
+  },
+  {
+   "value": "Bruges",
+   "label": "Bruges"
+  },
+  {
+   "value": "Bgles",
+   "label": "Bègles"
+  },
+  {
+   "value": "Cap de Bos",
+   "label": "Cap de Bos"
+  },
+  {
+   "value": "Capeyron",
+   "label": "Capeyron"
+  },
+  {
+   "value": "Carbon-Blanc",
+   "label": "Carbon-Blanc"
+  },
+  {
+   "value": "Casino",
+   "label": "Casino"
+  },
+  {
+   "value": "Caudran",
+   "label": "Caudéran"
+  },
+  {
+   "value": "Centre ville (Bordeaux)",
+   "label": "Centre ville (Bordeaux)"
+  },
+  {
+   "value": "Centre ville (Merignac)",
+   "label": "Centre ville (Mérignac)"
+  },
+  {
+   "value": "Chartrons - Grand Parc - Jardin Public",
+   "label": "Chartrons - Grand Parc - Jardin Public"
+  },
+  {
+   "value": "Chemin Long",
+   "label": "Chemin Long"
+  },
+  {
+   "value": "Chiquet-Fontaudin",
+   "label": "Chiquet-Fontaudin"
+  },
+  {
+   "value": "Eysines",
+   "label": "Eysines"
+  },
+  {
+   "value": "Floirac",
+   "label": "Floirac"
+  },
+  {
+   "value": "France Alouette",
+   "label": "France Alouette"
+  },
+  {
+   "value": "Gambetta-Mairie-Lissandre",
+   "label": "Gambetta-Mairie-Lissandre"
+  },
+  {
+   "value": "Gradignan",
+   "label": "Gradignan"
+  },
+  {
+   "value": "La Bastide",
+   "label": "La Bastide"
+  },
+  {
+   "value": "La Glacire",
+   "label": "La Glacière"
+  },
+  {
+   "value": "La Paillre-Compostelle",
+   "label": "La Paillère-Compostelle"
+  },
+  {
+   "value": "Le Bourg",
+   "label": "Le Bourg"
+  },
+  {
+   "value": "Le Bouscat",
+   "label": "Le Bouscat"
+  },
+  {
+   "value": "Le Burck",
+   "label": "Le Burck"
+  },
+  {
+   "value": "Le Haillan",
+   "label": "Le Haillan"
+  },
+  {
+   "value": "Le Monteil",
+   "label": "Le Monteil"
+  },
+  {
+   "value": "Le Taillan-Mdoc",
+   "label": "Le Taillan-Médoc"
+  },
+  {
+   "value": "Le Vallon-Les Echoppes",
+   "label": "Le Vallon-Les Echoppes"
+  },
+  {
+   "value": "Les Eyquems",
+   "label": "Les Eyquems"
+  },
+  {
+   "value": "Lormont",
+   "label": "Lormont"
+  },
+  {
+   "value": "Magonty",
+   "label": "Magonty"
+  },
+  {
+   "value": "Martignas-sur-Jalle",
+   "label": "Martignas-sur-Jalle"
+  },
+  {
+   "value": "Nansouty - Saint Gens",
+   "label": "Nansouty - Saint Genès"
+  },
+  {
+   "value": "Nos",
+   "label": "Noès"
+  },
+  {
+   "value": "Palmer-Gravires-Cavailles",
+   "label": "Palmer-Gravières-Cavaillès"
+  },
+  {
+   "value": "Parempuyre",
+   "label": "Parempuyre"
+  },
+  {
+   "value": "Plaisance-Loret-Maregue",
+   "label": "Plaisance-Loret-Maregue"
+  },
+  {
+   "value": "Saige",
+   "label": "Saige"
+  },
+  {
+   "value": "Saint Augustin - Tauzin - Alphonse Dupeux",
+   "label": "Saint Augustin - Tauzin - Alphonse Dupeux"
+  },
+  {
+   "value": "Saint-Aubin-de-Mdoc",
+   "label": "Saint-Aubin-de-Médoc"
+  },
+  {
+   "value": "Saint-Louis-de-Montferrand",
+   "label": "Saint-Louis-de-Montferrand"
+  },
+  {
+   "value": "Saint-Mdard-en-Jalles",
+   "label": "Saint-Médard-en-Jalles"
+  },
+  {
+   "value": "Saint-Vincent-de-Paul",
+   "label": "Saint-Vincent-de-Paul"
+  },
+  {
+   "value": "Sardine",
+   "label": "Sardine"
+  },
+  {
+   "value": "Talence",
+   "label": "Talence"
+  },
+  {
+   "value": "Toctoucau",
+   "label": "Toctoucau"
+  },
+  {
+   "value": "Verthamon",
+   "label": "Verthamon"
+  },
+  {
+   "value": "Villenave-d'Ornon",
+   "label": "Villenave-d'Ornon"
+  }
+ ],
+ "lyon": [
+  {
+   "value": "1er Arrondissement",
+   "label": "1er Arrondissement"
+  },
+  {
+   "value": "2e Arrondissement",
+   "label": "2e Arrondissement"
+  },
+  {
+   "value": "3e Arrondissement",
+   "label": "3e Arrondissement"
+  },
+  {
+   "value": "4e Arrondissement",
+   "label": "4e Arrondissement"
+  },
+  {
+   "value": "5e Arrondissement",
+   "label": "5e Arrondissement"
+  },
+  {
+   "value": "6e Arrondissement",
+   "label": "6e Arrondissement"
+  },
+  {
+   "value": "7e Arrondissement",
+   "label": "7e Arrondissement"
+  },
+  {
+   "value": "8e Arrondissement",
+   "label": "8e Arrondissement"
+  },
+  {
+   "value": "9e Arrondissement",
+   "label": "9e Arrondissement"
+  }
+ ],
+ "paris": [
+  {
+   "value": "Louvre",
+   "label": "1er, Louvre"
+  },
+  {
+   "value": "Bourse",
+   "label": "2e, Bourse"
+  },
+  {
+   "value": "Temple",
+   "label": "3e, Temple"
+  },
+  {
+   "value": "Hôtel-de-Ville",
+   "label": "4e, Hôtel-de-Ville"
+  },
+  {
+   "value": "Panthéon",
+   "label": "5e, Panthéon"
+  },
+  {
+   "value": "Luxembourg",
+   "label": "6e, Luxembourg"
+  },
+  {
+   "value": "Palais-Bourbon",
+   "label": "7e, Palais-Bourbon"
+  },
+  {
+   "value": "Élysée",
+   "label": "8e, Élysée"
+  },
+  {
+   "value": "Opéra",
+   "label": "9e, Opéra"
+  },
+  {
+   "value": "Entrepôt",
+   "label": "10e, Entrepôt"
+  },
+  {
+   "value": "Popincourt",
+   "label": "11e, Popincourt"
+  },
+  {
+   "value": "Reuilly",
+   "label": "12e, Reuilly"
+  },
+  {
+   "value": "Gobelins",
+   "label": "13e, Gobelins"
+  },
+  {
+   "value": "Observatoire",
+   "label": "14e, Observatoire"
+  },
+  {
+   "value": "Vaugirard",
+   "label": "15e, Vaugirard"
+  },
+  {
+   "value": "Passy",
+   "label": "16e, Passy"
+  },
+  {
+   "value": "Batignolles-Monceau",
+   "label": "17e, Batignolles-Monceau"
+  },
+  {
+   "value": "Buttes-Montmartre",
+   "label": "18e, Buttes-Montmartre"
+  },
+  {
+   "value": "Buttes-Chaumont",
+   "label": "19e, Buttes-Chaumont"
+  },
+  {
+   "value": "Ménilmontant",
+   "label": "20e, Ménilmontant"
+  }
+ ],
+ "pays-basque": [
+  {
+   "value": "Ahaxe-Alciette-Bascassan",
+   "label": "Ahaxe-Alciette-Bascassan"
+  },
+  {
+   "value": "Ahetze",
+   "label": "Ahetze"
+  },
+  {
+   "value": "Aincille",
+   "label": "Aincille"
+  },
+  {
+   "value": "Ainhice-Mongelos",
+   "label": "Ainhice-Mongelos"
+  },
+  {
+   "value": "Ainhoa",
+   "label": "Ainhoa"
+  },
+  {
+   "value": "Aldudes",
+   "label": "Aldudes"
+  },
+  {
+   "value": "Alos-Sibas-Abense",
+   "label": "Alos-Sibas-Abense"
+  },
+  {
+   "value": "AlÃ§ay-AlÃ§abÃ©hÃ©ty-Sunharette",
+   "label": "Alçay-Alçabéhéty-Sunharette"
+  },
+  {
+   "value": "Amendeuix-Oneix",
+   "label": "Amendeuix-Oneix"
+  },
+  {
+   "value": "Amorots-Succos",
+   "label": "Amorots-Succos"
+  },
+  {
+   "value": "Anglet",
+   "label": "Anglet"
+  },
+  {
+   "value": "Anhaux",
+   "label": "Anhaux"
+  },
+  {
+   "value": "Arbonne",
+   "label": "Arbonne"
+  },
+  {
+   "value": "Arbouet-Sussaute",
+   "label": "Arbouet-Sussaute"
+  },
+  {
+   "value": "Arcangues",
+   "label": "Arcangues"
+  },
+  {
+   "value": "Arhansus",
+   "label": "Arhansus"
+  },
+  {
+   "value": "Armendarits",
+   "label": "Armendarits"
+  },
+  {
+   "value": "ArnÃ©guy",
+   "label": "Arnéguy"
+  },
+  {
+   "value": "Aroue-Ithorots-OlhaÃ¯by",
+   "label": "Aroue-Ithorots-Olhaïby"
+  },
+  {
+   "value": "Arrast-Larrebieu",
+   "label": "Arrast-Larrebieu"
+  },
+  {
+   "value": "Arraute-Charritte",
+   "label": "Arraute-Charritte"
+  },
+  {
+   "value": "Ascain",
+   "label": "Ascain"
+  },
+  {
+   "value": "Ascarat",
+   "label": "Ascarat"
+  },
+  {
+   "value": "Aussurucq",
+   "label": "Aussurucq"
+  },
+  {
+   "value": "Ayherre",
+   "label": "Ayherre"
+  },
+  {
+   "value": "AÃ¯cirits-Camou-Suhast",
+   "label": "Aïcirits-Camou-Suhast"
+  },
+  {
+   "value": "Banca",
+   "label": "Banca"
+  },
+  {
+   "value": "Barcus",
+   "label": "Barcus"
+  },
+  {
+   "value": "Bardos",
+   "label": "Bardos"
+  },
+  {
+   "value": "Bassussarry",
+   "label": "Bassussarry"
+  },
+  {
+   "value": "Bayonne",
+   "label": "Bayonne"
+  },
+  {
+   "value": "Beyrie-sur-Joyeuse",
+   "label": "Beyrie-sur-Joyeuse"
+  },
+  {
+   "value": "Biarritz",
+   "label": "Biarritz"
+  },
+  {
+   "value": "Bidache",
+   "label": "Bidache"
+  },
+  {
+   "value": "Bidarray",
+   "label": "Bidarray"
+  },
+  {
+   "value": "Bidart",
+   "label": "Bidart"
+  },
+  {
+   "value": "Biriatou",
+   "label": "Biriatou"
+  },
+  {
+   "value": "Bonloc",
+   "label": "Bonloc"
+  },
+  {
+   "value": "Boucau",
+   "label": "Boucau"
+  },
+  {
+   "value": "Briscous",
+   "label": "Briscous"
+  },
+  {
+   "value": "BÃ©guios",
+   "label": "Béguios"
+  },
+  {
+   "value": "BÃ©hasque-Lapiste",
+   "label": "Béhasque-Lapiste"
+  },
+  {
+   "value": "Cambo-les-Bains",
+   "label": "Cambo-les-Bains"
+  },
+  {
+   "value": "Came",
+   "label": "Came"
+  },
+  {
+   "value": "Camou-Cihigue",
+   "label": "Camou-Cihigue"
+  },
+  {
+   "value": "Caro",
+   "label": "Caro"
+  },
+  {
+   "value": "Charritte-de-Bas",
+   "label": "Charritte-de-Bas"
+  },
+  {
+   "value": "ChÃ©raute",
+   "label": "Chéraute"
+  },
+  {
+   "value": "Ciboure",
+   "label": "Ciboure"
+  },
+  {
+   "value": "Domezain-Berraute",
+   "label": "Domezain-Berraute"
+  },
+  {
+   "value": "Espelette",
+   "label": "Espelette"
+  },
+  {
+   "value": "EspÃ¨s-Undurein",
+   "label": "Espès-Undurein"
+  },
+  {
+   "value": "EstÃ©renÃ§uby",
+   "label": "Estérençuby"
+  },
+  {
+   "value": "Etcharry",
+   "label": "Etcharry"
+  },
+  {
+   "value": "Gabat",
+   "label": "Gabat"
+  },
+  {
+   "value": "Gamarthe",
+   "label": "Gamarthe"
+  },
+  {
+   "value": "Garindein",
+   "label": "Garindein"
+  },
+  {
+   "value": "Garris",
+   "label": "Garris"
+  },
+  {
+   "value": "Gotein-Libarrenx",
+   "label": "Gotein-Libarrenx"
+  },
+  {
+   "value": "Guiche",
+   "label": "Guiche"
+  },
+  {
+   "value": "GuÃ©thary",
+   "label": "Guéthary"
+  },
+  {
+   "value": "Halsou",
+   "label": "Halsou"
+  },
+  {
+   "value": "Hasparren",
+   "label": "Hasparren"
+  },
+  {
+   "value": "Haux",
+   "label": "Haux"
+  },
+  {
+   "value": "Hendaye",
+   "label": "Hendaye"
+  },
+  {
+   "value": "Hosta",
+   "label": "Hosta"
+  },
+  {
+   "value": "HÃ©lette",
+   "label": "Hélette"
+  },
+  {
+   "value": "Ibarrolle",
+   "label": "Ibarrolle"
+  },
+  {
+   "value": "Idaux-Mendy",
+   "label": "Idaux-Mendy"
+  },
+  {
+   "value": "Iholdy",
+   "label": "Iholdy"
+  },
+  {
+   "value": "Irissarry",
+   "label": "Irissarry"
+  },
+  {
+   "value": "IroulÃ©guy",
+   "label": "Irouléguy"
+  },
+  {
+   "value": "Ispoure",
+   "label": "Ispoure"
+  },
+  {
+   "value": "Isturits",
+   "label": "Isturits"
+  },
+  {
+   "value": "Itxassou",
+   "label": "Itxassou"
+  },
+  {
+   "value": "Jatxou",
+   "label": "Jatxou"
+  },
+  {
+   "value": "Jaxu",
+   "label": "Jaxu"
+  },
+  {
+   "value": "Juxue",
+   "label": "Juxue"
+  },
+  {
+   "value": "L'HÃ´pital-Saint-Blaise",
+   "label": "L'Hôpital-Saint-Blaise"
+  },
+  {
+   "value": "La Bastide-Clairence",
+   "label": "La Bastide-Clairence"
+  },
+  {
+   "value": "Labets-Biscay",
+   "label": "Labets-Biscay"
+  },
+  {
+   "value": "Lacarre",
+   "label": "Lacarre"
+  },
+  {
+   "value": "Lacarry-Arhan-Charritte-de-Haut",
+   "label": "Lacarry-Arhan-Charritte-de-Haut"
+  },
+  {
+   "value": "Laguinge-Restoue",
+   "label": "Laguinge-Restoue"
+  },
+  {
+   "value": "Lahonce",
+   "label": "Lahonce"
+  },
+  {
+   "value": "Lantabat",
+   "label": "Lantabat"
+  },
+  {
+   "value": "Larceveau-Arros-Cibits",
+   "label": "Larceveau-Arros-Cibits"
+  },
+  {
+   "value": "Larrau",
+   "label": "Larrau"
+  },
+  {
+   "value": "Larressore",
+   "label": "Larressore"
+  },
+  {
+   "value": "Larribar-Sorhapuru",
+   "label": "Larribar-Sorhapuru"
+  },
+  {
+   "value": "Lasse",
+   "label": "Lasse"
+  },
+  {
+   "value": "Lecumberry",
+   "label": "Lecumberry"
+  },
+  {
+   "value": "Lichans-Sunhar",
+   "label": "Lichans-Sunhar"
+  },
+  {
+   "value": "Lichos",
+   "label": "Lichos"
+  },
+  {
+   "value": "Licq-AthÃ©rey",
+   "label": "Licq-Athérey"
+  },
+  {
+   "value": "Louhossoa",
+   "label": "Louhossoa"
+  },
+  {
+   "value": "Macaye",
+   "label": "Macaye"
+  },
+  {
+   "value": "Masparraute",
+   "label": "Masparraute"
+  },
+  {
+   "value": "MaulÃ©on-Licharre",
+   "label": "Mauléon-Licharre"
+  },
+  {
+   "value": "Mendionde",
+   "label": "Mendionde"
+  },
+  {
+   "value": "Menditte",
+   "label": "Menditte"
+  },
+  {
+   "value": "Mendive",
+   "label": "Mendive"
+  },
+  {
+   "value": "Moncayolle-Larrory-Mendibieu",
+   "label": "Moncayolle-Larrory-Mendibieu"
+  },
+  {
+   "value": "Montory",
+   "label": "Montory"
+  },
+  {
+   "value": "Mouguerre",
+   "label": "Mouguerre"
+  },
+  {
+   "value": "Musculdy",
+   "label": "Musculdy"
+  },
+  {
+   "value": "MÃ©harin",
+   "label": "Méharin"
+  },
+  {
+   "value": "Ordiarp",
+   "label": "Ordiarp"
+  },
+  {
+   "value": "OrÃ¨gue",
+   "label": "Orègue"
+  },
+  {
+   "value": "Osserain-Rivareyte",
+   "label": "Osserain-Rivareyte"
+  },
+  {
+   "value": "OssÃ¨s",
+   "label": "Ossès"
+  },
+  {
+   "value": "Pagolle",
+   "label": "Pagolle"
+  },
+  {
+   "value": "Roquiague",
+   "label": "Roquiague"
+  },
+  {
+   "value": "Saint-Esteben",
+   "label": "Saint-Esteben"
+  },
+  {
+   "value": "Saint-Jean-Pied-de-Port",
+   "label": "Saint-Jean-Pied-de-Port"
+  },
+  {
+   "value": "Saint-Jean-de-Luz",
+   "label": "Saint-Jean-de-Luz"
+  },
+  {
+   "value": "Saint-Jean-le-Vieux",
+   "label": "Saint-Jean-le-Vieux"
+  },
+  {
+   "value": "Saint-Just-Ibarre",
+   "label": "Saint-Just-Ibarre"
+  },
+  {
+   "value": "Saint-Martin-d'Arberoue",
+   "label": "Saint-Martin-d'Arberoue"
+  },
+  {
+   "value": "Saint-Martin-d'Arrossa",
+   "label": "Saint-Martin-d'Arrossa"
+  },
+  {
+   "value": "Saint-Michel",
+   "label": "Saint-Michel"
+  },
+  {
+   "value": "Saint-Palais",
+   "label": "Saint-Palais"
+  },
+  {
+   "value": "Saint-Pierre-d'Irube",
+   "label": "Saint-Pierre-d'Irube"
+  },
+  {
+   "value": "Saint-PÃ©e-sur-Nivelle",
+   "label": "Saint-Pée-sur-Nivelle"
+  },
+  {
+   "value": "Saint-Ãtienne-de-BaÃ¯gorry",
+   "label": "Saint-Étienne-de-Baïgorry"
+  },
+  {
+   "value": "Sainte-EngrÃ¢ce",
+   "label": "Sainte-Engrâce"
+  },
+  {
+   "value": "Sames",
+   "label": "Sames"
+  },
+  {
+   "value": "Sare",
+   "label": "Sare"
+  },
+  {
+   "value": "Sauguis-Saint-Ãtienne",
+   "label": "Sauguis-Saint-Étienne"
+  },
+  {
+   "value": "SouraÃ¯de",
+   "label": "Souraïde"
+  },
+  {
+   "value": "Suhescun",
+   "label": "Suhescun"
+  },
+  {
+   "value": "Tardets-Sorholus",
+   "label": "Tardets-Sorholus"
+  },
+  {
+   "value": "Trois-Villes",
+   "label": "Trois-Villes"
+  },
+  {
+   "value": "Uhart-Cize",
+   "label": "Uhart-Cize"
+  },
+  {
+   "value": "Uhart-Mixe",
+   "label": "Uhart-Mixe"
+  },
+  {
+   "value": "Urcuit",
+   "label": "Urcuit"
+  },
+  {
+   "value": "Urepel",
+   "label": "Urepel"
+  },
+  {
+   "value": "Urrugne",
+   "label": "Urrugne"
+  },
+  {
+   "value": "Urt",
+   "label": "Urt"
+  },
+  {
+   "value": "Ustaritz",
+   "label": "Ustaritz"
+  },
+  {
+   "value": "Villefranque",
+   "label": "Villefranque"
+  },
+  {
+   "value": "Viodos-Abense-de-Bas",
+   "label": "Viodos-Abense-de-Bas"
+  }
+ ]
+}

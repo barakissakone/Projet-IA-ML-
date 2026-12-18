@@ -68,7 +68,7 @@ export function Tile({ type, name, label, hint, icon: Icon, checked, onChange }:
     <label className="tile">
       <input type={type} name={name} checked={checked} onChange={onChange} />
       <span className="tile-body">
-        <Icon aria-hidden size={24} strokeWidth={1.6} />
+        <Icon aria-hidden size={20} strokeWidth={1.75} />
         <span>
           <strong>{label}</strong>
           {hint && <span className="tile-hint">{hint}</span>}
@@ -80,7 +80,7 @@ export function Tile({ type, name, label, hint, icon: Icon, checked, onChange }:
 
 interface CounterProps {
   label: string
-  hint: string
+  hint?: string
   icon: LucideIcon
   value: number
   min: number
@@ -91,11 +91,11 @@ interface CounterProps {
 
 export function Counter({ label, hint, icon: Icon, value, min, max, step = 1, onChange }: CounterProps) {
   return (
-    <div className="counter" role="group" aria-label={label}>
-      <Icon aria-hidden size={24} strokeWidth={1.6} />
-      <p>
+    <div className="cell counter" role="group" aria-label={label}>
+      <Icon aria-hidden size={20} strokeWidth={1.75} />
+      <p className="cell-body">
         <strong>{label}</strong>
-        <span>{hint}</span>
+        {hint && <span className="cell-label">{hint}</span>}
       </p>
       <div className="counter-controls">
         <button
@@ -117,6 +117,50 @@ export function Counter({ label, hint, icon: Icon, value, min, max, step = 1, on
         </button>
       </div>
     </div>
+  )
+}
+
+interface NumberFieldProps {
+  id: string
+  label: string
+  unit: string
+  icon: LucideIcon
+  placeholder: string
+  value: number | null
+  /** Appelé en quittant le champ : c'est là que les erreurs s'affichent. */
+  onBlur: () => void
+  onFocus: () => void
+  invalid: boolean
+  describedBy?: string
+  onChange: (value: number | null) => void
+}
+
+/** Nombre entier facultatif, sans les flèches des champs du navigateur. */
+export function NumberField({ id, label, unit, icon: Icon, invalid, describedBy, value, onChange, ...input }: NumberFieldProps) {
+  return (
+    <label className={invalid ? 'cell invalid' : 'cell'} htmlFor={id}>
+      <Icon aria-hidden size={20} strokeWidth={1.75} />
+      <span className="cell-body">
+        <span className="cell-label">{label}</span>
+        <input
+          {...input}
+          id={id}
+          className="cell-value"
+          type="text"
+          inputMode="numeric"
+          autoComplete="off"
+          maxLength={4}
+          aria-invalid={invalid}
+          aria-describedby={describedBy}
+          value={value ?? ''}
+          onChange={(event) => {
+            const digits = event.target.value.replace(/\D/g, '')
+            onChange(digits ? Number(digits) : null)
+          }}
+        />
+      </span>
+      <span className="cell-unit">{unit}</span>
+    </label>
   )
 }
 

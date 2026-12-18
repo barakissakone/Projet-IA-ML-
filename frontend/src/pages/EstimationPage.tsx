@@ -1,20 +1,23 @@
 import {
-  AirVent, ArrowLeft, ArrowRight, ChartColumn, ArrowUpDown, Bath, BedDouble, BedSingle, Check, CookingPot, DoorClosed, KeyRound,
-  Flame, Palmtree, Waves, Utensils, Pencil, SquareParking, Tv, Users, UsersRound, WashingMachine, WavesLadder, Wifi, type LucideIcon,
+  AirVent, ArrowLeft, ArrowRight, ChartColumn, ArrowUpDown, Bath, BedDouble, BedSingle, Building2, Check, CookingPot, DoorClosed, KeyRound,
+  CircleAlert, Droplets, Flame, Info, Map, Pencil, Ruler, SquareParking, Tv, Users, UsersRound, Utensils, WashingMachine, Waves, WavesLadder, Wifi, type LucideIcon,
 } from 'lucide-react'
-import { useEffect, useRef, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router'
-import { Counter, PhotoChoice, Tile } from '../components/fields'
+import { AddressField } from '../components/AddressField'
+import { ChoiceField } from '../components/Combobox'
+import { DateRangeField } from '../components/DateRangeField'
+import { Counter, NumberField, PhotoChoice, Tile } from '../components/fields'
 import { ListingSummary, listingTitle } from '../components/ListingSummary'
 import { Notice } from '../components/Notice'
 import { Photo } from '../components/Photo'
-import { QuartierField } from '../components/QuartierField'
 import { PriceResult } from '../components/PriceResult'
 import { usePageTitle } from '../components/usePageTitle'
 import { ESTIMATION_READY } from '../config'
 import { count } from '../format'
 import {
-  AMENITIES, AMENITY_GROUPS, PROPERTY_TYPES, ROOM_TYPES, ZONES, findOption, stayError, withPropertyType,
+  AMENITIES, DEFAULT_NIGHTS, PROPERTY_TYPES, QUARTIERS, ROOM_TYPES, ZONES,
+  SURFACE, countNights, findOption, hasValidDates, hasValidSurface, withPropertyType,
   type Amenity, type Draft, type RoomType,
 } from '../listing'
 import type { Estimation } from '../useEstimation'
@@ -22,7 +25,7 @@ import type { Estimation } from '../useEstimation'
 const STEPS = [
   { label: 'Destination', title: 'Où se situe votre logement ?', intro: 'Touchez une photo pour passer à la suite.' },
   { label: 'Logement', title: 'Quel bien proposez-vous ?', intro: 'Choisissez le plus proche du vôtre, la suite est déjà préremplie.' },
-  { label: 'Capacité', title: 'Combien de personnes accueille-t-il ?', intro: 'Indiquez les voyageurs, nous préremplissons les pièces. Corrigez si besoin.' },
+  { label: 'Détails', title: 'Les détails de votre logement', intro: 'Vérifiez les pièces, déjà préremplies. Le reste est facultatif.' },
 ]
 const RESULT = STEPS.length + 1
 
@@ -46,8 +49,8 @@ const AMENITY_ICONS: Record<Amenity, LucideIcon> = {
   'Free parking': SquareParking,
   Pool: WavesLadder,
   Dishwasher: Utensils,
-  'Hot tub': Waves,
-  'Beach access': Palmtree,
+  'Hot tub': Droplets,
+  'Beach access': Waves,
   'Indoor fireplace': Flame,
 }
 
@@ -55,12 +58,15 @@ const AMENITY_ICONS: Record<Amenity, LucideIcon> = {
 function furthestStep(draft: Draft): number {
   if (!draft.zone) return 1
   if (!draft.property_type) return 2
-  return stayError(draft) ? STEPS.length : RESULT
+  if (!hasValidDates(draft) || !hasValidSurface(draft)) return 3
+  return RESULT
 }
 
 export function EstimationPage({ draft, estimate, update, submit }: Estimation) {
   const [params, setParams] = useSearchParams()
   const heading = useRef<HTMLHeadingElement>(null)
+  const [addressNote, setAddressNote] = useState<string | null>(null)
+  const [editingSurface, setEditingSurface] = useState(false)
   const requested = Math.trunc(Number(params.get('etape') ?? 1)) || 1
   const furthest = furthestStep(draft)
   const step = Math.min(Math.max(requested, 1), furthest)
@@ -105,7 +111,7 @@ export function EstimationPage({ draft, estimate, update, submit }: Estimation) 
             <Photo name={property?.image ?? 'salon'} alt="" sizes="(max-width: 900px) 100vw, 680px" priority />
           </div>
           <div className="result-body">
-            <PriceResult estimate={estimate} onRetry={() => void submit()} />
+            <PriceResult estimate={estimate} nights={countNights(draft) ?? DEFAULT_NIGHTS} onRetry={() => void submit()} />
             <ListingSummary draft={draft} />
             <div className="result-actions">
               <button type="button" className="button outline" onClick={() => goTo(3)}>
@@ -144,8 +150,8 @@ export function EstimationPage({ draft, estimate, update, submit }: Estimation) 
     if (canContinue) goTo(step + 1)
   }
 
-  const error = stayError(draft)
   const canContinue = furthest > step
+  const surfaceError = !editingSurface && !hasValidSurface(draft)
   const photo = findOption(PROPERTY_TYPES, draft.property_type)?.image ?? findOption(ZONES, draft.zone)?.image ?? 'salon'
 
   return (
@@ -171,7 +177,7 @@ export function EstimationPage({ draft, estimate, update, submit }: Estimation) 
             })}
           </ol>
 
-          <div className="step" key={step}>
+          <div className={step === STEPS.length ? 'step details' : 'step'} key={step}>
             <h1 ref={heading} tabIndex={-1}>
               {current.title}
             </h1>
@@ -207,56 +213,116 @@ export function EstimationPage({ draft, estimate, update, submit }: Estimation) 
 
             {step === 3 && (
               <>
-                {draft.zone && (
-                  <QuartierField key={draft.zone} zone={draft.zone} value={draft.quartier}
-                    onChange={(quartier) => update({ quartier })} />
-                )}
-                <fieldset className="stay">
-                  <legend>Séjour et surface <span>(facultatifs)</span></legend>
-                  <div className="stay-fields">
-                    <label>Arrivée
-                      <input type="date" value={draft.checkin ?? ''}
-                        onChange={(e) => update({ checkin: e.target.value || undefined })} />
-                    </label>
-                    <label>Départ
-                      <input type="date" value={draft.checkout ?? ''}
-                        onChange={(e) => update({ checkout: e.target.value || undefined })} />
-                    </label>
-                    <label>Surface (m²)
-                      <input type="number" min="9" max="400" step="any" placeholder="Ex. 45"
-                        value={draft.surface ?? ''}
-                        onChange={(e) => update({ surface: e.target.value ? e.target.valueAsNumber : undefined })} />
-                    </label>
+                <fieldset>
+                  <legend>Localisation</legend>
+                  <div className="cells two">
+                    <ChoiceField
+                      label="Destination"
+                      icon={Map}
+                      placeholder="Choisir"
+                      options={ZONES}
+                      value={draft.zone}
+                      onChange={(value) => {
+                        const zone = findOption(ZONES, value)?.value
+                        if (zone && zone !== draft.zone) update({ zone })
+                        setAddressNote(null)
+                      }}
+                    />
+                    <ChoiceField
+                      key={`quartier ${draft.zone}`}
+                      label={draft.zone === 'pays-basque' ? 'Commune' : 'Quartier'}
+                      icon={Building2}
+                      placeholder={draft.address ? "Remplacé par l'adresse" : 'Facultatif'}
+                      options={draft.zone ? QUARTIERS[draft.zone] : []}
+                      value={draft.quartier}
+                      searchable
+                      onChange={(quartier) => update({ quartier })}
+                      onClear={() => update({ quartier: null })}
+                    />
+                    {draft.zone && (
+                      <AddressField
+                        key={draft.zone}
+                        zone={draft.zone}
+                        address={draft.address}
+                        onNote={setAddressNote}
+                        onChange={(found) =>
+                          update({
+                            address: found?.label ?? null,
+                            latitude: found?.latitude ?? null,
+                            longitude: found?.longitude ?? null,
+                            ...(found && { quartier: null }),
+                          })
+                        }
+                      />
+                    )}
                   </div>
-                  <p role="status" className={error ? 'stay-error' : ''}>
-                    {error || 'Séjour de 1 à 30 nuits. Sans dates, le calcul porte sur deux nuits.'}
+                  {addressNote && (
+                    <p className="field-note" role="status">
+                      <Info aria-hidden size={16} />
+                      {addressNote}
+                    </p>
+                  )}
+                </fieldset>
+
+                <fieldset>
+                  <legend>Dates du séjour</legend>
+                  <DateRangeField checkin={draft.checkin} checkout={draft.checkout} onChange={update} />
+                  <p className="field-note">
+                    <Info aria-hidden size={16} />
+                    {draft.zone === 'pays-basque'
+                      ? 'Le prix dépend de la durée et, en juillet et août, de la saison.'
+                      : 'Le prix dépend de la durée, pas de la saison.'}
                   </p>
                 </fieldset>
-                <div className="counters">
-                  <Counter
-                    label="Voyageurs" hint="Nombre maximum accepté" icon={Users}
-                    value={draft.accommodates} min={1} max={16}
-                    onChange={(accommodates) => update({ accommodates })}
-                  />
-                  <Counter
-                    label="Chambres" hint="0 pour un studio" icon={BedDouble}
-                    value={draft.bedrooms} min={0} max={10}
-                    onChange={(bedrooms) => update({ bedrooms })}
-                  />
-                  <Counter
-                    label="Lits" hint="Canapés-lits compris" icon={BedSingle}
-                    value={draft.beds} min={1} max={16}
-                    onChange={(beds) => update({ beds })}
-                  />
-                  <Counter
-                    label="Salles de bain" hint="0,5 pour des toilettes séparées" icon={Bath}
-                    value={draft.bathrooms} min={0} max={8} step={0.5}
-                    onChange={(bathrooms) => update({ bathrooms })}
-                  />
-                </div>
+
+                <fieldset>
+                  <legend>Capacité</legend>
+                  <div className="cells two">
+                    <Counter
+                      label="Voyageurs" hint="Au maximum" icon={Users}
+                      value={draft.accommodates} min={1} max={16}
+                      onChange={(accommodates) => update({ accommodates })}
+                    />
+                    <Counter
+                      label="Chambres" hint="0 pour un studio" icon={BedDouble}
+                      value={draft.bedrooms} min={0} max={10}
+                      onChange={(bedrooms) => update({ bedrooms })}
+                    />
+                    <Counter
+                      label="Lits" hint="Canapés-lits compris" icon={BedSingle}
+                      value={draft.beds} min={1} max={16}
+                      onChange={(beds) => update({ beds })}
+                    />
+                    <Counter
+                      label="Salles de bain" hint="0,5 pour des WC seuls" icon={Bath}
+                      value={draft.bathrooms} min={0} max={8} step={0.5}
+                      onChange={(bathrooms) => update({ bathrooms })}
+                    />
+                    <NumberField
+                      id="surface"
+                      label="Surface"
+                      unit="m²"
+                      icon={Ruler}
+                      placeholder="Facultatif"
+                      value={draft.surface}
+                      invalid={surfaceError}
+                      describedBy={surfaceError ? 'surface-error' : undefined}
+                      onFocus={() => setEditingSurface(true)}
+                      onBlur={() => setEditingSurface(false)}
+                      onChange={(surface) => update({ surface })}
+                    />
+                  </div>
+                  {surfaceError && (
+                    <p className="field-note error" id="surface-error" role="alert">
+                      <CircleAlert aria-hidden size={16} />
+                      Indiquez une surface de {SURFACE.min} à {SURFACE.max} m².
+                    </p>
+                  )}
+                </fieldset>
+
                 {draft.property_type !== 'hotel' && (
-                  <fieldset className="rooms">
-                    <legend>Quel espace louez-vous ?</legend>
+                  <fieldset>
+                    <legend>Espace loué</legend>
                     <div className="tiles trio">
                       {ROOM_TYPES.filter((room) => room.value !== 'Hotel room').map((room) => (
                         <Tile
@@ -273,35 +339,32 @@ export function EstimationPage({ draft, estimate, update, submit }: Estimation) 
                     </div>
                   </fieldset>
                 )}
-                <div className="amenities">
-                  {AMENITY_GROUPS.map((group) => (
-                    <fieldset key={group}>
-                      <legend>{group}</legend>
-                      <div className="tiles quad">
-                        {AMENITIES.filter((amenity) => amenity.group === group).map(({ value, label }) => {
-                          const checked = draft.amenities.includes(value)
-                          return (
-                            <Tile
-                              key={value}
-                              type="checkbox"
-                              name={value}
-                              label={label}
-                              icon={AMENITY_ICONS[value]}
-                              checked={checked}
-                              onChange={() =>
-                                update({
-                                  amenities: checked
-                                    ? draft.amenities.filter((item) => item !== value)
-                                    : [...draft.amenities, value],
-                                })
-                              }
-                            />
-                          )
-                        })}
-                      </div>
-                    </fieldset>
-                  ))}
-                </div>
+
+                <fieldset>
+                  <legend>Équipements</legend>
+                  <div className="tiles quad">
+                    {AMENITIES.map(({ value, label }) => {
+                      const checked = draft.amenities.includes(value)
+                      return (
+                        <Tile
+                          key={value}
+                          type="checkbox"
+                          name={value}
+                          label={label}
+                          icon={AMENITY_ICONS[value]}
+                          checked={checked}
+                          onChange={() =>
+                            update({
+                              amenities: checked
+                                ? draft.amenities.filter((item) => item !== value)
+                                : [...draft.amenities, value],
+                            })
+                          }
+                        />
+                      )
+                    })}
+                  </div>
+                </fieldset>
               </>
             )}
           </div>
@@ -331,11 +394,11 @@ export function EstimationPage({ draft, estimate, update, submit }: Estimation) 
           <p className="wizard-hint">
             {canContinue
               ? `${listingTitle(draft)}, ${count(draft.accommodates, 'voyageur', 'voyageurs')}`
-              : step === 3 && error
-                ? error
-                : step === 1
+              : step === 1
                 ? 'Choisissez une destination pour continuer.'
-                : 'Choisissez un type de bien pour continuer.'}
+                : step === 2
+                  ? 'Choisissez un type de bien pour continuer.'
+                  : 'Corrigez les champs signalés pour continuer.'}
           </p>
           <button type="submit" className="button" disabled={!canContinue}>
             {step === STEPS.length ? "Voir l'estimation" : 'Continuer'}
