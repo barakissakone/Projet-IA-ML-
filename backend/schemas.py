@@ -79,6 +79,7 @@ class Estimate(BaseModel):
 
     price: float
     model: str
+    quartier_utilise: bool | None = None
     # Absent si les annonces comparables sont indisponibles. Zéro annonce trouvée donne count = 0.
     context: Context | None = None
 

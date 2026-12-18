@@ -280,3 +280,38 @@
   .counter { gap: 0.875rem; }
   .counter p span { font-size: 0.9375rem; }
 }
+
+.district { margin-bottom: 1.75rem; }
+.district .select { padding: .6rem 1rem; border: 1px solid #aebeb5; border-radius: var(--radius-small); }
+.district .select svg { bottom: .95rem; }
+.district .select select { cursor: pointer; }
+.district p { margin-top: .5rem; font-size: .9375rem; color: var(--muted); }
+.summary .summary-place { margin-top: .35rem; font-weight: 600; color: var(--vine); overflow-wrap: anywhere; }
+
+.stay { margin-bottom: 2rem; min-width: 0; }
+.stay legend { margin-bottom: .75rem; font-size: 1.125rem; font-weight: 600; }
+.stay legend span, .stay p { font-size: .9375rem; color: var(--muted); font-weight: 400; }
+.stay p { margin-top: .5rem; }
+.stay .stay-error { color: #a53112; }
+.stay-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.stay-fields label { min-width: 0; font-size: .875rem; color: var(--muted); }
+.stay-fields input {
+  display: block; min-width: 0; width: 100%; margin-top: .375rem;
+  padding: .625rem; min-height: 2.875rem; border: 1px solid #aebeb5;
+  border-radius: var(--radius-small); color: var(--ink); background: white; font: inherit; font-size: 1rem;
+}
+.estimate-context { padding: 1rem; border-radius: var(--radius-small); background: #edf6ef; margin-block: 1.25rem .75rem; }
+.estimate-context p { margin-top: .375rem; font-size: .9375rem; }
+.estimate-model { font-size: .875rem; margin-top: .75rem; }
+@media (max-width: 36rem), (min-width: 56rem) and (max-width: 61rem) {
+  .stay-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stay-fields label:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 24rem) { .stay-fields { grid-template-columns: minmax(0, 1fr); } }
+
+html:has(.wizard) { scroll-padding-block: calc(var(--header) + 1rem) 6rem; }
+@media (max-width: 24rem) {
+  .wizard-bar .button { padding-inline: .875rem; gap: .375rem; }
+  .wizard-bar .wrap { gap: .375rem; }
+  .wizard-bar .ghost { padding-right: .25rem; }
+}

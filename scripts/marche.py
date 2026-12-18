@@ -7,6 +7,7 @@ import pandas as pd
 
 from backend.schemas import Listing
 from scripts.modele_final import RESULTATS
+from scripts.pretraitement import FIN, TEST
 from scripts.variables import charger
 
 FILTRES = ["zone", "property_type", "room_type"]
@@ -54,7 +55,7 @@ def statistiques(table: pd.DataFrame, choix: dict) -> dict | None:
 
 def main():
     table = charger("final")
-    table = table[(table.date_collecte >= "2026-09-01") & (table.nuits <= 7)]
+    table = table[table.date_collecte.between(TEST, FIN, inclusive="left") & (table.nuits <= 7)]
     valeurs = [["", *get_args(Listing.model_fields[f].annotation)] for f in FILTRES]
     resultats = {}
     for choix in product(*valeurs):

@@ -3,7 +3,7 @@ import re
 import pandas as pd
 
 from backend.features_v2 import EXTRA_AMENITY_COLUMNS, NUITS_PAR_DEFAUT
-from scripts.pretraitement import COLONNES, DOSSIER, nettoyer
+from scripts.pretraitement import COLONNES, DOSSIER, FIN, TEST, VALIDATION, nettoyer
 
 SOURCES = [dossier / nom for dossier in (DOSSIER, DOSSIER.parent)
            for nom in ("listings_fusion.csv.gz", "listings_fusion.csv")]
@@ -36,13 +36,15 @@ def enrichir(propre: pd.DataFrame, brut: pd.DataFrame) -> pd.DataFrame:
     for nom, motif in MOTIFS.items():
         ajouts[nom] = ajouts.amenities.str.contains(motif, flags=re.I, regex=True).fillna(False).astype(int)
     ajouts = ajouts.drop(columns=["amenities", *DATES])
-    table = propre.merge(ajouts, on=CLE, how="left", validate="one_to_one")
+    table = propre.merge(ajouts.drop_duplicates(CLE), on=CLE, how="left", validate="one_to_one")
     table["nuits"] = table.nuits.where(table.nuits > 0).fillna(NUITS_PAR_DEFAUT).astype(int)
     return table
 
 
 def controler(table: pd.DataFrame) -> None:
     train, test = (table[table.partition == p] for p in ("train", "test"))
+    if train.empty or test.empty:
+        raise ValueError("Il faut un apprentissage et un test non vides")
     if set(train.id) & set(test.id) or train.id.duplicated().any() or test.id.duplicated().any():
         raise ValueError("Une annonce apparaît plusieurs fois")
     if train.date_collecte.max() >= test.date_collecte.min():
@@ -55,9 +57,9 @@ def charger(phase: str) -> pd.DataFrame:
 
 def main():
     brut = lire_source()
-    for phase, lignes, debut in [("validation", brut[brut.date_collecte < "2026-09-01"], "2026-06-01"),
-                                 ("final", brut, "2026-09-01")]:
-        propre, _ = nettoyer(lignes[COLONNES], debut_test=debut)
+    for phase, debut, fin in [("validation", VALIDATION, TEST), ("final", TEST, FIN)]:
+        lignes = brut[brut.date_collecte < fin]
+        propre, _ = nettoyer(lignes[COLONNES], debut_test=debut, fin=fin)
         table = enrichir(propre, lignes)
         controler(table)
         table.to_csv(TABLES[phase], index=False)

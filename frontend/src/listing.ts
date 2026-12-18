@@ -26,7 +26,7 @@ export const ROOM_TYPES = [
   { value: 'Hotel room', label: "Chambre d'hôtel", hint: '' },
 ] as const satisfies readonly (Option & { hint: string })[]
 
-export const AMENITY_GROUPS = ['Essentiels', 'Confort'] as const
+export const AMENITY_GROUPS = ['Essentiels', 'Confort', 'Extras'] as const
 
 export const AMENITIES = [
   { value: 'Wifi', label: 'Wifi', group: 'Essentiels' },
@@ -37,6 +37,10 @@ export const AMENITIES = [
   { value: 'Elevator', label: 'Ascenseur', group: 'Confort' },
   { value: 'Free parking', label: 'Parking gratuit', group: 'Confort' },
   { value: 'Pool', label: 'Piscine', group: 'Confort' },
+  { value: 'Dishwasher', label: 'Lave-vaisselle', group: 'Extras' },
+  { value: 'Hot tub', label: 'Jacuzzi', group: 'Extras' },
+  { value: 'Beach access', label: 'Accès à la plage', group: 'Extras' },
+  { value: 'Indoor fireplace', label: 'Cheminée', group: 'Extras' },
 ] as const satisfies readonly (Option & { group: (typeof AMENITY_GROUPS)[number] })[]
 
 export interface Option {
@@ -51,6 +55,10 @@ export type Amenity = (typeof AMENITIES)[number]['value']
 
 export interface Listing {
   zone: Zone
+  quartier: string
+  checkin?: string
+  checkout?: string
+  surface?: number
   property_type: PropertyType
   room_type: RoomType
   accommodates: number
@@ -68,6 +76,7 @@ export type Draft = Omit<Listing, 'zone' | 'property_type'> & {
 
 export const EMPTY_DRAFT: Draft = {
   zone: null,
+  quartier: '',
   property_type: null,
   room_type: 'Entire home/apt',
   accommodates: 2,
@@ -77,15 +86,23 @@ export const EMPTY_DRAFT: Draft = {
   amenities: [],
 }
 
+export function stayError({ checkin, checkout, surface }: Draft): string | null {
+  if (surface !== undefined && (surface < 9 || surface > 400)) return 'La surface doit être comprise entre 9 et 400 m².'
+  if (!checkin && !checkout) return null
+  if (!checkin || !checkout) return 'Choisissez les deux dates ou laissez les deux champs vides.'
+  const nights = (Date.parse(checkout) - Date.parse(checkin)) / 86400000
+  return nights >= 1 && nights <= 30 ? null : 'La durée du séjour doit être comprise entre 1 et 30 nuits.'
+}
+
 export function isComplete(draft: Draft): draft is Listing {
-  return draft.zone !== null && draft.property_type !== null
+  return draft.zone !== null && draft.property_type !== null && !stayError(draft)
 }
 
 /** Le type d'espace dépend du bien : une chambre d'hôtel n'en a qu'un seul. */
-export function withPropertyType(draft: Draft, property_type: PropertyType): Draft {
-  if (property_type === 'hotel') return { ...draft, property_type, room_type: 'Hotel room' }
+export function withPropertyType(draft: Draft, property_type: PropertyType): Pick<Draft, 'property_type' | 'room_type'> {
+  if (property_type === 'hotel') return { property_type, room_type: 'Hotel room' }
   const room_type = draft.room_type === 'Hotel room' ? 'Entire home/apt' : draft.room_type
-  return { ...draft, property_type, room_type }
+  return { property_type, room_type }
 }
 
 /** Pièces habituelles pour cette capacité : un point de départ, à corriger par le visiteur. */

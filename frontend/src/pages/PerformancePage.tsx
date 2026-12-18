@@ -1,5 +1,5 @@
 import {
-  Bath, BedDouble, BedSingle, Check, DoorOpen, House, MapPin, Pause, Play, Sofa, Users, type LucideIcon,
+  Bath, CalendarDays, Ruler, BedDouble, BedSingle, Check, DoorOpen, House, MapPin, MapPinned, Pause, Play, Sofa, Users, type LucideIcon,
 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useSearchParams } from 'react-router'
@@ -13,13 +13,15 @@ import { MODELS_READY } from '../config'
 import { euros, number } from '../format'
 import { ZONES, findOption } from '../listing'
 
-const MODELS: { name: string; kind: FlowKind; idea: string }[] = [
-  { name: 'Régression linéaire simple', kind: 'simple', idea: 'Une seule variable, une droite.' },
-  { name: 'Régression linéaire multiple', kind: 'multiple', idea: 'Toutes les variables, chacune avec son poids.' },
-  { name: 'Random Forest', kind: 'forest', idea: 'Des arbres en parallèle, puis leur moyenne.' },
-  { name: 'XGBoost', kind: 'boosting', idea: 'Des arbres en série, chacun corrige le précédent.' },
-]
-const DEFAULT_MODEL = 'XGBoost'
+const EXPLANATIONS: Record<string, { kind: FlowKind; idea: string }> = {
+  'Régression linéaire simple': { kind: 'simple', idea: 'Une droite relie le prix au nombre de voyageurs.' },
+  'Régression linéaire multiple': { kind: 'multiple', idea: 'Chaque variable contribue au prix en euros.' },
+  'Régression linéaire multiple (log)': { kind: 'multiple', idea: 'Le modèle estime le logarithme du prix, puis le convertit en euros.' },
+  'Arbre de décision': { kind: 'tree', idea: 'Une succession de questions regroupe les biens comparables.' },
+  'Random Forest': { kind: 'forest', idea: 'Plusieurs arbres estiment le logarithme du prix. Leur moyenne donne une estimation convertie en euros.' },
+  'XGBoost optimisé': { kind: 'boosting', idea: 'Des arbres successifs corrigent les erreurs des précédents, en tenant compte du quartier.' },
+  'CatBoost optimisé': { kind: 'boosting', idea: 'Des arbres symétriques corrigent les erreurs par étapes.' },
+}
 
 /** Variables d'entrée. L'API emploie les mêmes noms pour leurs importances. */
 const FEATURES: { name: string; icon: LucideIcon }[] = [
@@ -31,8 +33,14 @@ const FEATURES: { name: string; icon: LucideIcon }[] = [
   { name: 'Lits', icon: BedSingle },
   { name: 'Salles de bain', icon: Bath },
   { name: 'Équipements', icon: Sofa },
+  { name: 'Emplacement', icon: MapPinned },
+  { name: 'Surface', icon: Ruler },
+  { name: 'Dates du séjour', icon: CalendarDays },
 ]
-const EQUAL_WEIGHTS = FEATURES.map(() => 1)
+const CAPACITY_ONLY = FEATURES.filter(({ name }) => name === 'Voyageurs')
+
+const precise = (value: number) =>
+  value.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })
 
 const ratio = (value: number) =>
   value.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -46,9 +54,9 @@ interface Metric {
 }
 
 const METRICS: Metric[] = [
-  { key: 'mae', label: 'MAE', title: 'Erreur absolue moyenne', best: Math.min, format: euros },
-  { key: 'rmse', label: 'RMSE', title: 'Erreur quadratique moyenne', best: Math.min, format: euros },
-  { key: 'r2', label: 'R²', title: 'Variance expliquée', best: Math.max, format: ratio },
+  { key: 'mae', label: 'MAE', title: 'Erreur absolue moyenne', best: Math.min, format: precise },
+  { key: 'rmse', label: 'RMSE', title: 'Racine de l’erreur quadratique moyenne', best: Math.min, format: precise },
+  { key: 'r2', label: 'R²', title: 'Coefficient de détermination', best: Math.max, format: ratio },
 ]
 
 const ZONES_BY_NAME = [...ZONES].sort((a, b) => a.label.localeCompare(b.label, 'fr'))
@@ -69,7 +77,6 @@ export function PerformancePage() {
   const [params, setParams] = useSearchParams()
   const [choice, setChoice] = useState<string | null>(null)
   const [hovered, setHovered] = useState<number | null>(null)
-  const [turn, setTurn] = useState(0)
   const [paused, setPaused] = useState(false)
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
   const vertical = useMedia('(max-width: 44rem)')
@@ -85,26 +92,21 @@ export function PerformancePage() {
   const status = loading ? 'Chargement' : remote.status === 'error' ? 'Indisponible' : 'Pas encore évalué'
 
   // Un seul modèle est observé à la fois, dans toute la page.
-  const model = MODELS.find(({ name }) => name === (choice ?? report?.selected)) ?? MODELS.find(({ name }) => name === DEFAULT_MODEL)!
-  const resultOf = (name: string) => report?.models.find((item) => item.name === name)
-  const result = resultOf(model.name)
+  const models = report?.models ?? []
+  const result = models.find(({ name }) => name === (choice ?? report?.selected)) ?? models[0]
+  const model = {
+    name: result?.name ?? status,
+    ...(EXPLANATIONS[result?.name ?? ''] ?? { kind: 'multiple' as const, idea: '' }),
+  }
   const importances = result?.importances
-
-  const weights = useMemo(() => {
-    const measured = FEATURES.map(({ name }) => importances?.find((item) => item.feature === name)?.weight ?? 0)
-    return measured.some((weight) => weight > 0) ? measured : EQUAL_WEIGHTS
-  }, [importances])
-  const measured = weights !== EQUAL_WEIGHTS
-
-  // La régression simple n'utilise qu'une variable : tant qu'elle n'est pas connue, chacune passe à son tour.
-  const single = model.kind === 'simple'
-  useEffect(() => {
-    if (!single || measured || still || hovered !== null) return
-    const timer = window.setInterval(() => setTurn((value) => (value + 1) % FEATURES.length), 2600)
-    return () => window.clearInterval(timer)
-  }, [single, measured, still, hovered])
-  const only = !single ? null : measured ? weights.indexOf(Math.max(...weights)) : (hovered ?? turn)
-  const lit = only ?? hovered
+  const features = model.kind === 'simple' ? CAPACITY_ONLY : FEATURES
+  const validation = report?.validation.models.find((m) => m.name === report.selected)
+  const geo = report?.localisation
+  const weights = useMemo(() =>
+    features.map(({ name }) => importances?.find((item) => item.feature === name)?.weight ?? (importances ? 0 : 1)),
+    [features, importances])
+  const measured = Boolean(importances?.length)
+  const lit = hovered !== null && hovered < features.length ? hovered : null
 
   // Sur petit écran, l'onglet actif reste visible dans la bande défilante.
   const tabs = useRef<HTMLDivElement>(null)
@@ -136,7 +138,7 @@ export function PerformancePage() {
           </header>
 
           <div className="model-tabs" ref={tabs} role="group" aria-label="Modèle observé">
-            {MODELS.map(({ name }) => (
+            {models.map(({ name }) => (
               <button key={name} type="button" aria-pressed={name === model.name} onClick={() => setChoice(name)}>
                 {name}
                 {name === report?.selected && <Check aria-label="retenu" size={16} strokeWidth={2.5} />}
@@ -146,7 +148,7 @@ export function PerformancePage() {
 
           <div className="flow">
             <ul className="flow-inputs" onPointerLeave={() => setHovered(null)}>
-              {FEATURES.map(({ name, icon: Icon }, index) => (
+              {features.map(({ name, icon: Icon }, index) => (
                 <li key={name}>
                   <button
                     type="button"
@@ -157,7 +159,7 @@ export function PerformancePage() {
                     onBlur={() => setHovered(null)}
                   >
                     <Icon aria-hidden size={18} strokeWidth={1.75} />
-                    <span>{name}</span>
+                    <span>{name === 'Emplacement' ? 'Localisation' : name}</span>
                     {measured && <em>{number(weights[index] * 100, 0)} %</em>}
                   </button>
                 </li>
@@ -165,10 +167,10 @@ export function PerformancePage() {
             </ul>
 
             <p className="flow-caption" aria-hidden>
-              {lit === null ? 'Touchez une variable pour suivre son parcours' : FEATURES[lit].name}
+              {lit === null ? 'Touchez une variable pour suivre son parcours' : features[lit].name}
             </p>
 
-            <DecisionFlow kind={model.kind} weights={weights} only={only} highlight={hovered} vertical={vertical} still={still} />
+            <DecisionFlow key={model.name} kind={model.kind} weights={weights} only={null} highlight={lit} vertical={vertical} still={still} />
 
             <div className="flow-output" aria-live="polite">
               <p className="flow-target">Prix par nuit</p>
@@ -192,10 +194,10 @@ export function PerformancePage() {
           <footer className="stage-foot">
             <p>
               {measured
-                ? 'Densité du flux : importance mesurée de chaque variable.'
-                : "Architecture du modèle. Le flux suivra les importances mesurées après l'évaluation."}
+                ? 'Les pourcentages indiquent les importances globales du modèle, toutes zones confondues.'
+                : 'Les flux illustrent les entrées du modèle sans mesurer leur importance.'}
             </p>
-            {!reduced && (
+            {!reduced && result && (
               <button type="button" onClick={() => setPaused((value) => !value)}>
                 {paused ? <Play aria-hidden size={16} /> : <Pause aria-hidden size={16} />}
                 {paused ? 'Reprendre' : 'Pause'}
@@ -206,6 +208,7 @@ export function PerformancePage() {
       </section>
 
       <div className="wrap perf-body" aria-busy={loading}>
+        {remote.status === 'unavailable' && <Notice>Le rapport de performances est désactivé.</Notice>}
         {remote.status === 'error' && <Notice tone="error">{remote.message}</Notice>}
 
         <section className="perf-section">
@@ -213,10 +216,34 @@ export function PerformancePage() {
             <h2>Comparaison des modèles</h2>
             <p>
               {report
-                ? `${number(report.listings, 0)} annonces de test, ${new Date(report.evaluated_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}`
+                ? `${number(report.listings, 0)} annonces inédites · relevés au ${new Date(report.evaluated_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}`
                 : status}
             </p>
           </header>
+          {report && validation && (
+            <p className="chart-note">
+              En juin 2026, {report.selected} a obtenu la plus faible MAE parmi les modèles aux prix tous positifs
+              ({precise(validation.mae)} sur {number(report.validation.listings, 0)} annonces).
+              Le tableau montre le test de septembre avec les coordonnées disponibles.
+              La sélection est commune aux quatre territoires.
+              {report.served !== report.selected && (report.served
+                ? ' Le serveur utilise actuellement ' + report.served + '.'
+                : ' Le service d’estimation est actuellement indisponible.')}
+            </p>
+          )}
+          {geo && (
+            <section className="geo-impact">
+              <h3>Que change le quartier pour {report?.selected} ?</h3>
+              <p>Erreur absolue moyenne par nuit sur les mêmes annonces, avec les mêmes caractéristiques.</p>
+              <dl>{[
+                ['Destination seule', geo.mae_destination],
+                ['Avec quartier ou commune', geo.mae_quartier],
+                ['Avec coordonnées', geo.mae_coordonnees],
+              ].map(([label, amount]) => (
+                <div key={label}><dt>{label}</dt><dd>{precise(Number(amount))}</dd></div>
+              ))}</dl>
+            </section>
+          )}
           <div className="panel table-scroll">
             <table className="model-table">
               <thead>
@@ -230,8 +257,8 @@ export function PerformancePage() {
                 </tr>
               </thead>
               <tbody>
-                {MODELS.map(({ name }) => {
-                  const row = resultOf(name)
+                {models.map((row) => {
+                  const { name } = row
                   return (
                     <tr key={name} className={name === model.name ? 'observed' : undefined}>
                       <th scope="row">
@@ -246,7 +273,7 @@ export function PerformancePage() {
                         )}
                       </th>
                       {METRICS.map((metric) => {
-                        const value = row?.[metric.key]
+                        const value = row[metric.key]
                         const top = metric.key === 'r2' ? 1 : Math.max(...(report?.models.map((item) => item[metric.key]) ?? [1]))
                         return (
                           <td key={metric.key} className={value !== undefined && value === bestOf(metric) ? 'best' : undefined}>
@@ -272,11 +299,13 @@ export function PerformancePage() {
           </header>
           <div className="perf-grid">
             <section className="panel">
-              <h3>Prix réels et prix prédits</h3>
+              <h3>Prix affichés et prix prédits</h3>
+              <p className="chart-note">{result && report && `Échantillon de ${result.predictions.length} annonces. Les deux prix sont inférieurs ou égaux à ${euros(report.price_limit)} dans cet échantillon. Les scores incluent toutes les annonces.`}</p>
               <PredictionScatter data={result?.predictions} waiting={status} />
             </section>
             <section className="panel">
               <h3>Distribution des erreurs</h3>
+              <p className="chart-note">{result && report && `Prix prédit moins prix affiché. Le graphique exclut ${result.errors_outside} écarts de plus de ${euros(report.error_limit)} en valeur absolue.`}</p>
               <ErrorHistogram data={result?.errors} waiting={status} />
             </section>
             <section className="panel">
@@ -287,7 +316,7 @@ export function PerformancePage() {
                   bars={[...importances]
                     .sort((a, b) => b.weight - a.weight)
                     .slice(0, FEATURES.length)
-                    .map(({ feature, weight }) => ({ key: feature, label: feature, value: weight, highlighted: true }))}
+                    .map(({ feature, weight }) => ({ key: feature, label: feature === 'Emplacement' ? 'Quartier et coordonnées' : feature, value: weight, highlighted: true }))}
                 />
               ) : result ? (
                 <p className="unavailable">Non disponible pour ce modèle</p>

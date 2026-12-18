@@ -21,7 +21,7 @@ Le script écrit `listings_nettoyes.csv.gz` et `bilan_nettoyage.json` dans `data
 | Capacités incompatibles avec les bornes de l’API | 85 | 185 269 |
 | Équipements illisibles | 0 | 185 269 |
 
-Le script sélectionne 12 champs bruts. Il conserve les identifiants en texte, convertit les dates, retire le symbole dollar et le séparateur de milliers des prix en euros. Il ne remplace jamais un prix absent. Le fichier final contient 15 prédicteurs, le prix et 3 colonnes de suivi. Les revenus estimés, montants de devis et informations sur les hôtes sont exclus.
+Le script sélectionne 12 champs bruts. Il conserve les identifiants en texte, convertit les dates, retire le symbole dollar et le séparateur de milliers des prix en euros. Il ne remplace jamais un prix absent. La table de base contient 15 prédicteurs, le prix et 3 colonnes de suivi. Les revenus estimés, montants de devis et informations sur les hôtes sont exclus.
 
 Le formulaire regroupe les appartements en copropriété et les appartements avec services sous `rental unit`, les maisons de ville et de vacances sous `home` et les appart’hôtels et hôtels de charme sous `hotel`. Les autres catégories sans correspondance, par exemple les bateaux, sont écartées. Les équipements reposent sur des motifs textuels anglais. Certains synonymes peuvent donc échapper au recodage. Chaque logement passe par le schéma Listing et la fonction listing_to_row de l’API.
 
@@ -54,3 +54,10 @@ X_test, y_test = test[FEATURE_COLUMNS], test.price
 ```
 
 Choisir les hyperparamètres par validation interne sur train. Pour une validation stricte, recalculer les médianes et les seuils dans chaque pli à partir des données avant imputation. Encoder les trois catégories dans le pipeline du modèle. Réserver test à l’évaluation finale et comparer les erreurs par territoire, car Paris représente près de 72 % du test.
+
+
+## Enrichissement pour le modèle V3
+
+Le nettoyage commun fixe la période du 1er décembre 2025 inclus au 1er octobre 2026 exclu. La validation coupe la série au 1er juin et s’arrête avant septembre. Le test commence le 1er septembre. Une collecte ultérieure ne change donc pas la période de référence.
+
+Les scripts `variables.py` et `enrichissement.py` complètent la base de 15 variables pour fournir les 25 entrées de V3. Ils ajoutent le quartier, la durée du séjour, quatre équipements, la latitude, la longitude, la surface et l’indicateur d’été au Pays basque. Les essais de recodage par fréquence et de filtrage interquartile du notebook restent séparés de cette préparation. Les statistiques de quartier sont apprises hors du groupe de chaque annonce.

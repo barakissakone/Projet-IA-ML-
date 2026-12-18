@@ -4,8 +4,8 @@ import { Photo } from '../components/Photo'
 import { usePageTitle } from '../components/usePageTitle'
 
 const INPUTS = [
-  { icon: MapPin, title: 'La destination', text: "Paris, Lyon, Bordeaux ou le Pays Basque : chaque marché a ses prix." },
-  { icon: Home, title: 'Le bien', text: "Appartement, maison, villa, loft ou chambre d'hôtel, entier ou partagé." },
+  { icon: MapPin, title: 'La destination', text: "Paris, Lyon, Bordeaux ou le Pays basque, avec le quartier ou la commune si vous le souhaitez." },
+  { icon: Home, title: 'Le bien', text: "Appartement, maison, villa, loft ou chambre d'hôtel, entier ou partagé. La surface et les dates du séjour sont facultatives." },
   { icon: Users, title: 'La capacité', text: 'Voyageurs, chambres, lits et salles de bain.' },
   { icon: Sofa, title: 'Les équipements', text: 'Du wifi à la piscine, ce qui rend un séjour plus confortable.' },
 ]
@@ -94,7 +94,7 @@ export function AboutPage() {
         <h2>Des annonces réelles, une source ouverte</h2>
         <div>
           <p>
-            Nos analyses s'appuieront sur les relevés d'Inside Airbnb, un projet indépendant qui publie des données issues
+            Nos analyses s'appuient sur les relevés d'Inside Airbnb, un projet indépendant qui publie des données issues
             des annonces publiques d'Airbnb.
           </p>
           <div className="sources-links">

@@ -1,5 +1,5 @@
 import { RotateCcw } from 'lucide-react'
-import { euros } from '../format'
+import { euros, number } from '../format'
 import type { Estimate } from '../useEstimation'
 
 /** Prix estimé par nuit, dans chacun de ses états. */
@@ -20,7 +20,22 @@ export function PriceResult({ estimate, onRetry }: { estimate: Estimate; onRetry
       {estimate.status === 'success' && (
         <>
           <p className="price-value">{euros(estimate.price)}</p>
-          <p>Un prix indicatif, calculé à partir des caractéristiques de votre logement.</p>
+          <p>{estimate.local === false
+            ? "Ce quartier est inconnu. L’estimation utilise la destination seule."
+            : estimate.local
+              ? "Prix indicatif tenant compte du quartier et des caractéristiques du logement."
+              : "Prix indicatif pour cette destination, sans précision de quartier."}</p>
+          {estimate.context && (
+            <div className="estimate-context">
+              <strong>{estimate.context.count === 0 ? 'Aucune annonce comparable'
+                : number(estimate.context.count, 0) + (estimate.context.count === 1 ? ' annonce comparable' : ' annonces comparables')}</strong>
+              {estimate.context.median_price !== undefined && (
+                <p>Prix médian {estimate.context.nearby ? 'à moins de 1,5 km du centre du secteur' : 'dans la destination'} · {euros(estimate.context.median_price)}</p>
+              )}
+              <p>Couverture {estimate.context.coverage}. En validation, l’écart relatif médian pour ce niveau de couverture était de {number(estimate.context.typical_error * 100)} %.</p>
+            </div>
+          )}
+          <p className="estimate-model">Estimation par {estimate.model}</p>
         </>
       )}
 

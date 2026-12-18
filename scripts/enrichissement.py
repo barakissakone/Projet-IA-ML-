@@ -63,8 +63,9 @@ def extraire(brut: pd.DataFrame) -> pd.DataFrame:
     d["delai"] = (arrivee - collecte).dt.days.clip(lower=0)
     d["mois"] = arrivee.dt.month
     d["jour"] = arrivee.dt.dayofweek
-    lignes = brut.amenities.map(lambda v: "\n".join(json.loads(v)) if isinstance(v, str) else "")
-    d["nb_equipements"] = lignes.str.count("\n") + 1
+    equipements = brut.amenities.map(lambda v: json.loads(v) if isinstance(v, str) else [])
+    d["nb_equipements"] = equipements.map(len)
+    lignes = equipements.map("\n".join)
     for nom, motif in CANDIDATS.items():
         d[nom] = lignes.str.contains(motif, flags=re.I | re.M, regex=True).astype(int)
     return d

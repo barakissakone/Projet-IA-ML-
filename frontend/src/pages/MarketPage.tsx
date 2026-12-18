@@ -65,7 +65,7 @@ export function MarketPage() {
   const active = Object.entries(filters).filter((entry): entry is [string, NonNullable<(typeof entry)[1]>] => Boolean(entry[1]))
 
   const query = new URLSearchParams(active).toString()
-  const market = useRemote<MarketStats>(`/api/market${query && `?${query}`}`, MARKET_READY)
+  const market = useRemote<MarketStats | null>(`/api/market${query && `?${query}`}`, MARKET_READY)
   const stats = market.status === 'ready' ? market.data : null
   const loading = market.status === 'loading'
   usePageTitle(zone ? `Le marché ${zone.place}` : 'Analyse du marché')
@@ -86,7 +86,7 @@ export function MarketPage() {
   const toggleFilter = (key: keyof typeof filters) => (value: string) =>
     setFilter(key, filters[key] === value ? '' : value)
 
-  const distribution = stats?.distribution.map((bin) => ({ label: `${bin.from}–${bin.to} €`, value: bin.count })) ?? null
+  const distribution = stats?.distribution.map((bin) => ({ label: bin.to === null ? `Plus de ${bin.from} €` : `${bin.from}–${bin.to} €`, value: bin.count })) ?? null
   const capacity =
     stats?.by_accommodates.map((row) => ({ label: String(row.accommodates), value: row.median_price })) ?? null
 
@@ -147,6 +147,11 @@ export function MarketPage() {
         )}
         {market.status === 'error' && <Notice tone="error">{market.message}</Notice>}
 
+        {market.status === 'ready' && !stats && (
+          <Notice>Moins de dix annonces correspondent à ces critères. Élargissez vos filtres pour afficher des prix.</Notice>
+        )}
+        {stats && <p className="market-source">Prix affichés par nuit pour des séjours de sept nuits au plus, relevés en septembre 2026. Les groupes de moins de dix annonces sont masqués.</p>}
+        {!(market.status === 'ready' && !stats) && <>
         <section className="stats" aria-label="Indicateurs clés" aria-busy={loading}>
           <dl>
             <Stat
@@ -218,6 +223,21 @@ export function MarketPage() {
             />
           </ChartCard>
         </div>
+        {stats && zone && stats.by_neighbourhood.length > 0 && (
+          <section className="sector-prices">
+            <h2>{zone.value === 'pays-basque' ? 'Communes' : zone.value === 'lyon' ? 'Arrondissements' : 'Quartiers'} aux prix médians les plus élevés</h2>
+            <p>Jusqu’à huit secteurs avec au moins 30 annonces pour les filtres choisis.</p>
+            <ol>
+              {stats.by_neighbourhood.map((row) => (
+                <li key={row.key}>
+                  <span>{row.key}<small>{number(row.listings, 0)} annonces</small></span>
+                  <strong>{euros(row.median_price)}</strong>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+        </>}
       </div>
 
       <section className="wrap section advice">

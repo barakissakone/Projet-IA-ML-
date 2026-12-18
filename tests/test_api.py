@@ -69,3 +69,13 @@ def test_amenities_become_columns():
     row = listing_to_row(LISTING)
     assert list(row) == FEATURE_COLUMNS
     assert [name for name in AMENITY_COLUMNS if row[name] == 1] == ["Wifi", "Pool"]
+
+
+def test_modele_illisible(model_path):
+    model_path.write_bytes(b"illisible")
+    with TestClient(app) as service:
+        assert not service.get("/api/health").json()["model_available"]
+        assert service.post("/api/predict", json=LISTING).status_code == 503
+        assert service.get("/api/models").json()["served"] is None
+        save_constant_model(model_path, 82)
+        assert service.get("/api/health").json()["model_available"]

@@ -1,14 +1,45 @@
 # Airbnb Price Prediction
 
-## Présentation du projet
+**Combien proposer pour une nuit dans un nouveau logement ?** Le groupe 12 estime le prix affiché à Bordeaux, Lyon, Paris et au Pays basque. Le formulaire propose 233 quartiers, arrondissements ou communes. Aucun avis ni aucune adresse ne sont nécessaires.
 
-Ce projet académique de Machine Learning vise à estimer le prix d'un nouveau logement Airbnb.
+[Notebook du groupe](notebooks/Projet_Air_Airbnb_Groupe12.ipynb) · [Analyse des modèles](documents/modelisation/README.md) · [Diaporama](slides/Soutenance.pdf) · [Vidéo](slides/Soutenance.mp4) · [Transcription](slides/Oral.md)
 
-Nous nous appuyons sur le document de référence fourni par le professeur, tout en approfondissant la démarche et en expérimentant des modèles plus performants que la régression linéaire.
+## Essayer la Web App
 
-## Objectif
+Le dépôt inclut XGBoost V3, le modèle de secours CatBoost V2 et les résultats nécessaires au site. La démo fonctionne sans télécharger les archives. Utiliser Python 3.12 et Node.js 22. Sur macOS, installer OpenMP avec `brew install libomp` si XGBoost le demande.
 
-Estimer avec précision le juste prix d'un nouveau logement Airbnb en fonction de ses caractéristiques et de sa localisation.
+Dans un premier terminal à la racine du dépôt, démarrer FastAPI.
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn backend.main:app --port 8001
+```
+
+Sous Windows, créer l’environnement avec `py -3.12 -m venv .venv` et l’activer avec `.venv\Scripts\Activate.ps1`. Dans un deuxième terminal, lancer le site.
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Ouvrir [le site](http://localhost:5173) et vérifier [la disponibilité du modèle](http://127.0.0.1:8001/api/health). La [documentation interactive de l’API](http://127.0.0.1:8001/docs) décrit les champs acceptés.
+
+**Exemple vérifié.** Choisir Bordeaux, Appartement, Bordeaux Sud, deux voyageurs, une chambre, un lit, une salle de bain, logement entier, Wifi et Cuisine. Laisser les dates et la surface vides. L’API renvoie **91,14 €** et le site arrondit à **91 € par nuit**. Sans quartier, le même exemple donne **84,21 €**.
+
+## Ce que le quartier apporte
+
+Les résultats ci-dessous portent sur les mêmes 5 545 annonces inédites de septembre 2026. Pour isoler l’effet de la localisation, on conserve toutes les autres variables observées, dont la durée du séjour et la surface lorsqu’elle est connue.
+
+| Précision de la localisation | Erreur absolue moyenne par nuit |
+|---|---:|
+| Destination seule | 81,63 € |
+| Quartier ou commune | **74,38 €** |
+| Coordonnées du logement | 72,66 € |
+
+Le quartier réduit l’erreur moyenne de 8,89 % par rapport à la destination seule. La dernière ligne sert de référence pour l’évaluation avec coordonnées. Le formulaire ne demande aucune position GPS. Ces mesures concernent les prix affichés et ne garantissent pas le prix d’une réservation. Paris représente près de 72 % du test. Une nouvelle collecte permettra de vérifier la stabilité du gain.
 
 ## Source des données
 
@@ -22,7 +53,7 @@ Les données proviennent d'[Inside Airbnb](https://insideairbnb.com/get-the-data
 Les 16 archives publiques disponibles au 17 décembre 2026 regroupent 397 647 observations sur quatre dates par territoire. La [procédure de collecte et de fusion](documents/Collecte.md) explique comment reproduire le fichier brut localement depuis la racine du dépôt.
 
 ```sh
-python -m pip install requests
+python -m pip install -r requirements.txt
 python scripts/collecte.py
 python scripts/fusion.py
 ```
@@ -84,7 +115,7 @@ En cas de difficulté, les membres s'entraident pour assurer la cohérence du tr
 | Langage principal | Python |
 | Manipulation des données | Pandas, NumPy |
 | Exploration | Jupyter Notebook |
-| Machine Learning | Scikit-learn, XGBoost |
+| Machine Learning | Scikit-learn, XGBoost, CatBoost |
 | Backend | FastAPI |
 | Frontend | React, TypeScript |
 | Gestion de versions | Git, GitHub |
@@ -120,22 +151,43 @@ Projet-IA-ML-/
 | `tests/` | Tests du projet |
 | `slides/` | Support de présentation |
 | `.gitignore` | Fichiers et dossiers exclus du versionnement |
-| `requirements.txt` | Dépendances Python, à compléter au cours du projet |
+| `requirements.txt` | Dépendances Python du service et des modèles |
 
-## Livrables attendus
+## Reproduire les analyses
 
-- Repository GitHub.
-- Code source.
-- Modèle de Machine Learning.
-- Application web fonctionnelle.
-- Slides.
-- Présentation de la démarche et du code.
-- Enregistrement vidéo de la présentation.
+Après la fusion des 16 archives, exécuter les commandes suivantes à la racine, dans l’environnement Python activé.
 
-## État d'avancement
+```sh
+python -m pip install -r requirements-notebook.txt
+python -m scripts.pretraitement
+python -m scripts.variables
+python -m scripts.enrichissement
+python -m scripts.evaluation_quartiers
+python -m jupyter nbconvert --to notebook --execute notebooks/Projet_Air_Airbnb_Groupe12.ipynb --output-dir=data/processed --ExecutePreprocessor.timeout=300
+```
 
-Collecte et fusion vérifiées sur les quatre territoires. Le fichier fusionné conserve les valeurs brutes pour le prétraitement.
+Le [guide du prétraitement](documents/Pretraitement.md) explique les partitions. Le notebook présente les analyses exploratoires, applique le nettoyage commun, compare les résultats enregistrés et interroge l’API en mémoire. La commande écrit sa copie exécutée dans le répertoire local ignoré par Git.
 
-## Prétraitement
+La [première comparaison sur 15 variables](documents/ia/README.md) et les [expériences V2 et V3](documents/modelisation/README.md) restent disponibles. Pour reproduire la sélection des variables et le réglage des hyperparamètres, suivre le guide V3. Pour réentraîner les candidats avec les réglages fournis, exécuter les commandes ci-dessous après l’enrichissement. Elles remplacent le modèle V3 et les résultats locaux. Redémarrer l’API après régénération.
 
-Après la fusion et l’installation des dépendances, lancer `python -m scripts.pretraitement`. Le [guide de préparation](documents/Pretraitement.md) détaille les contrôles, les choix de nettoyage et la sélection des 15 variables de l’API. Utiliser uniquement les partitions `train` et `test` de `data/processed/listings_nettoyes.csv.gz` pour la modélisation.
+```sh
+python -m scripts.comparaison_v3
+python -m scripts.modele_final_v3
+python -m scripts.marche
+```
+
+## Tests
+
+Depuis la racine, dans un environnement Python activé, lancer la même suite que [GitHub Actions](.github/workflows/verification.yml). Le notebook de test utilise uniquement des données synthétiques. Les tests navigateur lancent puis arrêtent les deux serveurs sur les ports 18401 et 18402. Ils vérifient aussi, avec une seconde compilation temporaire, que le site ne sollicite aucune API lorsque les trois services sont désactivés.
+
+```sh
+python -m pip install -r requirements-tests.txt
+python -m pytest -q
+python tests/verifier_notebook.py
+npm --prefix frontend ci
+npm --prefix frontend run build
+python -m playwright install chromium
+python tests/parcours_web.py
+```
+
+Sur Linux, utiliser `python -m playwright install --with-deps chromium` si les bibliothèques système du navigateur manquent. Voir aussi les guides du [site](frontend/README.md), de [FastAPI](backend/README.md) et de la [soutenance](slides/README.md).

@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { ApiError, predictPrice } from './api'
+import { ApiError, predictPrice, type Prediction } from './api'
 import { ESTIMATION_READY } from './config'
 import { EMPTY_DRAFT, isComplete, suggestRooms, type Draft } from './listing'
 
 export type Estimate =
   | { status: 'idle' }
   | { status: 'loading' }
-  | { status: 'success'; price: number }
+  | ({ status: 'success' } & Prediction)
   | { status: 'unavailable' }
   | { status: 'error'; message: string }
 
@@ -36,6 +36,7 @@ export function useEstimation(): Estimation {
     const kept = [...chosen.current]
     setDraft((current) => {
       const next = { ...current, ...changes }
+      if (next.zone !== current.zone) next.quartier = ''
       const suggested = Object.entries(suggestRooms(next)).filter(([room]) => !kept.includes(room))
       return { ...next, ...Object.fromEntries(suggested) }
     })
@@ -44,17 +45,17 @@ export function useEstimation(): Estimation {
 
   async function submit() {
     if (!isComplete(draft)) return
+    if (!ESTIMATION_READY) return setEstimate({ status: 'unavailable' })
     pending.current?.abort()
     const controller = new AbortController()
     pending.current = controller
     setEstimate({ status: 'loading' })
 
     try {
-      const price = await predictPrice(draft, controller.signal)
-      if (!controller.signal.aborted) setEstimate({ status: 'success', price })
+      const result = await predictPrice(draft, controller.signal)
+      if (!controller.signal.aborted) setEstimate({ status: 'success', ...result })
     } catch (error) {
       if (controller.signal.aborted) return
-      if (!ESTIMATION_READY) return setEstimate({ status: 'unavailable' })
       setEstimate({
         status: 'error',
         message: error instanceof ApiError ? error.message : "L'estimation a échoué. Réessayez.",

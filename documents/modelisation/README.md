@@ -1,10 +1,10 @@
 # Modélisation
 
-Le notebook `notebooks/Modelisation_Airbnb.ipynb` présente toute la démarche, graphiques compris.
+Le [notebook du groupe](../../notebooks/Projet_Air_Airbnb_Groupe12.ipynb) relie les statistiques descriptives au protocole et aux résultats des modèles.
 
 ## Reproduire
 
-Python 3.12, depuis la racine, avec `data/listings_fusion.csv` :
+Utiliser Python 3.12 depuis la racine avec `data/processed/listings_fusion.csv.gz` issu de la [fusion](../Collecte.md).
 
 ```sh
 python -m scripts.variables         # tables de base
@@ -87,6 +87,20 @@ Le choix est fait sur juin. L'avance sur CatBoost optimisé est de 1,6 € (inte
 
 Pendant l'apprentissage, 15 % des annonces sont placées au centre de leur quartier et 10 % n'ont aucune position. Sur juin, la MAE est de 66,56 € avec l'adresse, 67,78 € avec le quartier seul et 72,77 € sans rien.
 
+### Comparaison sur la même population en septembre
+
+Avec `python -m scripts.evaluation_quartiers`, on recharge le modèle V3 livré et on conserve les caractéristiques de chaque annonce, notamment la durée et les équipements. Seule la localisation change. La valeur de quartier utilise les coordonnées médianes de l’entraînement pour le secteur sélectionné. Une destination sans quartier est évaluée sans position. Les données de la [comparaison agrégée](quartiers_v3.csv) alimentent aussi la page Performances.
+
+| Territoire | Annonces | Destination seule | Quartier ou commune | Coordonnées |
+|---|---:|---:|---:|---:|
+| Bordeaux | 594 | 46,01 € | 42,18 € | 41,79 € |
+| Lyon | 466 | 42,52 € | 39,60 € | 38,77 € |
+| Paris | 3 985 | 90,23 € | 81,86 € | 79,66 € |
+| Pays basque | 500 | 91,84 € | 85,36 € | 85,11 € |
+| Ensemble | 5 545 | 81,63 € | 74,38 € | 72,66 € |
+
+Les colonnes mesurent l’erreur absolue moyenne par nuit. Le gain de 8,89 % se rapporte à la destination seule. Un nouvel entraînement de contrôle sur macOS ARM avec Python 3.12.16 conserve le même choix mais donne une MAE de 66,76 € en juin et de 72,56 € en septembre avec coordonnées. Les scores du site et de la soutenance correspondent au fichier modèle versionné, dont la MAE de septembre a été recalculée à 72,6596 €. Les versions de l’entraînement d’origine figurent dans `models/v3/fiche.json`.
+
 ## Couverture
 
 Une annonce semblable a la même ville, le même type, le même espace, les mêmes capacité et nombre de chambres, et une durée proche. Couverture bonne : 100 annonces ou plus ; moyenne : 10 à 99 ; faible : moins de 10. L'écart relatif médian était de 20, 23 et 34 % en juin, mais de 20, 23 et 21 % en septembre : c'est un repère, pas une garantie.
@@ -113,7 +127,6 @@ python -m scripts.variables      # tables de modélisation
 python -m scripts.comparaison    # comparaison sur juin
 python -m scripts.modele_final   # test de septembre et enregistrement du modèle
 python -m scripts.marche         # statistiques de la page Marché
-python -m scripts.quartiers      # liste des quartiers du formulaire
 ```
 
 ### Séparation des données

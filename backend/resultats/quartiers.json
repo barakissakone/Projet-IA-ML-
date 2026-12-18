@@ -1,0 +1,42 @@
+{
+  "Ensemble": {
+    "annonces": 5545,
+    "secteurs_connus": 5545,
+    "mae_destination": 81.6292,
+    "mae_quartier": 74.3752,
+    "mae_coordonnees": 72.6596,
+    "gain_quartier_pct": 8.8865
+  },
+  "bordeaux": {
+    "annonces": 594,
+    "secteurs_connus": 594,
+    "mae_destination": 46.0074,
+    "mae_quartier": 42.1795,
+    "mae_coordonnees": 41.7944,
+    "gain_quartier_pct": 8.3203
+  },
+  "lyon": {
+    "annonces": 466,
+    "secteurs_connus": 466,
+    "mae_destination": 42.5169,
+    "mae_quartier": 39.5971,
+    "mae_coordonnees": 38.7708,
+    "gain_quartier_pct": 6.8673
+  },
+  "paris": {
+    "annonces": 3985,
+    "secteurs_connus": 3985,
+    "mae_destination": 90.2317,
+    "mae_quartier": 81.8624,
+    "mae_coordonnees": 79.6616,
+    "gain_quartier_pct": 9.2754
+  },
+  "pays-basque": {
+    "annonces": 500,
+    "secteurs_connus": 500,
+    "mae_destination": 91.8384,
+    "mae_quartier": 85.3645,
+    "mae_coordonnees": 85.1065,
+    "gain_quartier_pct": 7.0492
+  }
+}

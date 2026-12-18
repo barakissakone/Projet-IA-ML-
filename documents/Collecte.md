@@ -42,3 +42,5 @@ python scripts/fusion.py
 La première commande Python après installation vérifie ou télécharge les fichiers d’origine. L’option --actualiser de collecte.py recherche aussi les nouvelles publications du catalogue. La fusion vérifie les empreintes SHA-256, aligne les colonnes par nom et relit le fichier produit pour contrôler les effectifs par ville et date. Les fichiers bruts et fusionnés restent hors du suivi Git. Pour le partage public, privilégier les scripts et le lien vers la source.
 
 Les archives se trouvent dans `data/raw/<ville>/<date>/listings.csv.gz`. Pour vérifier la fusion hors ligne, exécuter `python -m unittest discover -s tests -p test_collecte.py`.
+
+Le dépôt conserve les 16 lignes de `data/inventaire.csv` avec leurs empreintes. En son absence, la commande standard s’arrête. Pour reproduire l’expérience, restaurer le fichier versionné. Pour rechercher volontairement de nouvelles dates, lancer `python scripts/collecte.py --actualiser` et examiner les ajouts avant de refusionner. La période d’évaluation reste ensuite fixée dans `scripts/pretraitement.py`.

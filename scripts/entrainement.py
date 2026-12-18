@@ -13,7 +13,7 @@ from sklearn.preprocessing import OneHotEncoder
 from xgboost import XGBRegressor
 
 from backend.features import FEATURE_COLUMNS
-from scripts.pretraitement import COLONNES, DOSSIER, nettoyer
+from scripts.pretraitement import COLONNES, DOSSIER, TEST, VALIDATION, nettoyer
 
 RACINE = DOSSIER.parents[1]
 RAPPORT = RACINE / "documents/ia"
@@ -92,8 +92,8 @@ def main():
     # Recalculer les imputations et centiles sans aucune donnée de juin ou septembre
     # dans l'apprentissage de validation.
     brut = pd.read_csv(DOSSIER / "listings_fusion.csv.gz", dtype="string", usecols=COLONNES)
-    avant = brut[brut.date_collecte < "2026-09-01"]
-    validation, _ = nettoyer(avant, debut_test="2026-06-01")
+    avant = brut[brut.date_collecte < TEST]
+    validation, _ = nettoyer(avant, debut_test=VALIDATION, fin=TEST)
     juin = comparer(validation, "validation")
     choix = selection(juin)
     print("Sélection avant le test", choix, flush=True)

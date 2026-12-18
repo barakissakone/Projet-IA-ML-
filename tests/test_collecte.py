@@ -49,3 +49,8 @@ class TestCollecte(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Empreinte"):
             self.lancer()
         self.assertFalse(self.dest.exists())
+
+    def test_inventaire_absent_sans_actualisation(self):
+        with patch.object(collecte, "INVENTAIRE", self.base / "absent.csv"):
+            with self.assertRaisesRegex(ValueError, "Inventaire absent"):
+                collecte.collecte(None, actualiser=False)
