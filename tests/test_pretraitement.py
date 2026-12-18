@@ -47,3 +47,18 @@ def test_extremes_entrainement():
 def test_equipements():
     assert equipements('["Dishwasher","Pool table","Paid parking"]') == []
     assert equipements("incorrect") is None
+
+
+def test_periodes_figees():
+    historique = pd.DataFrame([
+        annonce("ancien", "2025-11-30"), annonce("mars"), annonce("juin", "2026-06-22"),
+        annonce("sept", "2026-09-20"), annonce("sept", "2026-12-03", price="50"),
+        annonce("futur", "2026-10-01")
+    ])
+    d, bilan = nettoyer(historique)
+    assert bilan["hors_periode"] == 3
+    assert list(d.id) == ["mars", "juin", "sept"]
+    assert d.query("partition == 'test'").price.iloc[0] == 1234.5
+    juin, _ = nettoyer(historique, debut_test="2026-06-01", fin="2026-09-01")
+    assert list(juin.id) == ["mars", "juin"]
+    assert list(juin.partition) == ["train", "test"]

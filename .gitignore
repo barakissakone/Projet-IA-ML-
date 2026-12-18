@@ -44,7 +44,7 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 desktop.ini
-*.gz 
+*.gz
 
 # --- Fichier fusionné et journaux d'entraînement ---
 data/listings_fusion.csv

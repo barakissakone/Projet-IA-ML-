@@ -58,7 +58,9 @@ def collecte(session, actualiser):
         with INVENTAIRE.open(encoding="utf-8", newline="") as f:
             for row in csv.DictReader(f):
                 archives[row["ville"], row["date"]] = (row["url"], row["sha256"])
-    if actualiser or not archives:
+    if not archives and not actualiser:
+        raise ValueError("Inventaire absent. Restaurer data/inventaire.csv ou lancer --actualiser.")
+    if actualiser:
         for ville, date, url in catalogue(session):
             archives.setdefault((ville, date), (url, None))
     if {v for v, d in archives} != VILLES:

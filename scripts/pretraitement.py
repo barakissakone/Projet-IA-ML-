@@ -11,6 +11,10 @@ from backend.features import FEATURE_COLUMNS, listing_to_row
 from backend.schemas import Listing
 
 DOSSIER = Path(__file__).resolve().parents[1] / "data/processed"
+DEBUT = "2025-12-01"
+VALIDATION = "2026-06-01"
+TEST = "2026-09-01"
+FIN = "2026-10-01"  # Borne exclusive, même après une nouvelle collecte.
 COLONNES = ("ville date_collecte id price property_type room_type accommodates "
             "bedrooms beds bathrooms bathrooms_text amenities").split()
 CLE = ["zone", "date_collecte", "id"]
@@ -43,14 +47,18 @@ def equipements(valeur):
             or (nom != "Kitchen" and motif.search(texte))]
 
 
-def nettoyer(brut, debut_test="2026-09-01"):
+def nettoyer(brut, debut_test=TEST, fin=FIN):
     d = brut.rename(columns={"ville": "zone"}).copy()
     bilan = {"lignes_initiales": len(d)}
     d["date_collecte"] = pd.to_datetime(d.date_collecte, errors="raise")
     if d[CLE].isna().any().any():
         raise ValueError("Clé d'observation incomplète")
-    d = d.drop_duplicates(CLE, keep="first").copy()
-    bilan["doublons"] = len(brut) - len(d)
+    if not pd.Timestamp(DEBUT) < pd.Timestamp(debut_test) < pd.Timestamp(fin):
+        raise ValueError("Période de test incohérente")
+    periode = d.date_collecte.between(DEBUT, fin, inclusive="left")
+    bilan["hors_periode"] = int((~periode).sum())
+    d = d.loc[periode].drop_duplicates(CLE, keep="first").copy()
+    bilan["doublons"] = int(periode.sum()) - len(d)
     apres = d.date_collecte >= pd.Timestamp(debut_test)
     historique = set(d.loc[~apres, "id"])
     d["partition"] = np.where(apres, np.where(d.id.isin(historique), "suivi", "test"), "train")
