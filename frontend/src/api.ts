@@ -79,10 +79,47 @@ export interface ModelReport {
 
 export class ApiError extends Error {}
 
+/** Une API hébergée gratuitement s'endort sans visite et met jusqu'à une minute à redémarrer. */
+export const WAKE = { delay: 3000, limit: 90000 }
+
+/** Pendant le réveil, l'hébergeur répond par une page d'attente, jamais par le JSON de FastAPI. */
+function asleep(response: Response): boolean {
+  return [502, 503, 504].includes(response.status) && !response.headers.get('content-type')?.includes('json')
+}
+
+function pause(ms: number, signal?: AbortSignal | null): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(resolve, ms)
+    signal?.addEventListener('abort', () => {
+      clearTimeout(timer)
+      reject(signal.reason)
+    }, { once: true })
+  })
+}
+
+/** Réessaie tant que l'API se réveille, dans la limite de WAKE.limit. */
+async function reach(path: string, init: RequestInit): Promise<Response> {
+  const start = Date.now()
+  for (;;) {
+    try {
+      const response = await fetch(path, init)
+      if (!asleep(response) || Date.now() - start >= WAKE.limit) return response
+    } catch (error) {
+      if (init.signal?.aborted || Date.now() - start >= WAKE.limit) throw error
+    }
+    await pause(WAKE.delay, init.signal)
+  }
+}
+
+/** Réveille l'API dès l'ouverture du site, avant la première estimation. */
+export function wakeApi() {
+  fetch('/api/health').catch(() => undefined)
+}
+
 async function request(path: string, init: RequestInit): Promise<unknown> {
   let response: Response
   try {
-    response = await fetch(path, init)
+    response = await reach(path, init)
   } catch (error) {
     if (init.signal?.aborted) throw error
     throw new ApiError('Le service est injoignable. Vérifiez votre connexion, puis réessayez.')

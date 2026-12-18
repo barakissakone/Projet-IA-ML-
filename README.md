@@ -36,6 +36,10 @@ Ouvrir [le site](http://localhost:5173) et vérifier [la disponibilité du modè
 
 **Exemple vérifié.** Choisir Bordeaux, Appartement, Bordeaux Sud, deux voyageurs, une chambre, un lit, une salle de bain, logement entier, Wifi et Cuisine. Laisser les dates et la surface vides. L’API renvoie **91,14 €** et le site arrondit à **91 € par nuit**. Sans quartier, le même exemple donne **84,21 €**.
 
+## Mise en ligne
+
+Le fichier [render.yaml](render.yaml) déploie gratuitement l'API et le site sur Render. Le site transmet les appels `/api/*` à l'API. Seuls le code, `models/v3/` et `backend/resultats/` sont utilisés : le CSV d'entraînement n'est pas versionné. Sans visite pendant 15 minutes, l'API gratuite s'endort et met environ une minute à redémarrer. Le site la réveille dès l'ouverture d'une page et patiente jusqu'à 90 secondes.
+
 ## Ce que le quartier apporte
 
 Les résultats ci-dessous portent sur les mêmes 5 545 annonces inédites de septembre 2026. Pour isoler l’effet de la localisation, on conserve toutes les autres variables observées, dont la durée du séjour et la surface lorsqu’elle est connue.

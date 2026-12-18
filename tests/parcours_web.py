@@ -131,7 +131,9 @@ def verifier(page, largeur):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (route, largeur)
     assert not erreurs, erreurs
     # Une panne de la recherche d’adresse doit laisser l’estimation par destination utilisable.
-    page.route("**/api/addresses?*", lambda route: route.abort())
+    # FastAPI répond 503 quand le service IGN ne répond pas.
+    page.route("**/api/addresses?*", lambda route: route.fulfill(
+        status=503, json={"detail": "La recherche d'adresse est indisponible."}))
     page.goto(SITE + "/estimation")
     cliquer(page, "Lyon")
     cliquer(page, "Appartement")
@@ -141,6 +143,7 @@ def verifier(page, largeur):
         page.locator(".wizard-bar button[type=submit]").click()
     assert not reponse.value.json()["quartier_utilise"]
     expect(page.locator(".price-value")).to_contain_text("€")
+    erreurs = [e for e in erreurs if "/api/addresses" not in e]
     assert not erreurs, erreurs
     print(f"Chromium {largeur} px : parcours et tableaux validés.")
 

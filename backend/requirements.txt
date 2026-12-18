@@ -1,0 +1,9 @@
+# Dépendances de l'API en production, sur Render.
+# Mêmes versions que requirements.txt. xgboost-cpu évite les bibliothèques GPU inutiles.
+fastapi==0.136.3
+uvicorn==0.47.0
+numpy==2.5.5
+pandas==3.0.3
+scikit-learn==1.8.0
+joblib==1.5.3
+xgboost-cpu==3.4.1
