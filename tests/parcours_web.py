@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import time
 from urllib.request import urlopen
 
@@ -12,6 +13,9 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 API = "http://127.0.0.1:18401"
 SITE = "http://127.0.0.1:18402"
+FRONTEND = ROOT / "frontend"
+VITE = ["node", "node_modules/vite/bin/vite.js"]
+PREVIEW = [*VITE, "preview", "--host", "127.0.0.1", "--port", "18402", "--strictPort"]
 
 
 @contextmanager
@@ -127,15 +131,43 @@ def verifier(page, largeur):
     print(f"Chromium {largeur} px : parcours et tableaux validés.")
 
 
+def verifier_sans_services(page):
+    appels = []
+    page.on("request", lambda r: appels.append(r.url) if "/api/" in r.url else None)
+    page.goto(SITE + "/estimation")
+    cliquer(page, "Lyon")
+    cliquer(page, "Appartement")
+    bouton = page.get_by_role("button", name="Voir l'estimation")
+    expect(bouton).to_be_visible()
+    expect(page.locator(".district")).to_have_count(0)
+    bouton.click()
+    expect(page.locator(".price-soon")).to_have_text("Bientôt disponible")
+    for route in ["/marche", "/performances"]:
+        page.goto(SITE + route)
+        expect(page.locator(".notice.soon")).to_be_visible()
+    assert not appels, appels
+    print("Aucun appel à l’API lorsque les trois services sont désactivés.")
+
+
 if __name__ == "__main__":
     api = [sys.executable, "-m", "uvicorn", "backend.main:app", "--port", "18401", "--log-level", "warning"]
-    site = ["node", "node_modules/vite/bin/vite.js", "preview", "--host", "127.0.0.1",
-            "--port", "18402", "--strictPort"]
-    with serveur(api, API + "/api/health"), serveur(site, SITE, ROOT / "frontend", API_URL=API):
-        with sync_playwright() as pw:
-            navigateur = pw.chromium.launch()
+    with sync_playwright() as pw:
+        navigateur = pw.chromium.launch()
+        with serveur(api, API + "/api/health"), serveur(PREVIEW, SITE, FRONTEND, API_URL=API):
             for largeur in [1440, 390]:
                 page = navigateur.new_page(viewport={"width": largeur, "height": 900})
                 verifier(page, largeur)
                 page.close()
-            navigateur.close()
+
+        # Vite injecte les options à la compilation. Préserver le site déjà construit dans dist.
+        options = {f"VITE_{service}_READY": "false" for service in ("ESTIMATION", "MARKET", "MODELS")}
+        with TemporaryDirectory() as dossier:
+            subprocess.run(
+                [*VITE, "build", "--outDir", dossier, "--logLevel", "error"],
+                cwd=FRONTEND, env={**os.environ, **options}, check=True,
+            )
+            with serveur([*PREVIEW, "--outDir", dossier], SITE, FRONTEND):
+                page = navigateur.new_page(viewport={"width": 390, "height": 900})
+                verifier_sans_services(page)
+                page.close()
+        navigateur.close()

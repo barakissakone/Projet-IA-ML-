@@ -178,7 +178,7 @@ python -m scripts.marche
 
 ## Tests
 
-Depuis la racine, dans un environnement Python activé, lancer la même suite que [GitHub Actions](.github/workflows/verification.yml). Le notebook de test utilise uniquement des données synthétiques. Les tests navigateur lancent puis arrêtent les deux serveurs sur les ports 18401 et 18402.
+Depuis la racine, dans un environnement Python activé, lancer la même suite que [GitHub Actions](.github/workflows/verification.yml). Le notebook de test utilise uniquement des données synthétiques. Les tests navigateur lancent puis arrêtent les deux serveurs sur les ports 18401 et 18402. Ils vérifient aussi, avec une seconde compilation temporaire, que le site ne sollicite aucune API lorsque les trois services sont désactivés.
 
 ```sh
 python -m pip install -r requirements-tests.txt
