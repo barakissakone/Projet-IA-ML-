@@ -4,6 +4,13 @@
 
 [Notebook du groupe](notebooks/Projet_Air_Airbnb_Groupe12.ipynb) · [Analyse des modèles](documents/modelisation/README.md) · [Diaporama](slides/Soutenance.pdf) · [Vidéo](slides/Soutenance.mp4) · [Transcription](slides/Oral.md)
 
+## Fonctionnalités
+
+- Estimation du prix par nuit, avec quartier, adresse, dates du séjour et surface facultatifs.
+- Analyse du marché par destination, type de bien et espace loué.
+- Comparaison des modèles et de leurs performances.
+- Présentation de notre modèle final et de notre démarche.
+
 ## Essayer la Web App
 
 Le dépôt inclut XGBoost V3, le modèle de secours CatBoost V2 et les résultats nécessaires au site. La démo fonctionne sans télécharger les archives. Utiliser Python 3.12 et Node.js 22. Sur macOS, installer OpenMP avec `brew install libomp` si XGBoost le demande.
