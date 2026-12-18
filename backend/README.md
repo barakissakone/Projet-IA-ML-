@@ -21,18 +21,22 @@ Documentation interactive : http://127.0.0.1:8001/docs
 3. `features_v3.py` les transforme en colonnes : équipements en 0/1, durée du séjour (2 nuits sans dates), position (centre du quartier sans adresse), surface.
 4. `preparation_v3.py` convertit les colonnes en nombres, puis `model_v3.py` calcule le prix avec le modèle de `models/v3/`.
 5. `comparables.py` compte les annonces semblables et leur prix médian réel. Ce contexte ne change pas le prix : si `annonces.npz` manque, `context` est absent et le prix est renvoyé quand même. Aucune annonce trouvée donne `"count": 0`.
-6. `main.py` renvoie `{"price": ..., "model": ..., "context": {...}}`.
+6. `main.py` renvoie le prix arrondi au centime, le nom du modèle, `quartier_utilise` si disponible et le contexte facultatif.
 
 | Code | Signification |
 |------|---------------|
 | 200 | Prix calculé |
 | 422 | Logement mal décrit |
 | 500 | Le modèle a échoué ou a produit un prix inexploitable |
-| 503 | Aucun modèle dans `models/` |
+| 503 | Modèle absent ou impossible à charger |
 
 `GET /api/addresses?zone=&q=` interroge le service public d'adresses de l'IGN (connexion Internet nécessaire). S'il est indisponible, le quartier suffit.
 
-`GET /api/health` indique si un modèle est disponible. `GET /api/market` et `GET /api/models` renvoient les résultats calculés à l'avance dans `backend/resultats/`.
+`GET /api/quartiers?zone=paris` expose les secteurs du modèle actif. `quartiers.py` convertit les accents pour l’affichage et retrouve les clés apprises à la prédiction. La destination fait partie de la clé. Avec V2 ou V3, une saisie vide, inconnue ou hors zone donne `quartier_utilise=false`. Sans coordonnées, le modèle utilise alors la destination seule.
+
+Au démarrage puis à chaque appel de `GET /api/health`, l’API teste le chargement et une prédiction positive. Un état HTTP 200 signifie que le processus répond. Vérifier également `model_available` avant la démo.
+
+`GET /api/market` et `GET /api/models` renvoient les résultats calculés à l'avance dans `backend/resultats/`.
 
 ## Modèles
 

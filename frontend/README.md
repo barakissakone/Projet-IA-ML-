@@ -5,7 +5,7 @@ Application web d'estimation du prix par nuit, en React et TypeScript (Vite).
 ## Lancement
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -22,7 +22,7 @@ L'application s'ouvre sur http://localhost:5173.
 
 ## Relier l'API
 
-Les appels à `/api` sont redirigés vers `http://127.0.0.1:8001`. Chaque service s'active séparément dans un fichier `.env.local`, à créer dans ce dossier :
+Par défaut, tous les services sont actifs. Vite transmet les appels `/api` vers `http://127.0.0.1:8001`. Pour changer la cible ou désactiver séparément un service, créer un fichier `.env.local` dans `frontend/`, régler les variables puis redémarrer Vite. Les variables `VITE_*` sont intégrées lors de la compilation.
 
 ```text
 API_URL=http://127.0.0.1:8001
@@ -31,59 +31,39 @@ VITE_MARKET_READY=true
 VITE_MODELS_READY=true
 ```
 
-Tant qu'un service n'est pas activé, l'interface l'annonce comme bientôt disponible et n'affiche aucune valeur.
+La valeur `false` empêche les appels au service correspondant. Pour servir les fichiers compilés hors de Vite, configurer le serveur HTTP pour envoyer les routes `/api/*` vers FastAPI et les autres routes de navigation vers `index.html`.
 
-## Contrat
+## Formulaire
 
-`POST /api/predict` est développé dans `backend/`. Les deux autres services restent à faire. Les types complets sont dans `src/api.ts` et `src/listing.ts`.
+`GET /api/quartiers?zone=bordeaux` alimente le sélecteur. Changer de destination efface le secteur et conserve les autres caractéristiques. Le champ est facultatif. En cas d’échec du chargement, l’estimation par destination reste disponible.
 
-### `POST /api/predict`
+`POST /api/predict` reçoit par exemple le logement de la démonstration.
 
 ```json
 {
   "zone": "bordeaux",
-  "property_type": "villa",
+  "quartier": "Bordeaux Sud",
+  "property_type": "rental unit",
   "room_type": "Entire home/apt",
-  "accommodates": 4,
-  "bedrooms": 2,
-  "beds": 2,
-  "bathrooms": 1.5,
-  "amenities": ["Wifi", "Pool"]
+  "accommodates": 2,
+  "bedrooms": 1,
+  "beds": 1,
+  "bathrooms": 1,
+  "amenities": ["Wifi", "Kitchen"]
 }
 ```
 
-Réponse : un objet contenant `price`, le prix par nuit en euros.
+Le champ `price` contient le prix par nuit en euros. La réponse indique le modèle servi, la prise en compte du secteur et, si disponibles, les repères des logements comparables. Une surface entre 9 et 400 m² et une paire de dates pour 1 à 30 nuits sont facultatives. En l’absence de dates, le calcul porte sur deux nuits.
 
-Chambres, lits et salles de bain sont préremplis par `suggestRooms`, dans `src/listing.ts` : remplacez cette règle simple par les valeurs médianes de vos données.
+Les compteurs suivent la capacité jusqu’à leur première modification manuelle. Le raccourci de l’accueil et la deuxième étape transmettent uniquement les deux champs de type de logement.
 
-`room_type` et `property_type` se combinent pour retrouver la colonne `property_type` d'Inside Airbnb : `Entire home/apt` et `villa` donnent `Entire villa`.
+## Tableaux de bord
 
-### `GET /api/market`
+- `GET /api/market` accepte les filtres `zone`, `property_type` et `room_type`. La réponse porte sur les séjours de sept nuits au plus de septembre 2026. En dessous de dix annonces, le site propose d’élargir les filtres. Un filtre de zone donne aussi les huit secteurs les plus chers avec au moins 30 annonces.
+- `GET /api/models` accepte `zone`. Les sept modèles visibles et le modèle retenu proviennent du rapport. Les importances sont globales. La sélection sur juin, les erreurs de septembre par territoire et la comparaison des niveaux de localisation restent distinctes.
+- Le nuage affiche jusqu’à 500 couples de prix sous le plafond du graphique. L’histogramme indique le nombre d’erreurs hors de ses bornes. Les scores incluent toutes les annonces de test.
 
-Filtres facultatifs : `zone`, `property_type`, `room_type`. Réponse : type `MarketStats`.
-
-### `GET /api/models`
-
-Filtre facultatif : `zone` (`bordeaux`, `lyon`, `paris` ou `pays-basque`). Réponse : type `ModelReport`.
-
-```text
-{
-  selected, evaluated_at, listings,
-  models: [{
-    name, mae, rmse, r2,
-    predictions: [{ actual, predicted }],
-    errors: [{ from, to, count }],
-    importances: [{ feature, weight }] ou null,
-    by_zone: [{ zone, listings, mae, rmse, r2 }]
-  }]
-}
-```
-
-- Noms attendus : `Régression linéaire simple`, `Régression linéaire multiple`, `Random Forest` et `XGBoost`. Un modèle pas encore évalué est simplement absent de la liste.
-- `importances` emploie ces huit noms : `Destination`, `Type de bien`, `Espace loué`, `Voyageurs`, `Chambres`, `Lits`, `Salles de bain` et `Équipements`. Additionnez les parts des colonnes d'une même variable. Elles règlent la densité du flux animé.
-- MAE, RMSE, prédictions et erreurs sont en euros. Une erreur vaut « prix prédit moins prix réel ».
-- `predictions` est un échantillon : 500 points suffisent.
-- `by_zone` contient toujours les quatre zones. Les autres valeurs suivent le filtre `zone`.
+Les types se trouvent dans `src/api.ts` et `src/listing.ts`. Les commandes de test figurent dans le [guide du projet](../README.md#tests).
 
 ## Photographies
 

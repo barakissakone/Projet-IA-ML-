@@ -50,7 +50,7 @@ La MAE de XGBoost baisse de 13 % par rapport à la régression linéaire directe
 | Paris | 3 985 | 102,80 € | 57,46 € |
 | Pays basque | 500 | 93,48 € | 35,69 € |
 
-Paris représente près de 72 % du test. Le prix maximal du test atteint 21 000 € par nuit. Les 55 plus grandes erreurs de XGBoost représentent 21,4 % de la somme des écarts absolus. Seulement 36,8 % des prédictions se situent à moins de 20 % du prix affiché. Les valeurs atypiques méritent une vérification métier. Pour améliorer les estimations, le formulaire pourrait intégrer le quartier et les dates du séjour. Il faudrait ensuite évaluer cette évolution sur une nouvelle collecte.
+Paris représente près de 72 % du test. Le prix maximal du test atteint 21 000 € par nuit. Les 55 plus grandes erreurs de XGBoost représentent 21,4 % de la somme des écarts absolus. Seulement 36,8 % des prédictions se situent à moins de 20 % du prix affiché. Les valeurs atypiques méritent une vérification métier. Le formulaire V3 intègre désormais le quartier et les dates du séjour. Une nouvelle collecte permettra de confirmer les résultats.
 
 ## Reproduction
 
@@ -66,4 +66,4 @@ python -m scripts.analyse
 python -m pytest -q
 ```
 
-Le script d’entraînement écrit `models/price_model.joblib`. L’API ne s’en sert que si `models/v2/` est absent.
+Le script d’entraînement écrit `models/price_model.joblib`. L’API l’utilise uniquement si les modèles V3 et V2 sont tous deux absents.
