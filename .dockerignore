@@ -1,0 +1,6 @@
+# Seuls l'API et les modèles entrent dans l'image : jamais les données d'entraînement.
+*
+!backend/
+!models/
+**/__pycache__
+**/*.pyc

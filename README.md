@@ -36,6 +36,16 @@ Ouvrir [le site](http://localhost:5173) et vérifier [la disponibilité du modè
 
 **Exemple vérifié.** Choisir Bordeaux, Appartement, Bordeaux Sud, deux voyageurs, une chambre, un lit, une salle de bain, logement entier, Wifi et Cuisine. Laisser les dates et la surface vides. L’API renvoie **91,14 €** et le site arrondit à **91 € par nuit**. Sans quartier, le même exemple donne **84,21 €**.
 
+### Avec Docker
+
+Une seule commande suffit : inutile de lancer FastAPI ou `npm run dev` à part, ni d'installer Python et Node.js. Avec Docker Desktop démarré, à la racine du dépôt :
+
+```sh
+docker compose up -d --build --wait
+```
+
+La commande construit les deux images, démarre l'API puis le site, et rend la main quand les deux sont prêts. Ouvrir alors [le site](http://localhost:8080). nginx sert le site et transmet les appels `/api/*` au conteneur de l'API, qui n'est pas exposé directement. La mémoire est plafonnée à 512 Mo pour l'API et 64 Mo pour le site. Les images contiennent seulement `backend/`, `models/` et le site compilé : les données d'entraînement n'y entrent pas. Arrêter avec `docker compose down`.
+
 ## Mise en ligne
 
 Le fichier [render.yaml](render.yaml) déploie gratuitement l'API et le site sur Render. Le site transmet les appels `/api/*` à l'API. Seuls le code, `models/v3/` et `backend/resultats/` sont utilisés : le CSV d'entraînement n'est pas versionné. Sans visite pendant 15 minutes, l'API gratuite s'endort et met environ une minute à redémarrer. Le site la réveille dès l'ouverture d'une page et patiente jusqu'à 90 secondes.
@@ -146,6 +156,8 @@ Projet-IA-ML-/
 ├── tests/
 ├── slides/
 ├── .gitignore
+├── docker-compose.yml
+├── render.yaml
 ├── requirements.txt
 └── README.md
 ```
@@ -162,6 +174,8 @@ Projet-IA-ML-/
 | `tests/` | Tests du projet |
 | `slides/` | Support de présentation |
 | `.gitignore` | Fichiers et dossiers exclus du versionnement |
+| `docker-compose.yml` | Lancement local de l'API et du site avec Docker |
+| `render.yaml` | Déploiement gratuit de l'API et du site sur Render |
 | `requirements.txt` | Dépendances Python du service et des modèles |
 
 ## Reproduire les analyses
