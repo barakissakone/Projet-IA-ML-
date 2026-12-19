@@ -1,4 +1,4 @@
-# Dépendances de l'API en production, sur Render.
+# Dépendances de l'API dans son image Docker.
 # Mêmes versions que requirements.txt. xgboost-cpu évite les bibliothèques GPU inutiles.
 fastapi==0.136.3
 uvicorn==0.47.0
